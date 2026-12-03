@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>일본 37일 여행 지도</title>
+  <style>
+    body, html { margin: 0; padding: 0; height: 100%; }
+    #map { width: 100%; height: 100vh; }
+    .info-window { padding: 10px; font-family: sans-serif; }
+    .info-window h3 { margin: 0 0 5px 0; font-size: 16px; }
+    .info-window p { margin: 3px 0; font-size: 13px; color: #555; }
+    .btn-google { display: inline-block; margin-top: 10px; padding: 8px 12px; background: #4285F4; color: white; text-decoration: none; border-radius: 4px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+
+  <!-- 지도 API 및 스크립트 -->
+  <script>
+    const GOOGLE_MAPS_API_KEY = "AIzaSyALclczMF8Hg79RYxBAtIOPZhH7uGyxyJg";
+    const GAS_WEB_APP_URL =  "https://script.google.com/macros/s/AKfycbzI6Eg2gBk3Hr2w2iKGgiQCUXsN4ApDqJ3_r-9oHESsd-icg982wxFoudh9liKGnMhG/exec";
+
+    let map;
+    let geocoder;
+
+    function initMap() {
+      // 초기 중심을 도쿄로 설정
+      map = new google.maps.Map(document.getElementById("map"), {
+        center: { lat: 35.6895, lng: 139.6917 },
+        zoom: 7,
+      });
+      geocoder = new google.maps.Geocoder();
+      fetchNotionData();
+    }
+
+    async function fetchNotionData() {
+      try {
+        const response = await fetch(GAS_WEB_APP_URL);
+        const places = await response.json();
+        
+        // 반복문으로 장소 텍스트를 위도/경도로 변환(Geocoding)하여 핀 찍기
+        places.forEach((item, index) => {
+          setTimeout(() => {
+            geocodeAndPlaceMarker(item);
+          }, index * 250); // API Rate Limit(무료 할당량) 방지를 위해 0.25초 간격으로 호출
+        });
+      } catch (error) {
+        console.error("데이터 로딩 에러:", error);
+      }
+    }
+
+    function geocodeAndPlaceMarker(item) {
+      geocoder.geocode({ address: item.place }, (results, status) => {
+        if (status === "OK") {
+          // 상태 및 유형에 따른 마커 색상 결정
+          let markerColor = "#EA4335"; // 기본 빨강
+          if (item.status === "완료") markerColor = "#34A853"; // 완료는 초록색
+          else if (item.status === "진행 중") markerColor = "#FBBC05"; // 진행중은 노란색
+          
+          if (item.type === "숙박" || item.type === "체크인") markerColor = "#4285F4"; // 숙박/체크인은 파란색
+
+          // 구글맵 검색 URL 생성 (정확한 연동의 핵심)
+          // 장소 이름을 구글맵 쿼리로 전달하여 정확한 길찾기/리뷰 페이지 오픈
+          const googleMapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.place)}`;
+
+          const marker = new google.maps.Marker({
+            map: map,
+            position: results[0].geometry.location,
+            title: item.title,
+            icon: {
+              path: google.maps.SymbolPath.CIRCLE,
+              scale: 8,
+              fillColor: markerColor,
+              fillOpacity: 1,
+              strokeWeight: 2,
+              strokeColor: "#FFFFFF"
+            }
+          });
+
+          const infoWindow = new google.maps.InfoWindow({
+            content: `
+              <div class="info-window">
+                <h3>${item.title}</h3>
+                <p><strong>일정:</strong> ${item.date}</p>
+                <p><strong>유형:</strong> ${item.type} | <strong>상태:</strong> ${item.status}</p>
+                <p><strong>장소:</strong> ${item.place}</p>
+                <a href="${googleMapUrl}" target="_blank" class="btn-google">구글맵에서 정확히 보기/길찾기</a>
+              </div>
+            `
+          });
+
+          marker.addListener("click", () => {
+            infoWindow.open(map, marker);
+          });
+        }
+      });
+    }
+  </script>
+  <!-- 구글맵 API 호출 -->
+  <script async defer src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&callback=initMap"></script>
+</body>
+</html>
