@@ -3,35 +3,77 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>JAPAN</title>
-  <link rel="apple-touch-icon" href="icon.png">
-  <link rel="icon" href="icon.png">
+  <title>일본 37일 여행 지도</title>
+  
+  <!-- 모바일 홈 화면 아이콘 & 파비콘 (후지산 & 벚꽃 핀 프리미엄 아이콘 내장) -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%231d4ed8'/%3E%3Cstop offset='100%25' stop-color='%231e3a8a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23bg)'/%3E%3Cpath d='M250 210l60 110-30 40h-80z' fill='%231e3a8a' opacity='0.4'/%3E%3Cpath d='M256 120c-60 0-108 48-108 108 0 76 108 166 108 166s108-90 108-166c0-60-48-108-108-108zm0 144c-20 0-36-16-36-36s16-36 36-36 36 16 36 36-16 36-36 36z' fill='%23ffffff'/%3E%3Cpath d='M256 148c-44 0-80 36-80 80 0 56 80 124 80 124s80-68 80-124c0-44-36-80-80-80zm0 104c-13.2 0-24-10.8-24-24s10.8-24 24-24 24 10.8 24 24-10.8 24-24 24z' fill='%232563eb'/%3E%3Cpath d='M244.5 213.5l1.5-5 1.5 5h5l-4 3 1.5 5-4.5-3.5-4.5 3.5 1.5-5-4-3z' fill='%23ef4444'/%3E%3Cpath d='M330 330c0-60-40-100-74-130l-15 35 30 55z' fill='%2338bdf8' opacity='0.3'/%3E%3Cpath d='M256 220l54 90h-108z' fill='%231e40af'/%3E%3Cpath d='M256 220l18 30h-36z' fill='%23ffffff'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%231d4ed8'/%3E%3Cstop offset='100%25' stop-color='%231e3a8a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23bg)'/%3E%3Cpath d='M250 210l60 110-30 40h-80z' fill='%231e3a8a' opacity='0.4'/%3E%3Cpath d='M256 120c-60 0-108 48-108 108 0 76 108 166 108 166s108-90 108-166c0-60-48-108-108-108zm0 144c-20 0-36-16-36-36s16-36 36-36 36 16 36 36-16 36-36 36z' fill='%23ffffff'/%3E%3Cpath d='M256 148c-44 0-80 36-80 80 0 56 80 124 80 124s80-68 80-124c0-44-36-80-80-80zm0 104c-13.2 0-24-10.8-24-24s10.8-24 24-24 24 10.8 24 24-10.8 24-24 24z' fill='%232563eb'/%3E%3Cpath d='M244.5 213.5l1.5-5 1.5 5h5l-4 3 1.5 5-4.5-3.5-4.5 3.5 1.5-5-4-3z' fill='%23ef4444'/%3E%3Cpath d='M330 330c0-60-40-100-74-130l-15 35 30 55z' fill='%2338bdf8' opacity='0.3'/%3E%3Cpath d='M256 220l54 90h-108z' fill='%231e40af'/%3E%3Cpath d='M256 220l18 30h-36z' fill='%23ffffff'/%3E%3C/svg%3E">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="일본여행지도">
+
   <style>
     :root {
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
-      --bg-glass: rgba(255, 255, 255, 0.94);
+      --bg-glass: rgba(255, 255, 255, 0.95);
       --text-main: #111827;
-      --text-sub: #6b7280;
+      --text-sub: #4b5563;
       --border: #e5e7eb;
-      --shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, sans-serif; }
-    body, html { width: 100%; height: 100%; overflow: hidden; background: #f3f4f6; }
-    #map { width: 100%; height: 100%; }
+    body, html { width: 100%; height: 100%; overflow: hidden; background: #f3f4f6; position: relative; }
+    #map { width: 100%; height: 100%; z-index: 1; }
 
-    /* 상단 플로팅 컨트롤: 모바일에서도 가로 스크롤 없이 한눈에 들어오는 2단 구조 */
-    .top-bar {
+    /* 토글 우측 상단 정사각형 햄버거/세팅 버튼 */
+    .menu-toggle {
       position: absolute;
       top: 10px;
+      right: 10px;
+      z-index: 100;
+      width: 44px;
+      height: 44px;
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+      pointer-events: auto;
+      transition: background 0.15s;
+    }
+    .menu-toggle:hover { background: #f3f4f6; }
+    .menu-toggle span { display: block; width: 22px; height: 3px; background: var(--text-main); border-radius: 2px; transition: 0.2s; }
+    .menu-toggle.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu-toggle.active span:nth-child(2) { opacity: 0; }
+    .menu-toggle.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* 상단 플로팅 필터 & 도구: 기본 숨김 상태, 활성화 시 아래로 슬라이드 */
+    .top-bar {
+      position: absolute;
+      top: 64px; /* 토글 버튼 아래 위치 */
       left: 10px;
       right: 10px;
-      z-index: 10;
+      z-index: 90;
       display: flex;
       flex-direction: column;
       gap: 6px;
       pointer-events: none;
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: all 0.25s ease-out;
+      visibility: hidden;
+    }
+    .top-bar.open {
+      opacity: 1;
+      transform: translateY(0);
+      visibility: visible;
     }
 
     .control-row {
@@ -40,26 +82,25 @@
       gap: 4px;
       background: var(--bg-glass);
       backdrop-filter: blur(10px);
-      padding: 6px 8px;
+      padding: 8px;
       border-radius: 14px;
       box-shadow: var(--shadow);
       border: 1px solid rgba(255,255,255,0.7);
       pointer-events: auto;
       align-items: center;
-      justify-content: space-between;
     }
 
     .type-chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 3px;
+      gap: 4px;
       width: 100%;
     }
 
     .chip {
       border: none;
       background: #f3f4f6;
-      padding: 4px 7px;
+      padding: 5px 8px;
       border-radius: 8px;
       font-size: 11px;
       font-weight: 600;
@@ -69,7 +110,6 @@
       text-align: center;
       transition: all 0.15s ease;
     }
-
     .chip:hover { background: #e5e7eb; color: var(--text-main); }
     .chip.active { background: var(--text-main); color: #fff; }
 
@@ -85,7 +125,7 @@
       border: 1px solid var(--border);
       background: #fff;
       border-radius: 8px;
-      padding: 5px 8px;
+      padding: 6px 10px;
       font-size: 12px;
       font-weight: 700;
       color: var(--text-main);
@@ -97,7 +137,7 @@
       border: none;
       background: #eff6ff;
       color: var(--primary);
-      padding: 5px 9px;
+      padding: 6px 10px;
       border-radius: 8px;
       font-size: 11px;
       font-weight: 700;
@@ -112,7 +152,7 @@
     /* 하단 요약 & 일정 추가 버튼 */
     .bottom-controls {
       position: absolute;
-      bottom: 20px;
+      bottom: 24px;
       right: 12px;
       left: 12px;
       z-index: 10;
@@ -146,11 +186,9 @@
       font-weight: 700;
       box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
       cursor: pointer;
-      transition: transform 0.15s, background 0.15s;
     }
-    .fab-add:hover { background: var(--primary-hover); transform: translateY(-2px); }
 
-    /* 모달 (실시간 일정 입력창) */
+    /* 모달 */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -192,7 +230,6 @@
       outline: none;
       background: #fff;
     }
-    input:focus, select.form-input:focus { border-color: var(--primary); }
 
     .checkbox-row {
       display: flex;
@@ -217,9 +254,8 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .btn-submit:hover { background: var(--primary-hover); }
 
-    /* 구글맵 인포윈도우 커스텀 */
+    /* 구글맵 인포윈도우 */
     .iw-box { padding: 4px; min-width: 210px; max-width: 250px; }
     .iw-badge { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 700; color: #fff; margin-bottom: 5px; }
     .iw-title { font-size: 14px; font-weight: 700; color: #111827; margin-bottom: 4px; }
@@ -231,7 +267,7 @@
 
     .toast {
       position: fixed;
-      top: 110px;
+      top: 15px;
       left: 50%;
       transform: translateX(-50%);
       background: #111827;
@@ -251,8 +287,15 @@
 </head>
 <body>
 
-  <!-- 상단 2줄 컴팩트 컨트롤 바 (모바일 가로 슬라이드 없음) -->
-  <div class="top-bar">
+  <!-- 토글 우측 상단 사각형 세팅 버튼 -->
+  <button class="menu-toggle" id="menuToggle" aria-label="필터 및 설정 열기">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <!-- 상단 2줄 컴팩트 컨트롤 바 (설정 버튼 클릭 시에만 드러남) -->
+  <div class="top-bar" id="topBar">
     <div class="control-row">
       <div class="type-chips" id="typeFilters">
         <button class="chip active" data-type="ALL">전체</button>
@@ -379,17 +422,9 @@
     let currentDay = "ALL";
 
     const TYPE_COLORS = {
-      "여행": "#3b82f6",
-      "체크인": "#a855f7",
-      "식사": "#f97316",
-      "체험": "#ec4899",
-      "교통": "#eab308",
-      "관광": "#10b981",
-      "쇼핑": "#8b5cf6",
-      "휴식": "#64748b"
+      "여행": "#3b82f6", "체크인": "#a855f7", "식사": "#f97316", "체험": "#ec4899", "교통": "#eab308", "관광": "#10b981", "쇼핑": "#8b5cf6", "휴식": "#64748b"
     };
 
-    // 노션 표의 실제 옵션 표기(1~12일차, 13일, 14~15일차, 16~37일)에 맞춰 자동 생성
     function getDayLabel(i) {
       if (i <= 12 || i === 14 || i === 15) return `${i}일차`;
       return `${i}일`;
@@ -431,6 +466,15 @@
     }
 
     function setupEventListeners() {
+      // ⚙️ 사각 토글 클릭시에만 숨겨진 필터 바 보이기
+      const menuToggle = document.getElementById("menuToggle");
+      const topBar = document.getElementById("topBar");
+
+      menuToggle.addEventListener("click", () => {
+        menuToggle.classList.toggle("active");
+        topBar.classList.toggle("open");
+      });
+
       document.querySelectorAll("#typeFilters .chip").forEach(btn => {
         btn.addEventListener("click", () => {
           document.querySelectorAll("#typeFilters .chip").forEach(b => b.classList.remove("active"));
@@ -476,7 +520,7 @@
             fillOpacity: 1,
             strokeWeight: 1.5,
             strokeColor: "#ffffff",
-            scale: 1.5,
+            scale: 1.4,
             anchor: new google.maps.Point(12, 22)
           }
         });
@@ -516,8 +560,7 @@
     let clickedLat = null, clickedLng = null;
 
     function openModal(prefillPlace = "", lat = null, lng = null) {
-      clickedLat = lat;
-      clickedLng = lng;
+      clickedLat = lat; clickedLng = lng;
       document.getElementById("inPlace").value = prefillPlace;
       if (currentDay !== "ALL") document.getElementById("inDay").value = currentDay;
       if (currentType !== "ALL") document.getElementById("inType").value = currentType;
@@ -584,7 +627,6 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(schedules));
     }
 
-    // 노션 '일정' 표 열 순서 100% 일치 CSV 다운로드
     function downloadNotionCSV() {
       if (schedules.length === 0) return showToast("저장할 일정이 없습니다.");
       const header = "활동,날짜,시간,장소,유형,상태,예상 비용,예약됨,비고";
@@ -598,7 +640,7 @@
       link.href = URL.createObjectURL(blob);
       link.download = "japan_schedule.csv";
       link.click();
-      showToast("CSV 다운로드 완료! '일정' 표 우측 상단 ...에서 병합하세요.");
+      showToast("CSV 다운로드 완료! '일정' 표 우측 ...에서 병합하세요.");
     }
 
     function exportData() {
