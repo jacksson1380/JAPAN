@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="color-scheme" content="light only">
-  <title>TABILOG</title>
+  <title>TABILOG · 타비로그 일본 여행 플래너</title>
   <link rel="apple-touch-icon" href="icon.png">
   <link rel="icon" type="image/png" href="icon.png">
   <meta name="mobile-web-app-capable" content="yes">
@@ -31,6 +31,8 @@
       background: var(--bg-base); color: var(--text-main);
       display: flex; flex-direction: column;
     }
+
+    /* 상단 헤더 */
     .app-header {
       background: var(--bg-base); padding: 9px 14px;
       display: flex; align-items: center; justify-content: space-between;
@@ -49,6 +51,7 @@
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .trip-switcher-caret { font-size: 10px; color: var(--green-deep); flex-shrink: 0; }
+
     .header-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .lang-group {
       display: flex; background: var(--bg-card); border: 1px solid var(--border);
@@ -64,6 +67,8 @@
       background: var(--bg-card); font-size: 14px; display: flex; align-items: center;
       justify-content: center; cursor: pointer;
     }
+
+    /* 일차 + 실제 날짜 가로 탭 바 */
     .day-tabs-bar {
       display: flex; align-items: center; gap: 6px; padding: 8px 14px;
       background: var(--bg-base); overflow-x: auto; border-bottom: 1px solid var(--border);
@@ -77,10 +82,15 @@
       font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.15s;
     }
     .day-tab.active { background: var(--green-deep); color: #fff; border-color: var(--green-deep); }
+
+    /* 메인 작업 영역 */
     .main-workspace { flex: 1; display: flex; flex-direction: column; overflow: hidden; position: relative; }
     @media (min-width: 768px) { .main-workspace { flex-direction: row; } }
+
     .map-wrapper { flex: 1; position: relative; min-height: 40%; background: #E2E8F0; }
     #map { width: 100%; height: 100%; }
+
+    /* 지도 오프라인/로드 실패 시 폴백 안내 */
     .map-fallback {
       position: absolute; inset: 0; background: #F1F5F9;
       display: none; flex-direction: column; align-items: center; justify-content: center;
@@ -89,12 +99,15 @@
     .map-fallback.show { display: flex; }
     .map-fallback strong { color: var(--text-main); font-size: 14px; margin-bottom: 6px; }
     .map-fallback p { font-size: 12.5px; line-height: 1.5; max-width: 280px; }
+
     .fab-add {
       position: absolute; bottom: 14px; right: 14px; z-index: 15;
       background: var(--green-deep); color: #fff; border: none;
       padding: 11px 16px; border-radius: 999px; font-size: 13px; font-weight: 800;
       box-shadow: 0 6px 18px rgba(33, 136, 72, 0.35); cursor: pointer;
     }
+
+    /* 우측/하단 독립 일정 패널 */
     .schedule-panel {
       background: var(--bg-base); border-top: 1px solid var(--border);
       display: flex; flex-direction: column; max-height: 52%; flex-shrink: 0;
@@ -102,19 +115,23 @@
     @media (min-width: 768px) {
       .schedule-panel { width: 390px; max-height: 100%; border-top: none; border-left: 1px solid var(--border); }
     }
+
     .storage-notice {
       padding: 6px 14px; background: var(--green-tint); border-bottom: 1px solid var(--green-border);
       font-size: 11px; font-weight: 700; color: var(--green-deep);
-      display: flex; justify-content: space-between; align-items: center;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
+
     .schedule-list { flex: 1; overflow-y: auto; padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; }
     .empty-state { text-align: center; padding: 28px 12px; color: var(--text-sub); font-size: 13px; line-height: 1.5; }
+
     .schedule-card {
       background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 14px;
       padding: 10px 12px; display: flex; align-items: center; justify-content: space-between;
       gap: 8px; cursor: pointer; transition: 0.15s;
     }
     .schedule-card.selected { border-color: var(--green-deep); background: var(--green-tint); }
+
     .card-left { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
     .order-badge {
       width: 24px; height: 24px; border-radius: 50%; border: 1.8px solid var(--green-deep);
@@ -123,20 +140,29 @@
     }
     .order-badge.no-pin { border-style: dashed; color: var(--text-sub); border-color: #94A3B8; font-size: 11px; }
     .schedule-card.selected .order-badge:not(.no-pin) { background: var(--green-deep); color: #fff; }
+
     .card-thumb { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; border: 1px solid var(--border); flex-shrink: 0; }
     .card-info { min-width: 0; flex: 1; }
+    .card-title-row { display: flex; align-items: center; gap: 5px; min-width: 0; }
     .card-title { font-size: 13.5px; font-weight: 800; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .booked-badge {
+      flex-shrink: 0; font-size: 10px; font-weight: 800; padding: 1px 5px;
+      border-radius: 5px; background: var(--green-tint); color: var(--green-deep); border: 1px solid var(--green-border);
+    }
     .card-sub { font-size: 11.5px; color: var(--text-sub); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .card-addr { font-size: 10.5px; color: #94A3B8; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
     .card-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
     .card-cost { font-size: 13px; font-weight: 800; color: var(--text-main); }
-    .mini-btns { display: flex; align-items: center; gap: 3px; }
+    .mini-btns { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; justify-content: flex-end; }
     .mini-btn {
       padding: 3px 6px; border-radius: 6px; border: 1px solid var(--border);
       background: var(--bg-base); color: var(--text-sub); font-size: 10.5px; font-weight: 700; cursor: pointer;
     }
     .mini-btn:hover { border-color: var(--green-deep); color: var(--green-deep); }
     .mini-btn.del:hover { border-color: var(--danger); color: var(--danger); }
+
+    /* 하단 3단 예산 요약 바 */
     .budget-footer {
       background: var(--bg-card); border-top: 1px solid var(--border);
       padding: 10px 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; flex-shrink: 0;
@@ -145,6 +171,8 @@
     .budget-item strong { display: block; font-size: 14px; font-weight: 800; color: var(--text-main); margin-top: 2px; }
     .budget-item.remain strong { color: var(--green-deep); }
     .budget-item.over strong { color: var(--danger); }
+
+    /* 모달 공통 */
     .modal-overlay {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.48); z-index: 100;
       display: none; align-items: center; justify-content: center; padding: 14px;
@@ -157,6 +185,7 @@
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .modal-header h2 { font-size: 16px; font-weight: 800; color: var(--green-deep); }
     .btn-close { background: none; border: none; font-size: 18px; color: var(--text-sub); cursor: pointer; }
+
     .form-group { margin-bottom: 10px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     label { display: block; font-size: 11px; font-weight: 700; color: var(--text-sub); margin-bottom: 4px; }
@@ -165,6 +194,8 @@
       font-size: 13px; color: var(--text-main); background: var(--bg-base); outline: none;
     }
     input:focus, select.form-input:focus { border-color: var(--green-deep); background: #fff; }
+
+    /* 장소 검색 및 핀 위치 미리보기 박스 */
     .place-search-row { display: flex; gap: 6px; }
     .btn-verify {
       padding: 0 12px; border-radius: 10px; border: 1.5px solid var(--green-deep);
@@ -179,28 +210,46 @@
     .verify-box.show { display: block; }
     .verify-box strong { display: block; color: var(--green-deep); margin-bottom: 2px; }
     .candidate-item {
-      padding: 6px 8px; margin-top: 4px; border-radius: 7px; background: #fff;
-      border: 1px solid var(--border); cursor: pointer; font-size: 11.5px;
+      padding: 7px 9px; margin-top: 5px; border-radius: 8px; background: #fff;
+      border: 1px solid var(--border); cursor: pointer; font-size: 11.5px; line-height: 1.35;
     }
     .candidate-item:hover { border-color: var(--green-deep); }
+    .candidate-name { font-weight: 800; color: var(--text-main); display: block; }
+    .candidate-addr { font-size: 10.5px; color: var(--text-sub); }
+
     .checkbox-row {
       display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700;
       color: var(--text-main); margin-bottom: 8px; cursor: pointer;
     }
     .checkbox-row input { width: auto; }
+
     .photo-preview { width: 100%; max-height: 120px; object-fit: cover; border-radius: 10px; margin-top: 6px; display: none; border: 1px solid var(--border); }
     .btn-submit {
       width: 100%; margin-top: 8px; padding: 12px; background: var(--green-deep); color: #fff;
       border: none; border-radius: 12px; font-size: 14px; font-weight: 800; cursor: pointer;
     }
+
+    /* 여행 관리 리스트 및 저장소 상태 카드 */
     .trip-item {
-      border: 1.5px solid var(--border); border-radius: 12px; padding: 11px 12px;
-      margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
+      border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 12px;
+      margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
       cursor: pointer;
     }
     .trip-item.active { border-color: var(--green-deep); background: var(--green-tint); }
-    .trip-item-title { font-size: 13.5px; font-weight: 800; color: var(--text-main); }
+    .trip-item-info { min-width: 0; flex: 1; }
+    .trip-item-title { font-size: 13.5px; font-weight: 800; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .trip-item-sub { font-size: 11.5px; color: var(--text-sub); margin-top: 2px; }
+    .trip-item-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+
+    .storage-meter {
+      background: var(--bg-base); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; margin-bottom: 12px; font-size: 11.5px;
+    }
+    .storage-meter-top { display: flex; justify-content: space-between; font-weight: 800; margin-bottom: 6px; }
+    .storage-bar-bg { height: 7px; border-radius: 999px; background: #E2E8F0; overflow: hidden; }
+    .storage-bar-fill { height: 100%; background: var(--green-deep); width: 0%; transition: width 0.25s; }
+
+    /* 설정 그리드 */
     .settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
     .setting-btn {
       padding: 12px 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-base);
@@ -208,18 +257,29 @@
       display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center;
     }
     .setting-btn.primary { background: var(--green-tint); border-color: var(--green-border); color: var(--green-deep); }
-    .iw-box { padding: 2px; min-width: 190px; max-width: 240px; color: #0F172A; }
+
+    /* 말풍선 */
+    .iw-box { padding: 2px; min-width: 195px; max-width: 245px; color: #0F172A; }
     .iw-photo { width: 100%; height: 90px; object-fit: cover; border-radius: 8px; margin-bottom: 6px; }
     .iw-tag { display: inline-block; padding: 2px 6px; border-radius: 5px; font-size: 10.5px; font-weight: 700; background: #ECFDF3; color: #218848; margin-bottom: 4px; }
     .iw-title { font-size: 13.5px; font-weight: 800; margin-bottom: 3px; }
     .iw-desc { font-size: 11.5px; color: #475569; line-height: 1.4; margin-bottom: 8px; }
-    .iw-btn { display: block; width: 100%; padding: 6px; border-radius: 7px; background: #218848; color: #fff; font-size: 11.5px; font-weight: 700; text-align: center; text-decoration: none; border: none; cursor: pointer; }
+    .iw-btn-row { display: flex; gap: 5px; }
+    .iw-btn { flex: 1; display: block; padding: 6px; border-radius: 7px; background: #218848; color: #fff; font-size: 11px; font-weight: 700; text-align: center; text-decoration: none; border: none; cursor: pointer; }
+    .iw-btn.secondary { background: #F1F5F9; color: #0F172A; }
+
+    /* 실행 취소(Undo) 지원 토스트 */
     .toast {
       position: fixed; top: 54px; left: 50%; transform: translateX(-50%);
-      background: var(--green-deep); color: #fff; padding: 8px 16px; border-radius: 999px;
-      font-size: 12px; font-weight: 700; z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.2s; white-space: nowrap;
+      background: var(--green-deep); color: #fff; padding: 8px 14px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; z-index: 200; opacity: 0; pointer-events: none;
+      transition: opacity 0.2s; white-space: nowrap; display: flex; align-items: center; gap: 8px;
     }
-    .toast.show { opacity: 1; }
+    .toast.show { opacity: 1; pointer-events: auto; }
+    .toast-undo-btn {
+      background: #fff; color: var(--green-deep); border: none; border-radius: 999px;
+      padding: 2px 8px; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -247,7 +307,7 @@
         <button class="lang-btn" id="btnLangEn" onclick="setLanguage('en')">EN</button>
         <button class="lang-btn" id="btnLangJa" onclick="setLanguage('ja')">JA</button>
       </div>
-      <button class="icon-btn" onclick="openModal('settingsModal')" title="Settings">⚙️</button>
+      <button class="icon-btn" onclick="openSettingsModal()" title="Settings">⚙️</button>
     </div>
   </header>
 
@@ -286,6 +346,7 @@
     </section>
   </main>
 
+  <!-- 1. 일정 추가/수정 모달 -->
   <div class="modal-overlay" id="scheduleModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -296,16 +357,16 @@
         <input type="hidden" id="editItemId" value="">
         <div class="form-group">
           <label data-i18n="lblTitle">할 일 / 항목명</label>
-          <input type="text" id="inTitle" required placeholder="예: 간사이 패스 3일권 / 구로몬시장 점심">
+          <input type="text" id="inTitle" required placeholder="예: 간사이 패스 3일권 / 이치란 라멘">
         </div>
         <label class="checkbox-row">
           <input type="checkbox" id="inNoPlace" onchange="toggleNoPlaceMode()">
           <span data-i18n="lblNoPlace">장소 없는 비용으로 등록 (교통패스, 유심, 보험 등)</span>
         </label>
         <div class="form-group" id="placeFieldGroup">
-          <label data-i18n="lblPlace">장소 검색 및 핀 위치 확인 (동명 역·체인점 구분)</label>
+          <label data-i18n="lblPlace">상호·장소 검색 및 핀 위치 확인 (동명 역·체인점 구분)</label>
           <div class="place-search-row">
-            <input type="text" id="inPlace" placeholder="예: 도톤보리 이치란 본점 / 신주쿠역">
+            <input type="text" id="inPlace" placeholder="예: 도톤보리 이치란 본점 / 난카이 난바역">
             <button type="button" class="btn-verify" onclick="verifyPlaceLocation()" data-i18n="btnVerify">위치 확인</button>
           </div>
           <div class="verify-box" id="verifyBox"></div>
@@ -330,6 +391,10 @@
             <input type="number" id="inCost" value="0" min="0">
           </div>
         </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="inBooked">
+          <span data-i18n="lblBooked">예약 / 결제 완료 (Notion '예약됨' 열 연동)</span>
+        </label>
         <div class="form-group">
           <label data-i18n="lblPhoto">추억 사진 1장 (선택 · 용량 부족 시 일정만 안전 보존)</label>
           <input type="file" id="inPhoto" accept="image/*" onchange="handlePhotoCompress(event)">
@@ -344,17 +409,19 @@
     </div>
   </div>
 
+  <!-- 2. 여행 선택, 수정/삭제 및 새 여행 생성 모달 -->
   <div class="modal-overlay" id="tripModal">
     <div class="modal-card">
       <div class="modal-header">
-        <h2 data-i18n="modalTripTitle">내 여행 목록 및 새 여행 만들기</h2>
+        <h2 data-i18n="modalTripTitle">내 여행 목록 및 여행 설정</h2>
         <button class="btn-close" onclick="closeModal('tripModal')">✕</button>
       </div>
       <div id="tripListContainer"></div>
       <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;">
-      <form onsubmit="handleCreateTrip(event)">
+      <form id="tripForm" onsubmit="handleSaveTrip(event)">
+        <input type="hidden" id="editTripId" value="">
         <div class="form-group">
-          <label data-i18n="lblNewTripName">새 여행명</label>
+          <label id="tripFormTitleLabel" data-i18n="lblNewTripName">새 여행 만들기 (여행명)</label>
           <input type="text" id="newTripName" required placeholder="예: 오사카·교토 4박 5일 미식 여행">
         </div>
         <div class="form-row">
@@ -371,16 +438,26 @@
           <label data-i18n="lblDailyBudget">1일 기준 목표 예산 (JP¥)</label>
           <input type="number" id="newTripBudget" value="15000" min="0" required>
         </div>
-        <button type="submit" class="btn-submit" data-i18n="btnCreateTrip">새 여행 생성하기</button>
+        <button type="submit" class="btn-submit" id="tripSubmitBtn" data-i18n="btnCreateTrip">새 여행 생성하기</button>
       </form>
     </div>
   </div>
 
+  <!-- 3. 설정, 저장소 용량, 파일 백업/복원 및 Notion CSV 내보내기 모달 -->
   <div class="modal-overlay" id="settingsModal">
     <div class="modal-card">
       <div class="modal-header">
         <h2 data-i18n="modalSettingsTitle">데이터 백업 · 복원 및 Notion 연동</h2>
         <button class="btn-close" onclick="closeModal('settingsModal')">✕</button>
+      </div>
+      <div class="storage-meter">
+        <div class="storage-meter-top">
+          <span data-i18n="storageUsageLabel">기기 저장소 사용량</span>
+          <span id="storageUsageText">0 KB / 5,120 KB</span>
+        </div>
+        <div class="storage-bar-bg">
+          <div class="storage-bar-fill" id="storageBarFill"></div>
+        </div>
       </div>
       <div class="settings-grid">
         <button class="setting-btn primary" onclick="exportBackupFile()">
@@ -407,11 +484,12 @@
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast"><span id="toastMsg"></span><button class="toast-undo-btn" id="toastUndoBtn" style="display:none" onclick="handleUndoAction()"></button></div>
 
   <script>
     const GOOGLE_MAPS_API_KEY = "AIzaSyALclczMF8Hg79RYxBAtIOPZhH7uGyxyJg";
     const APP_STORAGE_KEY = "tabilog_v1_state";
+    const SCHEMA_VERSION = 2;
 
     const I18N = {
       ko: {
@@ -423,26 +501,35 @@
         mapErrDesc: "오프라인이거나 지도 연결이 원활하지 않아도 일정표에서 저장된 장소, 주소, 예산을 모두 확인하고 수정할 수 있습니다.",
         modalAddTitle: "일정 및 비용 등록", modalEditTitle: "일정 및 비용 수정",
         lblTitle: "할 일 / 항목명", lblNoPlace: "장소 없는 비용으로 등록 (교통패스, 유심, 보험 등)",
-        lblPlace: "장소 검색 및 핀 위치 확인 (동명 역·체인점 구분)", btnVerify: "위치 확인",
+        lblPlace: "상호·장소 검색 및 핀 위치 확인 (동명 역·체인점 구분)", btnVerify: "위치 확인",
         lblDay: "일차 (날짜)", lblType: "유형", lblTime: "방문 시간", lblCost: "예상 비용 (JP¥)",
+        lblBooked: "예약 / 결제 완료 (Notion '예약됨' 열 연동)", bookedTag: "예약됨",
         lblPhoto: "추억 사진 1장 (선택 · 용량 부족 시 일정만 안전 보존)", lblNote: "메모 (비고)", btnSave: "저장하기",
-        modalTripTitle: "내 여행 목록 및 새 여행 만들기", lblNewTripName: "새 여행명",
-        lblStartDate: "출발일", lblEndDate: "종료일", lblDailyBudget: "1일 기준 목표 예산 (JP¥)", btnCreateTrip: "새 여행 생성하기",
+        modalTripTitle: "내 여행 목록 및 여행 설정", lblNewTripName: "새 여행 만들기 (여행명)", lblEditTripName: "여행 정보 수정 (여행명)",
+        lblStartDate: "출발일", lblEndDate: "종료일", lblDailyBudget: "1일 기준 목표 예산 (JP¥)",
+        btnCreateTrip: "새 여행 생성하기", btnUpdateTrip: "여행 정보 수정 완료",
         modalSettingsTitle: "데이터 백업 · 복원 및 Notion 연동",
+        storageUsageLabel: "기기 저장소 사용량",
         btnExportFile: "백업 파일 내보내기 (일정·사진·예산)", btnImportFile: "백업 파일 복원하기",
         btnNotionCsv: "Notion 일정 CSV 저장", btnNotionSample: "Notion 예시 CSV 받기",
         settingsDesc: "* 기기를 변경할 때는 [백업 파일 내보내기]로 저장한 .json 파일을 새 기기에서 불러오세요. 복원 전 여행명과 일정 건수를 먼저 확인합니다.",
         emptyMsg: "등록된 일정이 없습니다.<br>하단 [+ 일정 / 비용 추가] 버튼으로 첫 계획을 세워보세요!",
-        noPlaceTag: "장소 없음 (패스·기타)", editBtn: "수정", delBtn: "삭제", gmapBtn: "구글맵 길찾기",
+        noPlaceTag: "장소 없음 (패스·기타)", editBtn: "수정", delBtn: "삭제",
+        moveToDayBtn: "날짜이동", gmapBtn: "구글맵 길찾기", addPoiBtn: "+ 일정에 바로 추가",
+        promptMoveDay: (maxDay) => `이동할 일차 번호를 입력하세요 (1 ~ ${maxDay}):`,
         dayLabel: (n, dateStr) => dateStr ? `${n}일차 · ${dateStr}` : `${n}일차`,
-        verifySearching: "위치를 확인하는 중...",
-        verifyFound: "확정된 주소 및 좌표 (이 지점으로 핀이 꽂힙니다):",
-        verifyMulti: "동명/유사 지점이 여러 곳입니다. 아래에서 정확한 지점을 선택하세요:",
+        todayAutoToast: (dayNum) => `📅 오늘 여행 일정(${dayNum}일차)으로 바로 열었습니다.`,
+        verifySearching: "상호 및 주소를 확인하는 중...",
+        verifyFound: "확정된 지점 및 좌표 (이 지점으로 핀이 꽂힙니다):",
+        verifyMulti: "동명 체인점·지점이 여러 곳입니다. 아래에서 정확한 지점을 선택하세요:",
         verifyNotFound: "일치하는 장소를 찾지 못했습니다. 역명이나 도시명을 함께 입력해 보세요.",
         verifyRequired: "장소 일정을 저장하기 전에 [위치 확인] 버튼을 눌러 정확한 지점을 확정해 주세요.",
         msgSaved: "✅ 이 기기에 저장되었습니다.",
-        msgDeleted: "🗑️ 일정이 삭제되었습니다.",
+        msgDeleted: "🗑️ 삭제되었습니다.",
+        undoBtn: "실행 취소",
         confirmDelete: "이 일정을 삭제할까요?",
+        confirmDeleteTrip: (name, count, totalCost) => `'${name}' 여행을 삭제할까요?\n- 포함 일정: ${count}건\n- 예상 지출 합계: ¥${Number(totalCost || 0).toLocaleString()}`,
+        msgLastTripWarn: "최소 1개의 여행은 유지되어야 합니다. 새 여행을 먼저 만든 뒤 삭제해 주세요.",
         confirmRestore: (name, count) => `백업 파일 확인:\n- 여행명: ${name}\n- 일정/비용 건수: ${count}건\n\n현재 기기의 기존 기록을 이 백업 데이터로 교체할까요?`,
         msgRestored: "🔄 백업 파일 복원이 완료되었습니다.",
         msgRestoreErr: "❌ 올바른 TABILOG 백업(.json) 파일이 아닙니다.",
@@ -459,26 +546,35 @@
         mapErrDesc: "Even offline, your saved schedules, addresses, and budgets remain fully accessible and editable in the list.",
         modalAddTitle: "Add Plan or Expense", modalEditTitle: "Edit Plan or Expense",
         lblTitle: "Activity / Expense Title", lblNoPlace: "Expense without location (Rail Pass, SIM, Insurance)",
-        lblPlace: "Search Place & Verify Pin (Distinguish branches/stations)", btnVerify: "Verify Pin",
+        lblPlace: "Search Place / Store & Verify Pin", btnVerify: "Verify Pin",
         lblDay: "Day (Date)", lblType: "Category", lblTime: "Time", lblCost: "Est. Cost (JP¥)",
+        lblBooked: "Booked / Paid (Syncs with Notion 'Booked')", bookedTag: "Booked",
         lblPhoto: "Memory Photo (Optional · Text saved even if storage is full)", lblNote: "Notes", btnSave: "Save",
-        modalTripTitle: "My Trips & Create New Trip", lblNewTripName: "Trip Name",
-        lblStartDate: "Start Date", lblEndDate: "End Date", lblDailyBudget: "Daily Target Budget (JP¥)", btnCreateTrip: "Create Trip",
+        modalTripTitle: "My Trips & Trip Settings", lblNewTripName: "Create New Trip (Name)", lblEditTripName: "Edit Trip Details (Name)",
+        lblStartDate: "Start Date", lblEndDate: "End Date", lblDailyBudget: "Daily Target Budget (JP¥)",
+        btnCreateTrip: "Create Trip", btnUpdateTrip: "Save Trip Changes",
         modalSettingsTitle: "Backup, Restore & Notion Export",
+        storageUsageLabel: "Device Storage Usage",
         btnExportFile: "Export Backup File (Plans·Photos·Budget)", btnImportFile: "Restore Backup File",
         btnNotionCsv: "Export Notion CSV", btnNotionSample: "Download Notion Sample CSV",
         settingsDesc: "* Export a .json backup file to transfer all plans, photos, and budgets to another device. You will confirm trip details before replacing data.",
         emptyMsg: "No plans yet.<br>Tap [+ Add Plan / Cost] to start planning!",
-        noPlaceTag: "No location (Pass / Fee)", editBtn: "Edit", delBtn: "Delete", gmapBtn: "Directions",
+        noPlaceTag: "No location (Pass / Fee)", editBtn: "Edit", delBtn: "Delete",
+        moveToDayBtn: "Move Day", gmapBtn: "Directions", addPoiBtn: "+ Add to Trip",
+        promptMoveDay: (maxDay) => `Enter target day number (1 ~ ${maxDay}):`,
         dayLabel: (n, dateStr) => dateStr ? `Day ${n} · ${dateStr}` : `Day ${n}`,
-        verifySearching: "Verifying location...",
-        verifyFound: "Confirmed Address & Coordinates:",
-        verifyMulti: "Multiple matching places found. Select the exact branch:",
+        todayAutoToast: (dayNum) => `📅 Opened today's itinerary (Day ${dayNum}).`,
+        verifySearching: "Searching place & address...",
+        verifyFound: "Confirmed Branch & Coordinates:",
+        verifyMulti: "Multiple matching branches found. Select the exact one:",
         verifyNotFound: "Place not found. Try adding the city or station name.",
         verifyRequired: "Please click [Verify Pin] to confirm the exact location before saving.",
         msgSaved: "✅ Saved to this device.",
-        msgDeleted: "🗑️ Plan deleted.",
+        msgDeleted: "🗑️ Deleted.",
+        undoBtn: "Undo",
         confirmDelete: "Delete this item?",
+        confirmDeleteTrip: (name, count, totalCost) => `Delete '${name}'?\n- Plans: ${count}\n- Est. Spend: ¥${Number(totalCost || 0).toLocaleString()}`,
+        msgLastTripWarn: "At least one trip must remain. Create a new trip before deleting this one.",
         confirmRestore: (name, count) => `Backup File Preview:\n- Trip Name: ${name}\n- Total Items: ${count}\n\nReplace your current device records with this backup?`,
         msgRestored: "🔄 Backup restored successfully.",
         msgRestoreErr: "❌ Invalid TABILOG backup (.json) file.",
@@ -495,26 +591,35 @@
         mapErrDesc: "オフライン時でも保存済みの予定・住所・予算はリストから確認・編集できます。",
         modalAddTitle: "予定・費用の登録", modalEditTitle: "予定・費用の編集",
         lblTitle: "やること・項目名", lblNoPlace: "場所なしの費用として登録（交通パス・SIM・保険など）",
-        lblPlace: "場所検索とピン位置確認（同名駅・支店を区別）", btnVerify: "位置確認",
+        lblPlace: "店舗・場所検索とピン位置確認（同名駅・支店を区別）", btnVerify: "位置確認",
         lblDay: "日程（日付）", lblType: "カテゴリー", lblTime: "時間", lblCost: "予想費用 (JP¥)",
+        lblBooked: "予約・決済済み（Notion「予約済み」列と連携）", bookedTag: "予約済",
         lblPhoto: "思い出写真1枚（任意・容量不足時は予定のみ保存）", lblNote: "メモ（備考）", btnSave: "保存する",
-        modalTripTitle: "旅行一覧・新規旅行の作成", lblNewTripName: "新しい旅行名",
-        lblStartDate: "出発日", lblEndDate: "終了日", lblDailyBudget: "1日あたりの目標予算 (JP¥)", btnCreateTrip: "新しい旅行を作成",
+        modalTripTitle: "旅行一覧・旅行設定", lblNewTripName: "新しい旅行の作成（旅行名）", lblEditTripName: "旅行情報の編集（旅行名）",
+        lblStartDate: "出発日", lblEndDate: "終了日", lblDailyBudget: "1日あたりの目標予算 (JP¥)",
+        btnCreateTrip: "新しい旅行を作成", btnUpdateTrip: "旅行情報を更新",
         modalSettingsTitle: "バックアップ・復元・Notion連携",
+        storageUsageLabel: "端末ストレージ使用量",
         btnExportFile: "バックアップ出力（予定・写真・予算）", btnImportFile: "バックアップから復元",
         btnNotionCsv: "Notion用CSV保存", btnNotionSample: "NotionサンプルCSV取得",
         settingsDesc: "* 機種変更時は.jsonファイルを書き出して新しい端末で読み込んでください。復元前に旅行名と件数を確認します。",
         emptyMsg: "予定がありません。<br>[+ 予定・費用を追加]から計画を始めましょう！",
-        noPlaceTag: "場所なし（パス・諸費用）", editBtn: "編集", delBtn: "削除", gmapBtn: "ルート案内",
+        noPlaceTag: "場所なし（パス・諸費用）", editBtn: "編集", delBtn: "削除",
+        moveToDayBtn: "日程移動", gmapBtn: "ルート案内", addPoiBtn: "+ 予定に追加",
+        promptMoveDay: (maxDay) => `移動先の日程番号を入力してください (1 〜 ${maxDay})：`,
         dayLabel: (n, dateStr) => dateStr ? `${n}日目 · ${dateStr}` : `${n}日目`,
-        verifySearching: "位置を確認中...",
-        verifyFound: "確定した住所と座標（ここにピンを立てます）：",
-        verifyMulti: "複数の候補が見つかりました。正確な店舗・駅を選択してください：",
+        todayAutoToast: (dayNum) => `📅 本日の日程（${dayNum}日目）を表示しました。`,
+        verifySearching: "店舗・住所を確認中...",
+        verifyFound: "確定した店舗・住所と座標：",
+        verifyMulti: "複数の候補が見つかりました。正確な支店・駅を選択してください：",
         verifyNotFound: "場所が見つかりませんでした。都市名や駅名を含めて検索してください。",
         verifyRequired: "保存前に[位置確認]ボタンを押して正確な場所を確定してください。",
         msgSaved: "✅ この端末に保存しました。",
-        msgDeleted: "🗑️ 予定を削除しました。",
+        msgDeleted: "🗑️ 削除しました。",
+        undoBtn: "元に戻す",
         confirmDelete: "この予定を削除しますか？",
+        confirmDeleteTrip: (name, count, totalCost) => `「${name}」を削除しますか？\n・予定件数：${count}件\n・予定支出合計：¥${Number(totalCost || 0).toLocaleString()}`,
+        msgLastTripWarn: "最低1つの旅行が必要です。新しい旅行を作成してから削除してください。",
         confirmRestore: (name, count) => `バックアップ確認：\n・旅行名：${name}\n・予定/費用件数：${count}件\n\n現在の記録をこのデータに置き換えますか？`,
         msgRestored: "🔄 バックアップの復元が完了しました。",
         msgRestoreErr: "❌ 無効なTABILOGバックアップ(.json)ファイルです。",
@@ -579,28 +684,77 @@
       return `${months[m - 1]} ${day}`;
     }
 
+    function detectTodayDayNum(trip) {
+      if (!trip.startDate || !trip.endDate) return 0;
+      const now = new Date();
+      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const startMidnight = new Date(trip.startDate + "T00:00:00");
+      const endMidnight = new Date(trip.endDate + "T00:00:00");
+      if (todayMidnight < startMidnight || todayMidnight > endMidnight) return 0;
+      return Math.floor((todayMidnight - startMidnight) / (1000 * 60 * 60 * 24)) + 1;
+    }
+
+    function migrateState(rawParsed) {
+      const def = getDefaultTrip();
+      if (!rawParsed || !Array.isArray(rawParsed.trips) || rawParsed.trips.length === 0) {
+        return { schemaVersion: SCHEMA_VERSION, lang: "ko", activeTripId: def.id, trips: [def] };
+      }
+      const migratedTrips = rawParsed.trips.map((tr, idx) => ({
+        id: tr.id || ("trip_" + idx),
+        name: tr.name || def.name,
+        startDate: tr.startDate || def.startDate,
+        endDate: tr.endDate || def.endDate,
+        dailyBudget: Number(tr.dailyBudget ?? 15000),
+        items: Array.isArray(tr.items) ? tr.items.map((it, i) => ({
+          id: it.id || (Date.now() + i),
+          dayNum: Number(it.dayNum || 1),
+          time: it.time || "",
+          title: it.title || "",
+          noPlace: Boolean(it.noPlace),
+          place: it.place || "",
+          address: it.address || "",
+          placeId: it.placeId || "",
+          lat: typeof it.lat === "number" ? it.lat : null,
+          lng: typeof it.lng === "number" ? it.lng : null,
+          type: it.type || "여행",
+          status: it.booked ? "예약 완료" : (it.status || "계획 중"),
+          cost: Number(it.cost || 0),
+          booked: Boolean(it.booked),
+          note: it.note || "",
+          photo: it.photo || ""
+        })) : []
+      }));
+      const activeId = migratedTrips.some(t => t.id === rawParsed.activeTripId)
+        ? rawParsed.activeTripId
+        : migratedTrips[0].id;
+      return {
+        schemaVersion: SCHEMA_VERSION,
+        lang: ["ko", "en", "ja"].includes(rawParsed.lang) ? rawParsed.lang : "ko",
+        activeTripId: activeId,
+        trips: migratedTrips
+      };
+    }
+
+    function loadInitialState() {
+      try {
+        const raw = localStorage.getItem(APP_STORAGE_KEY);
+        if (raw) return migrateState(JSON.parse(raw));
+      } catch (e) {}
+      return migrateState(null);
+    }
+
     let appState = loadInitialState();
     let currentDayNum = 0;
     let selectedId = null;
     let verifiedLocation = null;
     let compressedPhotoData = "";
+    let lastUndoSnapshot = null;
+    let toastTimer = null;
 
-    let map = null, geocoder = null, infoWindow = null;
+    let map = null, geocoder = null, placesService = null, infoWindow = null;
     let markers = [];
     let routeLine = null;
     let mapAvailable = false;
-
-    function loadInitialState() {
-      try {
-        const raw = localStorage.getItem(APP_STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.trips) && parsed.trips.length > 0) return parsed;
-        }
-      } catch (e) {}
-      const def = getDefaultTrip();
-      return { lang: "ko", activeTripId: def.id, trips: [def] };
-    }
 
     function getActiveTrip() {
       return appState.trips.find(t => t.id === appState.activeTripId) || appState.trips[0];
@@ -621,6 +775,25 @@
         }
         return false;
       }
+    }
+
+    function updateStorageMeter() {
+      const raw = localStorage.getItem(APP_STORAGE_KEY) || "";
+      const usedKb = Math.max(1, Math.round((raw.length * 2) / 1024));
+      const maxKb = 5120;
+      const pct = Math.min(100, Math.round((usedKb / maxKb) * 100));
+      const textEl = document.getElementById("storageUsageText");
+      const barEl = document.getElementById("storageBarFill");
+      if (textEl) textEl.textContent = `${usedKb.toLocaleString()} KB / ${maxKb.toLocaleString()} KB (${pct}%)`;
+      if (barEl) {
+        barEl.style.width = `${pct}%`;
+        barEl.style.background = pct >= 85 ? "var(--danger)" : "var(--green-deep)";
+      }
+    }
+
+    function openSettingsModal() {
+      updateStorageMeter();
+      openModal("settingsModal");
     }
 
     function setLanguage(lang) {
@@ -645,9 +818,52 @@
           clickableIcons: true
         });
         geocoder = new google.maps.Geocoder();
+        if (google.maps.places) {
+          placesService = new google.maps.places.PlacesService(map);
+        }
         infoWindow = new google.maps.InfoWindow();
         mapAvailable = true;
         document.getElementById("mapFallback").classList.remove("show");
+
+        // 지도 위 매장·역(POI) 클릭 시 말풍선에서 일정에 바로 추가 가능
+        map.addListener("click", (e) => {
+          if (e.placeId) {
+            e.stop();
+            const t = I18N[appState.lang || "ko"];
+            const lat = e.latLng.lat();
+            const lng = e.latLng.lng();
+            if (placesService) {
+              placesService.getDetails({
+                placeId: e.placeId,
+                fields: ["name", "formatted_address", "geometry", "url"]
+              }, (place, status) => {
+                const pName = (status === google.maps.places.PlacesServiceStatus.OK && place && place.name) ? place.name : "POI";
+                const pAddr = (place && place.formatted_address) ? place.formatted_address : `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+                const pLat = (place && place.geometry && place.geometry.location) ? place.geometry.location.lat() : lat;
+                const pLng = (place && place.geometry && place.geometry.location) ? place.geometry.location.lng() : lng;
+                const gUrl = (place && place.url) ? place.url : `https://www.google.com/maps/search/?api=1&query=${pLat},${pLng}&query_place_id=${e.placeId}`;
+                const safeName = encodeURIComponent(pName);
+                const safeAddr = encodeURIComponent(pAddr);
+                infoWindow.setPosition({ lat: pLat, lng: pLng });
+                infoWindow.setContent(`
+                  <div class="iw-box">
+                    <span class="iw-tag">POI</span>
+                    <div class="iw-title">${pName}</div>
+                    <div class="iw-desc">${pAddr}</div>
+                    <div class="iw-btn-row">
+                      <button class="iw-btn" onclick="openAddModalFromPoi('${safeName}','${safeAddr}','${e.placeId}',${pLat},${pLng})">${t.addPoiBtn}</button>
+                      <a href="${gUrl}" target="_blank" class="iw-btn secondary">${t.gmapBtn}</a>
+                    </div>
+                  </div>
+                `);
+                infoWindow.open(map);
+              });
+            }
+          } else {
+            infoWindow.close();
+          }
+        });
+
         renderUI();
       } catch (e) {
         handleMapFailure();
@@ -693,7 +909,7 @@
       }
 
       const filtered = currentDayNum === 0
-        ? trip.items
+        ? [...trip.items].sort((a, b) => Number(a.dayNum) - Number(b.dayNum))
         : trip.items.filter(item => Number(item.dayNum) === currentDayNum);
 
       if (mapAvailable && map) {
@@ -768,6 +984,7 @@
           ? `<div class="order-badge">${pinOrder}</div>`
           : `<div class="order-badge no-pin">¥</div>`;
         const thumbHtml = item.photo ? `<img src="${item.photo}" class="card-thumb">` : "";
+        const bookedBadgeHtml = item.booked ? `<span class="booked-badge">${t.bookedTag}</span>` : "";
         const subPlace = hasPin ? item.place : t.noPlaceTag;
 
         listEl.insertAdjacentHTML("beforeend", `
@@ -776,7 +993,10 @@
               ${badgeHtml}
               ${thumbHtml}
               <div class="card-info">
-                <div class="card-title">${item.title}</div>
+                <div class="card-title-row">
+                  <div class="card-title">${item.title}</div>
+                  ${bookedBadgeHtml}
+                </div>
                 <div class="card-sub">${t.dayLabel(item.dayNum, dateStr)}${item.time ? ` · ${item.time}` : ""} · ${subPlace}</div>
                 ${item.address ? `<div class="card-addr">${item.address}</div>` : ""}
               </div>
@@ -785,6 +1005,7 @@
               <div class="card-cost">¥${Number(item.cost || 0).toLocaleString()}</div>
               <div class="mini-btns">
                 ${currentDayNum !== 0 ? `<button class="mini-btn" onclick="moveSchedule(${item.id}, -1)">↑</button><button class="mini-btn" onclick="moveSchedule(${item.id}, 1)">↓</button>` : ""}
+                <button class="mini-btn" onclick="moveScheduleToDay(${item.id})">${t.moveToDayBtn}</button>
                 <button class="mini-btn" onclick="openScheduleModal(${item.id})">${t.editBtn}</button>
                 <button class="mini-btn del" onclick="deleteSchedule(${item.id})">${t.delBtn}</button>
               </div>
@@ -854,6 +1075,25 @@
       renderUI();
     }
 
+    function moveScheduleToDay(id) {
+      const t = I18N[appState.lang || "ko"];
+      const trip = getActiveTrip();
+      const maxDay = getTripDaysCount(trip);
+      const targetStr = prompt(t.promptMoveDay(maxDay), String(currentDayNum || 1));
+      if (!targetStr) return;
+      const targetDay = Number(targetStr);
+      if (!Number.isInteger(targetDay) || targetDay < 1 || targetDay > maxDay) return;
+
+      const idx = trip.items.findIndex(x => x.id === id);
+      if (idx < 0) return;
+      const [moved] = trip.items.splice(idx, 1);
+      moved.dayNum = targetDay;
+      trip.items.push(moved);
+      saveStateSafely();
+      renderUI();
+      showToast(t.msgSaved);
+    }
+
     function openModal(id) { document.getElementById(id).classList.add("open"); }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
@@ -898,6 +1138,7 @@
         document.getElementById("inType").value = item.type;
         document.getElementById("inTime").value = item.time || "";
         document.getElementById("inCost").value = item.cost || 0;
+        document.getElementById("inBooked").checked = Boolean(item.booked);
         document.getElementById("inNote").value = item.note || "";
         compressedPhotoData = item.photo || "";
         if (compressedPhotoData) {
@@ -919,6 +1160,17 @@
       openModal("scheduleModal");
     }
 
+    function openAddModalFromPoi(encName, encAddr, placeId, lat, lng) {
+      infoWindow.close();
+      openScheduleModal(null);
+      const name = decodeURIComponent(encName);
+      const addr = decodeURIComponent(encAddr);
+      document.getElementById("inTitle").value = name;
+      document.getElementById("inPlace").value = name;
+      verifiedLocation = { place: name, address: addr, placeId: placeId || "", lat: Number(lat), lng: Number(lng) };
+      showVerifiedLocationBox(verifiedLocation);
+    }
+
     function verifyPlaceLocation() {
       const lang = appState.lang || "ko";
       const t = I18N[lang];
@@ -929,53 +1181,73 @@
       box.innerHTML = `<span>${t.verifySearching}</span>`;
       box.classList.add("show");
 
-      if (!geocoder) {
-        box.innerHTML = `<span>${t.mapErrTitle}</span>`;
-        return;
-      }
-
-      geocoder.geocode({ address: query, region: "JP" }, (results, status) => {
-        if (status !== "OK" || !results || results.length === 0) {
+      const handleCandidates = (candidates) => {
+        if (!candidates || candidates.length === 0) {
           box.innerHTML = `<span style="color:var(--danger)">${t.verifyNotFound}</span>`;
           verifiedLocation = null;
           return;
         }
-
-        if (results.length === 1) {
-          const r = results[0];
-          verifiedLocation = {
-            place: query,
-            address: r.formatted_address,
-            placeId: r.place_id || "",
-            lat: r.geometry.location.lat(),
-            lng: r.geometry.location.lng()
-          };
+        if (candidates.length === 1) {
+          verifiedLocation = candidates[0];
           showVerifiedLocationBox(verifiedLocation);
         } else {
-          window._placeCandidates = results.slice(0, 4).map(r => ({
+          window._placeCandidates = candidates.slice(0, 5);
+          box.innerHTML = `<strong>${t.verifyMulti}</strong>` +
+            window._placeCandidates.map((c, idx) =>
+              `<div class="candidate-item" onclick="selectPlaceCandidate(${idx})">
+                <span class="candidate-name">📍 ${c.place}</span>
+                <span class="candidate-addr">${c.address}</span>
+              </div>`
+            ).join("");
+        }
+      };
+
+      const runGeocodeFallback = () => {
+        if (!geocoder) {
+          box.innerHTML = `<span>${t.mapErrTitle}</span>`;
+          return;
+        }
+        geocoder.geocode({ address: query, region: "JP" }, (results, status) => {
+          if (status !== "OK" || !results) return handleCandidates([]);
+          handleCandidates(results.map(r => ({
             place: query,
             address: r.formatted_address,
             placeId: r.place_id || "",
             lat: r.geometry.location.lat(),
             lng: r.geometry.location.lng()
-          }));
-          box.innerHTML = `<strong>${t.verifyMulti}</strong>` +
-            window._placeCandidates.map((c, idx) =>
-              `<div class="candidate-item" onclick="selectPlaceCandidate(${idx})">📍 ${c.address}</div>`
-            ).join("");
-        }
-      });
+          })));
+        });
+      };
+
+      if (placesService) {
+        placesService.textSearch({ query: query, region: "JP" }, (results, status) => {
+          if (status === google.maps.places.PlacesServiceStatus.OK && results && results.length > 0) {
+            handleCandidates(results.map(r => ({
+              place: r.name || query,
+              address: r.formatted_address || "",
+              placeId: r.place_id || "",
+              lat: r.geometry.location.lat(),
+              lng: r.geometry.location.lng()
+            })));
+          } else {
+            runGeocodeFallback();
+          }
+        });
+      } else {
+        runGeocodeFallback();
+      }
     }
 
     function selectPlaceCandidate(idx) {
       verifiedLocation = window._placeCandidates[idx];
+      document.getElementById("inPlace").value = verifiedLocation.place;
       showVerifiedLocationBox(verifiedLocation);
     }
 
     function showVerifiedLocationBox(loc) {
       const t = I18N[appState.lang || "ko"];
       const box = document.getElementById("verifyBox");
-      box.innerHTML = `<strong>✅ ${t.verifyFound}</strong><div>${loc.address} (${loc.lat.toFixed(5)}, ${loc.lng.toFixed(5)})</div>`;
+      box.innerHTML = `<strong>✅ ${t.verifyFound}</strong><div>${loc.place} · ${loc.address} (${loc.lat.toFixed(5)}, ${loc.lng.toFixed(5)})</div>`;
       box.classList.add("show");
       if (mapAvailable && map) {
         map.panTo({ lat: loc.lat, lng: loc.lng });
@@ -1017,6 +1289,7 @@
       const type = document.getElementById("inType").value;
       const time = document.getElementById("inTime").value.trim();
       const cost = Number(document.getElementById("inCost").value || 0);
+      const booked = document.getElementById("inBooked").checked;
       const note = document.getElementById("inNote").value.trim();
 
       if (!noPlace && !verifiedLocation) {
@@ -1033,13 +1306,21 @@
         placeId: noPlace ? "" : verifiedLocation.placeId,
         lat: noPlace ? null : verifiedLocation.lat,
         lng: noPlace ? null : verifiedLocation.lng,
-        type, status: "계획 중", cost, booked: false, note,
+        type, status: booked ? "예약 완료" : "계획 중", cost, booked, note,
         photo: compressedPhotoData
       };
 
       if (editId) {
         const idx = trip.items.findIndex(x => x.id === Number(editId));
-        if (idx >= 0) trip.items[idx] = itemData;
+        if (idx >= 0) {
+          const prevDay = Number(trip.items[idx].dayNum);
+          if (prevDay !== dayNum) {
+            trip.items.splice(idx, 1);
+            trip.items.push(itemData);
+          } else {
+            trip.items[idx] = itemData;
+          }
+        }
       } else {
         trip.items.push(itemData);
       }
@@ -1053,25 +1334,37 @@
     function deleteSchedule(id) {
       const t = I18N[appState.lang || "ko"];
       if (!confirm(t.confirmDelete)) return;
+      lastUndoSnapshot = JSON.parse(JSON.stringify(appState));
       const trip = getActiveTrip();
       trip.items = trip.items.filter(x => x.id !== id);
       saveStateSafely();
       renderUI();
-      showToast(t.msgDeleted);
+      showToast(t.msgDeleted, true);
     }
 
     function openTripModal() {
+      const t = I18N[appState.lang || "ko"];
+      document.getElementById("tripForm").reset();
+      document.getElementById("editTripId").value = "";
+      document.getElementById("tripFormTitleLabel").textContent = t.lblNewTripName;
+      document.getElementById("tripSubmitBtn").textContent = t.btnCreateTrip;
+      document.getElementById("newTripBudget").value = "15000";
+
       const container = document.getElementById("tripListContainer");
       container.innerHTML = appState.trips.map(tr => {
         const days = getTripDaysCount(tr);
         const isAct = tr.id === appState.activeTripId;
+        const spent = tr.items.reduce((acc, cur) => acc + Number(cur.cost || 0), 0);
         return `
           <div class="trip-item ${isAct ? 'active' : ''}" onclick="switchTrip('${tr.id}')">
-            <div>
-              <div class="trip-item-title">${tr.name}</div>
-              <div class="trip-item-sub">${tr.startDate} ~ ${tr.endDate} (${days}일 · ${tr.items.length}건)</div>
+            <div class="trip-item-info">
+              <div class="trip-item-title">${isAct ? '✓ ' : ''}${tr.name}</div>
+              <div class="trip-item-sub">${tr.startDate} ~ ${tr.endDate} (${days}일 · ${tr.items.length}건 · ¥${spent.toLocaleString()})</div>
             </div>
-            <strong style="color:var(--green-deep); font-size:12px;">${isAct ? '✓' : ''}</strong>
+            <div class="trip-item-actions" onclick="event.stopPropagation()">
+              <button class="mini-btn" onclick="editTrip('${tr.id}')">${t.editBtn}</button>
+              <button class="mini-btn del" onclick="deleteTrip('${tr.id}')">${t.delBtn}</button>
+            </div>
           </div>
         `;
       }).join("");
@@ -1080,16 +1373,65 @@
 
     function switchTrip(tripId) {
       appState.activeTripId = tripId;
-      currentDayNum = 0;
+      const tr = getActiveTrip();
+      const todayDay = detectTodayDayNum(tr);
+      currentDayNum = todayDay;
       selectedId = null;
       saveStateSafely();
       closeModal("tripModal");
       renderUI();
+      if (todayDay > 0) showToast(I18N[appState.lang || "ko"].todayAutoToast(todayDay));
     }
 
-    function handleCreateTrip(e) {
+    function editTrip(tripId) {
+      const t = I18N[appState.lang || "ko"];
+      const tr = appState.trips.find(x => x.id === tripId);
+      if (!tr) return;
+      document.getElementById("editTripId").value = tr.id;
+      document.getElementById("tripFormTitleLabel").textContent = t.lblEditTripName;
+      document.getElementById("tripSubmitBtn").textContent = t.btnUpdateTrip;
+      document.getElementById("newTripName").value = tr.name;
+      document.getElementById("newTripStart").value = tr.startDate;
+      document.getElementById("newTripEnd").value = tr.endDate;
+      document.getElementById("newTripBudget").value = tr.dailyBudget;
+    }
+
+    function deleteTrip(tripId) {
+      const t = I18N[appState.lang || "ko"];
+      if (appState.trips.length <= 1) {
+        alert(t.msgLastTripWarn);
+        return;
+      }
+      const tr = appState.trips.find(x => x.id === tripId);
+      if (!tr) return;
+      const spent = tr.items.reduce((acc, cur) => acc + Number(cur.cost || 0), 0);
+      if (!confirm(t.confirmDeleteTrip(tr.name, tr.items.length, spent))) return;
+
+      lastUndoSnapshot = JSON.parse(JSON.stringify(appState));
+      appState.trips = appState.trips.filter(x => x.id !== tripId);
+      if (appState.activeTripId === tripId) {
+        appState.activeTripId = appState.trips[0].id;
+        currentDayNum = 0;
+      }
+      saveStateSafely();
+      openTripModal();
+      renderUI();
+      showToast(t.msgDeleted, true);
+    }
+
+    function handleUndoAction() {
+      if (!lastUndoSnapshot) return;
+      appState = lastUndoSnapshot;
+      lastUndoSnapshot = null;
+      saveStateSafely();
+      renderUI();
+      document.getElementById("toast").classList.remove("show");
+    }
+
+    function handleSaveTrip(e) {
       e.preventDefault();
       const t = I18N[appState.lang || "ko"];
+      const editId = document.getElementById("editTripId").value;
       const name = document.getElementById("newTripName").value.trim();
       const startDate = document.getElementById("newTripStart").value;
       const endDate = document.getElementById("newTripEnd").value;
@@ -1100,13 +1442,26 @@
         return;
       }
 
-      const newTrip = {
-        id: "trip_" + Date.now(),
-        name, startDate, endDate, dailyBudget, items: []
-      };
-      appState.trips.push(newTrip);
-      appState.activeTripId = newTrip.id;
-      currentDayNum = 1;
+      if (editId) {
+        const tr = appState.trips.find(x => x.id === editId);
+        if (tr) {
+          tr.name = name;
+          tr.startDate = startDate;
+          tr.endDate = endDate;
+          tr.dailyBudget = dailyBudget;
+          const maxDays = getTripDaysCount(tr);
+          if (currentDayNum > maxDays) currentDayNum = 0;
+        }
+      } else {
+        const newTrip = {
+          id: "trip_" + Date.now(),
+          name, startDate, endDate, dailyBudget, items: []
+        };
+        appState.trips.push(newTrip);
+        appState.activeTripId = newTrip.id;
+        currentDayNum = 1;
+      }
+
       saveStateSafely();
       closeModal("tripModal");
       renderUI();
@@ -1117,7 +1472,7 @@
       const trip = getActiveTrip();
       const payload = {
         app: "TABILOG",
-        version: "1.0",
+        version: "1.0.2",
         exportedAt: new Date().toISOString(),
         trip
       };
@@ -1166,12 +1521,13 @@
 
     function downloadNotionCSV() {
       const trip = getActiveTrip();
+      const sorted = [...trip.items].sort((a, b) => Number(a.dayNum) - Number(b.dayNum));
       const header = "활동,날짜,시간,장소,유형,상태,예상 비용,예약됨,비고";
-      const rows = trip.items.map(s => {
+      const rows = sorted.map(s => {
         const dayStr = getNotionDayStr(Number(s.dayNum));
         const placeVal = s.noPlace ? "교통패스/기타" : (s.place || "");
         const noteVal = [s.address, s.note].filter(Boolean).join(" | ");
-        return `"${(s.title||"").replace(/"/g, '""')}","${dayStr}","${(s.time||"").replace(/"/g, '""')}","${placeVal.replace(/"/g, '""')}","${s.type}","${s.status || "계획 중"}",${s.cost || 0},"${s.booked ? "Yes" : "No"}","${noteVal.replace(/"/g, '""')}"`;
+        return `"${(s.title||"").replace(/"/g, '""')}","${dayStr}","${(s.time||"").replace(/"/g, '""')}","${placeVal.replace(/"/g, '""')}","${s.type}","${s.booked ? "예약 완료" : "계획 중"}",${s.cost || 0},"${s.booked ? "Yes" : "No"}","${noteVal.replace(/"/g, '""')}"`;
       });
       triggerCsvDownload([header, ...rows].join("\n"), "tabilog_notion_export.csv");
     }
@@ -1193,18 +1549,29 @@
       link.click();
     }
 
-    function showToast(msg) {
+    function showToast(msg, allowUndo = false) {
       const el = document.getElementById("toast");
-      el.textContent = msg;
+      const msgEl = document.getElementById("toastMsg");
+      const undoBtn = document.getElementById("toastUndoBtn");
+      msgEl.textContent = msg;
+      undoBtn.textContent = I18N[appState.lang || "ko"].undoBtn;
+      undoBtn.style.display = allowUndo ? "inline-block" : "none";
       el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 3000);
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("show");
+        if (!allowUndo) lastUndoSnapshot = null;
+      }, allowUndo ? 5000 : 3000);
     }
 
+    // 여행 기간 중 접속 시 오늘 일차 자동 선택
+    const initialTodayDay = detectTodayDayNum(getActiveTrip());
+    if (initialTodayDay > 0) currentDayNum = initialTodayDay;
     renderUI();
   </script>
   <script>
     window.gm_authFailure = function() { handleMapFailure(); };
   </script>
-  <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyALclczMF8Hg79RYxBAtIOPZhH7uGyxyJg&callback=initMap" onerror="handleMapFailure()"></script>
+  <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyALclczMF8Hg79RYxBAtIOPZhH7uGyxyJg&libraries=places&callback=initMap" onerror="handleMapFailure()"></script>
 </body>
 </html>
