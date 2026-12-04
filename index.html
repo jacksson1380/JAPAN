@@ -649,7 +649,7 @@
     </div>
   </div>
 
-  <!-- 6. 범용 확인/입력 다이얼로그 (여행 삭제 재확인, 용량 부족 재시도, 구버전 백업 정보 입력 등) -->
+  <!-- 6. 범용 확인/입력 다이얼로그 -->
   <div class="modal-overlay" id="customDialogModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -700,8 +700,7 @@
         selectedCount: (n) => `${n}개 선택됨`,
         modalCalTitle: "날짜로 일차 이동", lblPickDate: "여행 기간 중 날짜 선택",
         modalSwapTitle: "두 일차 일정 맞바꾸기", lblSwapA: "첫 번째 일차", lblSwapB: "두 번째 일차", btnConfirmSwap: "맞바꾸기 실행",
-        swapSummary: (dA, cA, bA, dB, cB, bB) => `${dA} (일정 ${cA}개, 예약 ${bA}개) ↔ ${dB} (일정 ${cB}개, 예약 ${bB}개)
-각 날짜 안의 방문 순서는 그대로 유지됩니다.`,
+        swapSummary: (dA, cA, bA, dB, cB, bB) => `${dA} (일정 ${cA}개, 예약 ${bA}개) ↔ ${dB} (일정 ${cB}개, 예약 ${bB}개)\n각 날짜 안의 방문 순서는 그대로 유지됩니다.`,
         dayLabel: (n, dateStr) => dateStr ? `${n}일차 · ${dateStr}` : `${n}일차`,
         todayAutoToast: (dayNum) => `📅 일본 현지 날짜 기준 오늘(${dayNum}일차)을 열었습니다.`,
         todayOutOfRange: "현재 일본 현지 날짜가 선택한 여행 기간에 포함되지 않습니다.",
@@ -762,8 +761,7 @@
         selectedCount: (n) => `${n} selected`,
         modalCalTitle: "Jump to Date", lblPickDate: "Select a date within the trip",
         modalSwapTitle: "Swap Two Days", lblSwapA: "First Day", lblSwapB: "Second Day", btnConfirmSwap: "Swap Days",
-        swapSummary: (dA, cA, bA, dB, cB, bB) => `${dA} (${cA} plans, ${bA} booked) ↔ ${dB} (${cB} plans, ${bB} booked)
-Visit order within each day is preserved.`,
+        swapSummary: (dA, cA, bA, dB, cB, bB) => `${dA} (${cA} plans, ${bA} booked) ↔ ${dB} (${cB} plans, ${bB} booked)\nVisit order within each day is preserved.`,
         dayLabel: (n, dateStr) => dateStr ? `Day ${n} · ${dateStr}` : `Day ${n}`,
         todayAutoToast: (dayNum) => `📅 Opened today in Japan (Day ${dayNum}).`,
         todayOutOfRange: "Today's date in Japan is outside the selected trip dates.",
@@ -824,8 +822,7 @@ Visit order within each day is preserved.`,
         selectedCount: (n) => `${n}件選択中`,
         modalCalTitle: "日付から日程へ移動", lblPickDate: "旅行期間内の日付を選択",
         modalSwapTitle: "2つの日程を入れ替え", lblSwapA: "1つ目の日程", lblSwapB: "2つ目の日程", btnConfirmSwap: "入れ替え実行",
-        swapSummary: (dA, cA, bA, dB, cB, bB) => `${dA} (予定${cA}件, 予約${bA}件) ↔ ${dB} (予定${cB}件, 予約${bB}件)
-各日程内の訪問順序は維持されます。`,
+        swapSummary: (dA, cA, bA, dB, cB, bB) => `${dA} (予定${cA}件, 予約${bA}件) ↔ ${dB} (予定${cB}件, 予約${bB}件)\n各日程内の訪問順序は維持されます。`,
         dayLabel: (n, dateStr) => dateStr ? `${n}日目 · ${dateStr}` : `${n}日目`,
         todayAutoToast: (dayNum) => `📅 日本現地日付の今日（${dayNum}日目）を開きました。`,
         todayOutOfRange: "現在の日本現地日付は選択中の旅行期間外です。",
@@ -919,7 +916,6 @@ Visit order within each day is preserved.`,
       if (!rawParsed || typeof rawParsed !== "object") {
         return { schemaVersion: SCHEMA_VERSION, lang: "ko", initialized: true, activeTripId: def.id, trips: [def] };
       }
-      // 사용자가 모든 여행을 의도적으로 삭제한 경우(initialized: true && trips: []) 예시 여행을 되살리지 않음
       if (rawParsed.initialized && Array.isArray(rawParsed.trips) && rawParsed.trips.length === 0) {
         return {
           schemaVersion: SCHEMA_VERSION,
@@ -985,7 +981,6 @@ Visit order within each day is preserved.`,
       return appState.trips.find(t => t.id === appState.activeTripId) || appState.trips[0];
     }
 
-    // 트랜잭션형 안전 저장: 저장 성공 시에만 true 반환, 실패 시 메모리 상태도 원복
     function commitState(mutatorFn, options = {}) {
       const prevSnapshot = JSON.stringify(appState);
       mutatorFn(appState);
@@ -1000,7 +995,6 @@ Visit order within each day is preserved.`,
             return { ok: true, photoDropped: true };
           } catch (e2) {}
         }
-        // 저장 실패 시 메모리 상태를 이전 스냅샷으로 롤백하여 화면과 저장 불일치 방지
         appState = JSON.parse(prevSnapshot);
         return { ok: false, error: e };
       }
@@ -1035,7 +1029,6 @@ Visit order within each day is preserved.`,
       return `${y}-${m}-${day}`;
     }
 
-    // 일본 현지(Asia/Tokyo) 기준 오늘 날짜 계산
     function getJapanTodayIso() {
       try {
         const parts = new Intl.DateTimeFormat("en-CA", {
@@ -1126,7 +1119,6 @@ Visit order within each day is preserved.`,
         mapAvailable = true;
         document.getElementById("mapFallback").classList.remove("show");
 
-        // 지도 이동/확대 제스처와 단순 클릭 구분
         map.addListener("dragstart", () => { mapDragged = true; });
         map.addListener("dragend", () => { setTimeout(() => { mapDragged = false; }, 120); });
 
@@ -1159,7 +1151,6 @@ Visit order within each day is preserved.`,
             `;
           };
 
-          // 1. 등록된 POI(식당·역·관광지) 클릭
           if (e.placeId) {
             e.stop();
             const openPoiCard = (pName, pAddr, pLat, pLng, gUrl) => {
@@ -1199,7 +1190,6 @@ Visit order within each day is preserved.`,
               });
             }
           } else {
-            // 2. 지도 빈 지점 클릭 -> [이 위치에 추가] 카드 표시
             const showEmptyPointCard = (addr) => {
               const gUrl = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
               const safeAddr = encodeURIComponent(addr);
@@ -1275,7 +1265,6 @@ Visit order within each day is preserved.`,
         if (t[key]) el.textContent = t[key];
       });
 
-      // 모든 여행이 삭제되어 비어 있는 경우 새 여행 만들기 모달 표시
       if (!trip) {
         document.getElementById("headerTripTitle").textContent = "TABILOG";
         document.getElementById("dayTabsBar").innerHTML = "";
@@ -1296,7 +1285,6 @@ Visit order within each day is preserved.`,
       const todayJapanDay = detectJapanTodayDayNum(trip);
       document.getElementById("headerTripTitle").textContent = trip.name;
 
-      // 일차 + 실제 날짜 가로 탭 생성
       const tabsBar = document.getElementById("dayTabsBar");
       tabsBar.innerHTML = `<button class="day-tab ${currentDayNum === 0 ? 'active' : ''}" onclick="selectDay(0)">${t.allDays}</button>`;
       for (let i = 1; i <= totalDays; i++) {
@@ -1305,7 +1293,6 @@ Visit order within each day is preserved.`,
         tabsBar.insertAdjacentHTML("beforeend", `<button class="day-tab ${currentDayNum === i ? 'active' : ''} ${isTodayCls}" onclick="selectDay(${i})">${t.dayLabel(i, dateStr)}</button>`);
       }
 
-      // 일괄 이동 바 갱신
       const selectBtn = document.getElementById("btnToggleSelectMode");
       selectBtn.classList.toggle("active", isSelectMode);
       const bulkBar = document.getElementById("bulkBar");
@@ -1376,7 +1363,6 @@ Visit order within each day is preserved.`,
             }
           });
 
-          // 기존 일정 핀 클릭 시 저장된 상세 정보 열기
           marker.addListener("click", () => {
             selectedId = item.id;
             infoWindow.setContent(`
@@ -1407,7 +1393,7 @@ Visit order within each day is preserved.`,
         const subPlace = hasPin ? item.place : t.noPlaceTag;
 
         const dragHandleHtml = (!isSelectMode && currentDayNum !== 0)
-          ? `<span class="drag-handle" draggable="true" ondragstart="handleDragStart(event, ${item.id})" ontouchstart="handleTouchDragStart(event, ${item.id})" ontouchmove="handleTouchDragMove(event)" ontouchend="handleTouchDragEnd(event)" onclick="event.stopPropagation()" title="드래그하여 순서 변경">⋮⋮</span>`
+          ? `<span class="drag-handle" draggable="true" ondragstart="handleDragStart(event, ${item.id})" ontouchstart="handleTouchDragStart(event, ${item.id})" ontouchmove="handleTouchDragMove(event)" ontouchend="handleTouchDragEnd(event)" onclick="event.stopPropagation()">⋮⋮</span>`
           : "";
         const bulkCheckHtml = isSelectMode
           ? `<input type="checkbox" class="bulk-check" ${selectedBulkIds.has(item.id) ? "checked" : ""} onclick="event.stopPropagation(); toggleBulkItem(${item.id})">`
@@ -1494,7 +1480,6 @@ Visit order within each day is preserved.`,
       highlightSelectedCard();
     }
 
-    // 같은 날 ↑↓ 순서 변경
     function moveSchedule(id, direction) {
       const trip = getActiveTrip();
       if (!trip) return;
@@ -1511,7 +1496,6 @@ Visit order within each day is preserved.`,
       if (res.ok) renderUI();
     }
 
-    // PC & 모바일 드래그 손잡이 순서 변경
     function reorderWithinCurrentDay(srcId, targetId) {
       if (!srcId || !targetId || srcId === targetId || currentDayNum === 0) return;
       const trip = getActiveTrip();
@@ -1562,7 +1546,6 @@ Visit order within each day is preserved.`,
       dragSrcItemId = null;
     }
 
-    // [다른 날로 이동] 다이얼로그 (모든 필드 보존 + 대상 날짜의 마지막 일정으로 이동)
     function openMoveSingleDayDialog(id) {
       const lang = appState.lang || "ko";
       const t = I18N[lang];
@@ -1611,7 +1594,6 @@ Visit order within each day is preserved.`,
       });
     }
 
-    // 다중 선택 일괄 이동
     function toggleSelectMode() {
       isSelectMode = !isSelectMode;
       selectedBulkIds.clear();
@@ -1649,7 +1631,6 @@ Visit order within each day is preserved.`,
       }
     }
 
-    // 두 일차 맞바꾸기 (각 날짜 안 방문 순서 보존)
     function openSwapDaysModal() {
       const lang = appState.lang || "ko";
       const t = I18N[lang];
@@ -1709,7 +1690,6 @@ Visit order within each day is preserved.`,
       }
     }
 
-    // 날짜 선택 달력 모달
     function openCalendarModal() {
       const lang = appState.lang || "ko";
       const t = I18N[lang];
@@ -2038,7 +2018,6 @@ Visit order within each day is preserved.`,
           renderUI();
           showToast(res.photoDropped ? t.msgSavedNoPhoto : t.msgSaved);
         } else {
-          // 저장 공간 부족 시 입력 내용은 그대로 두고 [사진 없이 저장] 또는 [다시 시도] 제공
           openCustomDialog({
             title: t.msgQuotaErrorTitle,
             body: t.msgQuotaErrorDesc,
@@ -2099,7 +2078,6 @@ Visit order within each day is preserved.`,
       });
     }
 
-    // 내 여행 목록 및 ⋯ 메뉴
     function openTripModal() {
       const t = I18N[appState.lang || "ko"];
       document.getElementById("tripForm").reset();
@@ -2171,7 +2149,6 @@ Visit order within each day is preserved.`,
       document.getElementById("newTripBudget").value = tr.dailyBudget;
     }
 
-    // 여행 삭제 전 실제 여행명·일정 건수·첨부 사진 건수 표시 및 기본 선택 취소
     function promptDeleteTrip(tripId) {
       document.querySelectorAll(".trip-dropdown").forEach(el => el.classList.remove("open"));
       const t = I18N[appState.lang || "ko"];
@@ -2272,20 +2249,16 @@ Visit order within each day is preserved.`,
           }
         };
 
-        // 기간 축소 시 범위 밖 일정 처리 다이얼로그
         if (outOfRangeItems.length > 0) {
           let opts = "";
           const tempTrip = { startDate, endDate };
           for (let i = 1; i <= newMaxDays; i++) {
             opts += `<option value="${i}" ${i === newMaxDays ? "selected" : ""}>${t.dayLabel(i, getFormattedDateForDay(tempTrip, i, lang))}</option>`;
           }
-          const previewTitles = outOfRangeItems.map(x => `· ${x.dayNum}일차: ${x.title}`).join("
-");
+          const previewTitles = outOfRangeItems.map(x => `· ${x.dayNum}일차: ${x.title}`).join("\n");
           openCustomDialog({
             title: t.shrinkOutOfRangeTitle,
-            body: `${t.shrinkOutOfRangeBody(outOfRangeItems.length)}
-
-${previewTitles}`,
+            body: `${t.shrinkOutOfRangeBody(outOfRangeItems.length)}\n\n${previewTitles}`,
             extraHtml: `<label>${t.lblTargetMoveDay}</label><select id="shrinkTargetDay" class="form-input">${opts}</select>`,
             buttons: [
               { label: t.btnCancel, cls: "btn-secondary", onClick: () => closeModal("customDialogModal") },
@@ -2324,7 +2297,6 @@ ${previewTitles}`,
       }
     }
 
-    // 백업 내보내기 및 [새 여행으로 가져오기] 복원 (구버전 배열 형식 포함)
     function exportBackupFile() {
       const trip = getActiveTrip();
       if (!trip) return;
@@ -2352,7 +2324,6 @@ ${previewTitles}`,
         try {
           const parsed = JSON.parse(ev.target.result);
 
-          // 1. 최신 형식 ({ app: "TABILOG", trip: {...} })
           if (parsed && parsed.app === "TABILOG" && parsed.trip && Array.isArray(parsed.trip.items)) {
             const importedTrip = {
               id: "imported_" + Date.now(),
@@ -2376,7 +2347,6 @@ ${previewTitles}`,
             return;
           }
 
-          // 2. 구버전 일정 배열 형식 ([ { title, dayNum, ... }, ... ])
           if (Array.isArray(parsed)) {
             if (parsed.length === 0) {
               alert(t.msgRestoreErrEmpty);
@@ -2449,7 +2419,6 @@ ${previewTitles}`,
       reader.readAsText(file);
     }
 
-    // Notion CSV 내보내기
     function getNotionDayStr(dayNum) {
       return (dayNum <= 12 || dayNum === 14 || dayNum === 15) ? `${dayNum}일차` : `${dayNum}일`;
     }
@@ -2465,8 +2434,7 @@ ${previewTitles}`,
         const noteVal = [s.address, s.note].filter(Boolean).join(" | ");
         return `"${(s.title||"").replace(/"/g, '""')}","${dayStr}","${(s.time||"").replace(/"/g, '""')}","${placeVal.replace(/"/g, '""')}","${s.type}","${s.booked ? "예약 완료" : "계획 중"}",${s.cost || 0},"${s.booked ? "Yes" : "No"}","${noteVal.replace(/"/g, '""')}"`;
       });
-      triggerCsvDownload([header, ...rows].join("
-"), "tabilog_notion_export.csv");
+      triggerCsvDownload([header, ...rows].join("\n"), "tabilog_notion_export.csv");
     }
 
     function downloadNotionSampleCSV() {
@@ -2474,13 +2442,12 @@ ${previewTitles}`,
         "활동,날짜,시간,장소,유형,상태,예상 비용,예약됨,비고",
         '"간사이 라피트 패스","1일차","09:30","교통패스/기타","교통","예약 완료",2600,"Yes","난바역 교환"',
         '"구로몬시장 해산물 점심","1일차","12:30","구로몬시장","식사","계획 중",2800,"No","참치 덮밥"'
-      ].join("
-");
+      ].join("\n");
       triggerCsvDownload(sample, "tabilog_notion_sample.csv");
     }
 
     function triggerCsvDownload(csvBody, filename) {
-      const blob = new Blob(["﻿" + csvBody], { type: "text/csv;charset=utf-8;" });
+      const blob = new Blob(["\uFEFF" + csvBody], { type: "text/csv;charset=utf-8;" });
       const link = document.createElement("a");
       link.href = URL.createObjectURL(blob);
       link.download = filename;
@@ -2502,7 +2469,6 @@ ${previewTitles}`,
       }, allowUndo ? 5000 : 3000);
     }
 
-    // 앱 시작 시 일본 현지 날짜 기준 오늘 일차 자동 오픈
     const initialTodayDay = detectJapanTodayDayNum(getActiveTrip());
     if (initialTodayDay > 0) currentDayNum = initialTodayDay;
     renderUI();
