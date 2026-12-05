@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="color-scheme" content="light only">
   <meta name="supported-color-schemes" content="light">
-  <title>TABILOG</title>
+  <title>TABILOG · 타비로그 일본 여행 플래너</title>
   <link rel="apple-touch-icon" href="icon.png">
   <link rel="icon" type="image/png" href="icon.png">
   <meta name="mobile-web-app-capable" content="yes">
@@ -26,6 +26,7 @@
       --danger: #E11D48;
       --danger-tint: #FFF1F2;
       --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+      --nav-height: 58px;
     }
     * {
       box-sizing: border-box;
@@ -98,6 +99,7 @@
       background: #FAF9F5 !important; overflow-x: auto; border-bottom: 1px solid var(--border);
       flex-shrink: 0;
     }
+    .day-tabs-bar.hidden-on-settings { display: none; }
     .day-tabs-bar::-webkit-scrollbar { display: none; }
     .day-tab {
       flex-shrink: 0; white-space: nowrap;
@@ -108,12 +110,42 @@
     .day-tab.active { background: var(--green-deep) !important; color: #FFFFFF !important; border-color: var(--green-deep); }
     .day-tab.is-today { border-color: var(--green-soft); box-shadow: inset 0 0 0 1px var(--green-soft); }
 
-    /* 메인 작업 영역 */
-    .main-workspace { flex: 1; display: flex; flex-direction: column; overflow: hidden; position: relative; }
-    @media (min-width: 768px) { .main-workspace { flex-direction: row; } }
+    /* 메인 작업 영역: 모바일(3단 탭 전환) & PC(2단 분할 유지 + 설정 오버레이/뷰) */
+    .main-workspace {
+      flex: 1; display: flex; flex-direction: column; overflow: hidden; position: relative;
+    }
+    @media (min-width: 768px) {
+      .main-workspace { flex-direction: row; }
+    }
 
-    .map-wrapper { flex: 1; position: relative; min-height: 38%; background: #E2E8F0; }
-    #map { width: 100%; height: 100%; }
+    .map-wrapper {
+      flex: 1; position: relative; min-height: 0; background: #E2E8F0;
+      display: flex; flex-direction: column;
+    }
+    #map { width: 100%; height: 100%; flex: 1; }
+
+    /* 모바일 탭 전환 제어 (767px 이하) */
+    @media (max-width: 767px) {
+      body[data-mobile-tab="map"] .map-wrapper { display: flex; flex: 1; }
+      body[data-mobile-tab="map"] .schedule-panel { display: none; }
+      body[data-mobile-tab="map"] .settings-view { display: none; }
+
+      body[data-mobile-tab="schedule"] .map-wrapper { display: none; }
+      body[data-mobile-tab="schedule"] .schedule-panel { display: flex; flex: 1; max-height: none; width: 100%; border-top: none; }
+      body[data-mobile-tab="schedule"] .settings-view { display: none; }
+
+      body[data-mobile-tab="settings"] .map-wrapper { display: none; }
+      body[data-mobile-tab="settings"] .schedule-panel { display: none; }
+      body[data-mobile-tab="settings"] .settings-view { display: flex; flex: 1; }
+    }
+
+    /* PC 화면(768px 이상) 제어 */
+    @media (min-width: 768px) {
+      body[data-mobile-tab="settings"] .map-wrapper { display: none; }
+      body[data-mobile-tab="settings"] .schedule-panel { display: none; }
+      body[data-mobile-tab="settings"] .settings-view { display: flex; flex: 1; }
+      body:not([data-mobile-tab="settings"]) .settings-view { display: none; }
+    }
 
     /* 구글 지도 기본 InfoWindow 여백·강제 다크모드 깨짐 제거 */
     .gm-style .gm-style-iw-c {
@@ -138,7 +170,7 @@
       opacity: 0.75;
     }
 
-    /* 지도 커스텀 번호 핀 (AdvancedMarkerElement + 폴백 공용) */
+    /* 지도 커스텀 번호 핀 */
     .tabilog-pin {
       width: 28px;
       height: 28px;
@@ -170,30 +202,53 @@
     .map-fallback strong { color: var(--text-main) !important; font-size: 14px; margin-bottom: 6px; }
     .map-fallback p { font-size: 12px; line-height: 1.5; max-width: 290px; }
 
+    /* 지도 하단 플로팅 요약 & 추가 버튼 */
+    .map-bottom-overlay {
+      position: absolute; bottom: 12px; left: 12px; right: 12px; z-index: 15;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 8px;
+      pointer-events: none;
+    }
+    .map-mini-budget {
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.96) !important;
+      border: 1px solid var(--green-border);
+      border-radius: 12px;
+      padding: 7px 11px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+      font-size: 11px;
+      color: #475569 !important;
+      cursor: pointer;
+    }
+    .map-mini-budget strong {
+      display: block; font-size: 13px; font-weight: 800; color: var(--green-deep) !important;
+    }
+    .map-mini-budget span.krw-sub {
+      display: block; font-size: 10px; color: #64748B !important; margin-top: 1px;
+    }
     .fab-add {
-      position: absolute; bottom: 12px; right: 12px; z-index: 15;
+      pointer-events: auto;
       background: var(--green-deep) !important; color: #FFFFFF !important; border: none;
-      padding: 10px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
-      box-shadow: 0 6px 18px rgba(33, 136, 72, 0.35); cursor: pointer;
+      padding: 11px 16px; border-radius: 999px; font-size: 13px; font-weight: 800;
+      box-shadow: 0 6px 18px rgba(33, 136, 72, 0.35); cursor: pointer; flex-shrink: 0;
     }
 
-    /* 우측/하단 독립 일정 패널 */
+    /* 일정 패널 */
     .schedule-panel {
       background: #FAF9F5 !important; border-top: 1px solid var(--border);
-      display: flex; flex-direction: column; max-height: 55%; flex-shrink: 0;
+      display: flex; flex-direction: column; flex-shrink: 0;
     }
     @media (min-width: 768px) {
-      .schedule-panel { width: 410px; max-height: 100%; border-top: none; border-left: 1px solid var(--border); }
+      .schedule-panel { width: 420px; max-height: 100%; border-top: none; border-left: 1px solid var(--border); }
     }
 
     .panel-toolbar {
-      padding: 6px 12px; background: var(--green-tint) !important; border-bottom: 1px solid var(--green-border);
+      padding: 7px 12px; background: var(--green-tint) !important; border-bottom: 1px solid var(--green-border);
       font-size: 11px; font-weight: 700; color: var(--green-deep) !important;
       display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;
     }
     .toolbar-actions { display: flex; align-items: center; gap: 4px; }
     .tool-chip {
-      padding: 3px 8px; border-radius: 6px; border: 1px solid var(--green-border);
+      padding: 4px 8px; border-radius: 7px; border: 1px solid var(--green-border);
       background: #FFFFFF !important; color: var(--green-deep) !important;
       font-size: 10.5px; font-weight: 800; cursor: pointer;
     }
@@ -208,7 +263,7 @@
     .bulk-bar.show { display: flex; }
 
     .schedule-list { flex: 1; overflow-y: auto; padding: 9px 12px; display: flex; flex-direction: column; gap: 8px; }
-    .empty-state { text-align: center; padding: 26px 12px; color: var(--text-sub) !important; font-size: 13px; line-height: 1.5; }
+    .empty-state { text-align: center; padding: 32px 14px; color: var(--text-sub) !important; font-size: 13px; line-height: 1.55; }
 
     .schedule-card {
       background: #FFFFFF !important; border: 1.5px solid var(--border); border-radius: 14px;
@@ -240,7 +295,7 @@
     .order-badge.no-pin { border-style: dashed; color: var(--text-sub) !important; border-color: #94A3B8; font-size: 11px; }
     .schedule-card.selected .order-badge:not(.no-pin) { background: var(--green-deep) !important; color: #FFFFFF !important; }
 
-    .card-thumb { width: 38px; height: 38px; border-radius: 8px; object-fit: cover; border: 1px solid var(--border); flex-shrink: 0; }
+    .card-thumb { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; border: 1px solid var(--border); flex-shrink: 0; }
     .card-info { min-width: 0; flex: 1; }
     .card-title-row { display: flex; align-items: center; gap: 4px; min-width: 0; }
     .card-title { font-size: 13.5px; font-weight: 800; color: #0F172A !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -250,9 +305,18 @@
     }
     .card-sub { font-size: 11.5px; color: #475569 !important; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .card-addr { font-size: 10.5px; color: #64748B !important; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-note-line {
+      font-size: 10.5px; color: #334155 !important; margin-top: 3px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .card-note-line a {
+      color: var(--green-deep) !important; font-weight: 700; text-decoration: underline;
+    }
 
     .card-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+    .card-cost-wrap { text-align: right; }
     .card-cost { font-size: 13px; font-weight: 800; color: #0F172A !important; }
+    .card-cost-krw { font-size: 10px; font-weight: 600; color: #64748B !important; }
     .mini-btns { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; justify-content: flex-end; }
     .mini-btn {
       padding: 3px 6px; border-radius: 6px; border: 1px solid var(--border);
@@ -261,15 +325,99 @@
     .mini-btn:hover { border-color: var(--green-deep); color: var(--green-deep) !important; }
     .mini-btn.del:hover { border-color: var(--danger); color: var(--danger) !important; }
 
-    /* 하단 3단 예산 요약 바 */
+    /* 하단 3단 예산 요약 바 (원화 병기 지원) */
     .budget-footer {
       background: #FFFFFF !important; border-top: 1px solid var(--border);
       padding: 9px 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; flex-shrink: 0;
     }
-    .budget-item span { display: block; font-size: 10.5px; font-weight: 700; color: #64748B !important; }
-    .budget-item strong { display: block; font-size: 14px; font-weight: 800; color: #0F172A !important; margin-top: 2px; }
+    .budget-item span.lbl { display: block; font-size: 10.5px; font-weight: 700; color: #64748B !important; }
+    .budget-item strong { display: block; font-size: 13.5px; font-weight: 800; color: #0F172A !important; margin-top: 1px; }
+    .budget-item span.krw-sub { display: block; font-size: 10px; font-weight: 600; color: #64748B !important; margin-top: 1px; }
     .budget-item.remain strong { color: var(--green-deep) !important; }
     .budget-item.over strong { color: var(--danger) !important; }
+
+    /* 설정 전용 뷰 (탭 3: 설정) */
+    .settings-view {
+      flex-direction: column; overflow-y: auto; padding: 14px;
+      background: #FAF9F5 !important; gap: 12px;
+    }
+    .settings-card {
+      background: #FFFFFF !important; border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .settings-card h3 {
+      font-size: 14px; font-weight: 800; color: var(--green-deep) !important; margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .rate-row {
+      display: flex; align-items: center; gap: 8px;
+    }
+    .rate-row input { flex: 1; }
+    .rate-save-btn {
+      padding: 9px 14px; border-radius: 10px; border: none;
+      background: var(--green-deep) !important; color: #FFFFFF !important;
+      font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+
+    /* 유형별 정산 막대 차트 */
+    .cat-chart-list { display: flex; flex-direction: column; gap: 8px; }
+    .cat-row { display: flex; flex-direction: column; gap: 3px; }
+    .cat-row-top {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; font-weight: 700; color: #0F172A !important;
+    }
+    .cat-row-sub { font-size: 11px; color: #64748B !important; font-weight: 600; }
+    .cat-bar-bg { height: 8px; border-radius: 999px; background: #F1F5F9; overflow: hidden; }
+    .cat-bar-fill { height: 100%; border-radius: 999px; background: var(--green-deep); transition: width 0.3s; }
+
+    /* 하단 3단 네이티브 앱 탭 바 (지도 · 일정 · 설정) */
+    .bottom-nav {
+      height: calc(var(--nav-height) + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      background: #FFFFFF !important;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      flex-shrink: 0;
+      z-index: 40;
+    }
+    .nav-tab-btn {
+      border: none;
+      background: transparent !important;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      color: #64748B !important;
+      position: relative;
+      transition: 0.15s;
+    }
+    .nav-tab-btn .nav-icon { font-size: 18px; line-height: 1; }
+    .nav-tab-btn .nav-label { font-size: 11px; font-weight: 800; }
+    .nav-tab-btn.active { color: var(--green-deep) !important; }
+    .nav-tab-btn.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 36px;
+      height: 3px;
+      border-radius: 0 0 4px 4px;
+      background: var(--green-deep);
+    }
+    .nav-badge {
+      position: absolute;
+      top: 6px;
+      margin-left: 24px;
+      background: var(--green-deep) !important;
+      color: #FFFFFF !important;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 999px;
+      line-height: 1.2;
+    }
 
     /* 모달 공통 */
     .modal-overlay {
@@ -367,13 +515,13 @@
 
     .storage-meter {
       background: #FAF9F5 !important; border: 1px solid var(--border); border-radius: 12px;
-      padding: 10px 12px; margin-bottom: 12px; font-size: 11.5px;
+      padding: 10px 12px; margin-bottom: 10px; font-size: 11.5px;
     }
     .storage-meter-top { display: flex; justify-content: space-between; font-weight: 800; margin-bottom: 6px; }
     .storage-bar-bg { height: 7px; border-radius: 999px; background: #E2E8F0; overflow: hidden; }
     .storage-bar-fill { height: 100%; background: var(--green-deep); width: 0%; transition: width 0.25s; }
 
-    .settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
     .setting-btn {
       padding: 12px 10px; border-radius: 12px; border: 1px solid var(--border); background: #FAF9F5 !important;
       color: #0F172A !important; font-size: 12px; font-weight: 700; cursor: pointer;
@@ -406,7 +554,7 @@
     }
   </style>
 </head>
-<body>
+<body data-mobile-tab="map">
   <header class="app-header">
     <div class="brand-left">
       <svg class="clover-logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -433,25 +581,33 @@
         <button class="lang-btn" id="btnLangEn" onclick="setLanguage('en')">EN</button>
         <button class="lang-btn" id="btnLangJa" onclick="setLanguage('ja')">JA</button>
       </div>
-      <button class="icon-btn" onclick="openSettingsModal()" title="Settings">⚙️</button>
     </div>
   </header>
 
   <nav class="day-tabs-bar" id="dayTabsBar"></nav>
 
   <main class="main-workspace">
+    <!-- 1. 지도 영역 -->
     <div class="map-wrapper">
       <div id="map"></div>
       <div class="map-fallback" id="mapFallback">
         <strong id="mapFallbackTitle" data-i18n="mapErrTitle">지도를 불러오지 못했습니다</strong>
-        <p id="mapFallbackDesc" data-i18n="mapErrDesc">인터넷 연결이나 지도 인증이 원활하지 않아도 오른쪽/아래 일정표에서 저장된 장소, 주소, 메모, 예산을 모두 확인하고 수정할 수 있습니다.</p>
+        <p id="mapFallbackDesc" data-i18n="mapErrDesc">지도 연결이 원활하지 않아도 하단 [일정] 탭에서 저장된 장소, 주소, 메모, 예산을 모두 확인하고 수정할 수 있습니다.</p>
       </div>
-      <button class="fab-add" onclick="openScheduleModal()" data-i18n="btnAdd">+ 일정 / 비용 추가</button>
+      <div class="map-bottom-overlay">
+        <div class="map-mini-budget" onclick="switchMobileTab('schedule')">
+          <span id="mapMiniBudgetLabel">남은 예산</span>
+          <strong id="mapMiniRemainText">¥555,000</strong>
+          <span class="krw-sub" id="mapMiniRemainKrw"></span>
+        </div>
+        <button class="fab-add" onclick="openScheduleModal()" data-i18n="btnAdd">+ 일정 / 비용 추가</button>
+      </div>
     </div>
 
+    <!-- 2. 일정 영역 -->
     <section class="schedule-panel">
       <div class="panel-toolbar">
-        <span data-i18n="localDeviceBadge">📱 현재 기기의 브라우저에 저장됩니다</span>
+        <button class="tool-chip active" onclick="openScheduleModal()" data-i18n="btnAddShort">+ 일정 추가</button>
         <div class="toolbar-actions">
           <button class="tool-chip" id="btnToggleSelectMode" onclick="toggleSelectMode()" data-i18n="btnMultiSelect">선택 이동</button>
           <button class="tool-chip" onclick="openSwapDaysModal()" data-i18n="btnSwapDays">일차 맞바꾸기</button>
@@ -470,20 +626,107 @@
 
       <div class="budget-footer">
         <div class="budget-item">
-          <span id="budgetGoalLabel">전체 목표 예산</span>
+          <span class="lbl" id="budgetGoalLabel">전체 목표 예산</span>
           <strong id="targetBudgetText">¥555,000</strong>
+          <span class="krw-sub" id="targetBudgetKrw"></span>
         </div>
         <div class="budget-item">
-          <span data-i18n="budgetSpent">예상 지출</span>
+          <span class="lbl" data-i18n="budgetSpent">예상 지출</span>
           <strong id="spentBudgetText">¥0</strong>
+          <span class="krw-sub" id="spentBudgetKrw"></span>
         </div>
         <div class="budget-item remain" id="remainBox">
-          <span data-i18n="budgetRemain">남은 예산</span>
+          <span class="lbl" data-i18n="budgetRemain">남은 예산</span>
           <strong id="remainBudgetText">¥555,000</strong>
+          <span class="krw-sub" id="remainBudgetKrw"></span>
         </div>
       </div>
     </section>
+
+    <!-- 3. 설정 & 정산 요약 영역 -->
+    <section class="settings-view" id="settingsView">
+      <!-- 2단계 고도화 ①: 기준 환율 설정 (원화 병기) -->
+      <div class="settings-card">
+        <h3>
+          <span data-i18n="rateCardTitle">💱 기준 환율 설정 (JP¥ → KRW 원화 병기)</span>
+        </h3>
+        <div class="rate-row">
+          <input type="number" id="inExchangeRate" step="0.1" min="0" placeholder="9.2">
+          <button type="button" class="rate-save-btn" onclick="saveExchangeRate()" data-i18n="btnApplyRate">환율 적용</button>
+        </div>
+        <p style="font-size:11px; color:#64748B; margin-top:6px;" data-i18n="rateHint">
+          * 1엔당 원화 금액을 입력하세요 (예: 100엔 = 920원이면 9.2 입력, 0 입력 시 원화 숨김).
+        </p>
+      </div>
+
+      <!-- 2단계 고도화 ②: 유형별 지출 정산 리포트 -->
+      <div class="settings-card">
+        <h3>
+          <span data-i18n="categoryReportTitle">📊 여행 유형별 지출 정산</span>
+          <span id="reportTotalBadge" style="font-size:12px; color:#0F172A;">¥0</span>
+        </h3>
+        <div class="cat-chart-list" id="categoryChartList"></div>
+      </div>
+
+      <!-- 백업 · 복원 및 Notion 연동 -->
+      <div class="settings-card">
+        <h3>
+          <span data-i18n="modalSettingsTitle">📦 백업 · 복원 및 Notion 연동</span>
+        </h3>
+        <div class="storage-meter">
+          <div class="storage-meter-top">
+            <span data-i18n="storageUsageLabel">기기 저장소 사용량</span>
+            <span id="storageUsageText">0 KB / 5,120 KB</span>
+          </div>
+          <div class="storage-bar-bg">
+            <div class="storage-bar-fill" id="storageBarFill"></div>
+          </div>
+        </div>
+        <p style="font-size:11.5px; font-weight:700; color:var(--green-deep); margin-bottom:10px;" data-i18n="localDeviceBadge">
+          📱 현재 기기의 브라우저에 저장됩니다
+        </p>
+        <div class="settings-grid">
+          <button class="setting-btn primary" onclick="exportBackupFile()">
+            <span>📦</span>
+            <span data-i18n="btnExportFile">백업 내보내기</span>
+          </button>
+          <button class="setting-btn primary" onclick="document.getElementById('restoreFileInput').click()">
+            <span>🔄</span>
+            <span data-i18n="btnImportFile">백업 가져오기</span>
+          </button>
+          <button class="setting-btn" onclick="downloadNotionCSV()">
+            <span>📥</span>
+            <span data-i18n="btnNotionCsv">Notion 일정 CSV 저장</span>
+          </button>
+          <button class="setting-btn" onclick="downloadNotionSampleCSV()">
+            <span>📋</span>
+            <span data-i18n="btnNotionSample">Notion 예시 CSV 받기</span>
+          </button>
+        </div>
+        <input type="file" id="restoreFileInput" accept=".json,application/json" style="display:none" onchange="handleRestoreFileSelect(event)">
+        <p style="font-size:11px; color:#64748B; line-height:1.5;" data-i18n="settingsDesc">
+          * 백업 파일을 가져오면 기존 여행을 지우지 않고 [새 여행으로 가져오기]로 안전하게 추가됩니다.
+        </p>
+      </div>
+    </section>
   </main>
+
+  <!-- 하단 3단 네이티브 앱 탭 바 (지도 · 일정 · 설정) -->
+  <nav class="bottom-nav" id="bottomNav">
+    <button type="button" class="nav-tab-btn active" id="navTabMap" onclick="switchMobileTab('map')">
+      <span class="nav-icon">🗺️</span>
+      <span class="nav-label" data-i18n="navMap">지도</span>
+    </button>
+    <button type="button" class="nav-tab-btn" id="navTabSchedule" onclick="switchMobileTab('schedule')">
+      <span class="nav-icon">📋</span>
+      <span class="nav-label" data-i18n="navSchedule">일정</span>
+      <span class="nav-badge" id="navScheduleCount">0</span>
+    </button>
+    <button type="button" class="nav-tab-btn" id="navTabSettings" onclick="switchMobileTab('settings')">
+      <span class="nav-icon">⚙️</span>
+      <span class="nav-label" data-i18n="navSettings">설정</span>
+    </button>
+  </nav>
 
   <!-- 1. 일정 추가/수정 모달 -->
   <div class="modal-overlay" id="scheduleModal">
@@ -545,8 +788,8 @@
           <img id="photoPreview" class="photo-preview" alt="미리보기">
         </div>
         <div class="form-group">
-          <label data-i18n="lblNote">메모 (비고)</label>
-          <input type="text" id="inNote" placeholder="예약 번호, 메뉴, 패스 교환처 등">
+          <label data-i18n="lblNote">메모 (비고 · URL 입력 시 자동 링크)</label>
+          <input type="text" id="inNote" placeholder="예약 번호, 바우처 URL, 패스 교환처 등">
         </div>
         <button type="submit" class="btn-submit" data-i18n="btnSave">저장하기</button>
       </form>
@@ -587,51 +830,7 @@
     </div>
   </div>
 
-  <!-- 3. 설정, 백업 내보내기/가져오기 및 Notion CSV 모달 -->
-  <div class="modal-overlay" id="settingsModal">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2 data-i18n="modalSettingsTitle">설정 및 데이터 관리</h2>
-        <button class="btn-close" onclick="closeModal('settingsModal')">✕</button>
-      </div>
-      <div class="storage-meter">
-        <div class="storage-meter-top">
-          <span data-i18n="storageUsageLabel">기기 저장소 사용량</span>
-          <span id="storageUsageText">0 KB / 5,120 KB</span>
-        </div>
-        <div class="storage-bar-bg">
-          <div class="storage-bar-fill" id="storageBarFill"></div>
-        </div>
-      </div>
-      <p style="font-size:12px; font-weight:700; color:var(--green-deep); margin-bottom:10px;" data-i18n="localDeviceBadge">
-        📱 현재 기기의 브라우저에 저장됩니다
-      </p>
-      <div class="settings-grid">
-        <button class="setting-btn primary" onclick="exportBackupFile()">
-          <span>📦</span>
-          <span data-i18n="btnExportFile">백업 내보내기</span>
-        </button>
-        <button class="setting-btn primary" onclick="document.getElementById('restoreFileInput').click()">
-          <span>🔄</span>
-          <span data-i18n="btnImportFile">백업 가져오기</span>
-        </button>
-        <button class="setting-btn" onclick="downloadNotionCSV()">
-          <span>📥</span>
-          <span data-i18n="btnNotionCsv">Notion 일정 CSV 저장</span>
-        </button>
-        <button class="setting-btn" onclick="downloadNotionSampleCSV()">
-          <span>📋</span>
-          <span data-i18n="btnNotionSample">Notion 예시 CSV 받기</span>
-        </button>
-      </div>
-      <input type="file" id="restoreFileInput" accept=".json,application/json" style="display:none" onchange="handleRestoreFileSelect(event)">
-      <p style="font-size:11.5px; color:#64748B; line-height:1.5;" data-i18n="settingsDesc">
-        * 백업 파일을 가져오면 기존 여행을 지우지 않고 [새 여행으로 가져오기]로 안전하게 추가됩니다.
-      </p>
-    </div>
-  </div>
-
-  <!-- 4. 날짜 선택 달력 모달 -->
+  <!-- 3. 날짜 선택 달력 모달 -->
   <div class="modal-overlay" id="calendarModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -646,7 +845,7 @@
     </div>
   </div>
 
-  <!-- 5. 두 일차 맞바꾸기 모달 -->
+  <!-- 4. 두 일차 맞바꾸기 모달 -->
   <div class="modal-overlay" id="swapModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -671,7 +870,7 @@
     </div>
   </div>
 
-  <!-- 6. 범용 확인/입력 다이얼로그 -->
+  <!-- 5. 범용 확인/입력 다이얼로그 -->
   <div class="modal-overlay" id="customDialogModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -689,16 +888,23 @@
   <script>
     const GOOGLE_MAPS_API_KEY = "AIzaSyALclczMF8Hg79RYxBAtIOPZhH7uGyxyJg";
     const APP_STORAGE_KEY = "tabilog_v1_state";
-    const SCHEMA_VERSION = 3;
+    const SCHEMA_VERSION = 4;
 
     const I18N = {
       ko: {
-        allDays: "전체 일정", btnAdd: "+ 일정 / 비용 추가", btnToday: "오늘",
+        navMap: "지도", navSchedule: "일정", navSettings: "설정",
+        allDays: "전체 일정", btnAdd: "+ 일정 / 비용 추가", btnAddShort: "+ 일정 추가", btnToday: "오늘",
         localDeviceBadge: "📱 현재 기기의 브라우저에 저장됩니다",
         totalGoalLabel: "전체 목표 예산", dayGoalLabel: "오늘 목표 예산",
         budgetSpent: "예상 지출", budgetRemain: "남은 예산",
+        rateCardTitle: "💱 기준 환율 설정 (JP¥ → KRW 원화 병기)",
+        btnApplyRate: "환율 적용",
+        rateHint: "* 1엔당 원화 금액을 입력하세요 (예: 100엔 = 920원이면 9.2 입력, 0 입력 시 원화 숨김).",
+        categoryReportTitle: "📊 여행 유형별 지출 정산",
+        reportEmpty: "아직 비용이 입력된 일정이 없습니다.",
+        krwApprox: (krw) => `약 ${Math.round(krw).toLocaleString()}원`,
         mapErrTitle: "지도를 불러오지 못했습니다",
-        mapErrDesc: "지도 연결이 원활하지 않아도 오른쪽/아래 일정표에서 저장된 장소, 주소, 메모, 예산을 모두 확인하고 수정할 수 있습니다.",
+        mapErrDesc: "지도 연결이 원활하지 않아도 하단 [일정] 탭에서 저장된 장소, 주소, 메모, 예산을 모두 확인하고 수정할 수 있습니다.",
         offlineFirstOpenTitle: "인터넷 연결 없이 앱을 열었습니다",
         offlineFirstOpenDesc: "오프라인 상태에서는 지도를 불러올 수 없지만, 이미 저장된 여행 일정·주소·예산 확인과 장소 없는 비용 등록은 정상 작동합니다.",
         modalAddTitle: "일정 및 비용 등록", modalEditTitle: "일정 및 비용 수정",
@@ -706,17 +912,18 @@
         lblPlace: "장소명 및 핀 위치 확인", btnVerify: "위치 확인",
         lblDay: "일차 (날짜)", lblType: "유형", lblTime: "방문 / 예약 시각", lblCost: "예상 비용 (JP¥)",
         lblBooked: "예약 / 결제 완료", bookedTag: "예약됨",
-        lblPhoto: "추억 사진 1장 (선택)", lblNote: "메모 (비고)", btnSave: "저장하기",
+        lblPhoto: "추억 사진 1장 (선택)", lblNote: "메모 (비고 · URL 입력 시 자동 링크)", btnSave: "저장하기",
         modalTripTitle: "내 여행 목록", lblNewTripName: "새 여행 만들기 (여행명)", lblEditTripName: "여행 정보 수정 (여행명)",
         lblStartDate: "출발일", lblEndDate: "종료일", lblDailyBudget: "하루 목표 예산 (JP¥)",
         btnCreateTrip: "새 여행 생성하기", btnUpdateTrip: "여행 정보 수정 완료",
-        modalSettingsTitle: "설정 및 데이터 관리", storageUsageLabel: "기기 저장소 사용량",
+        modalSettingsTitle: "📦 백업 · 복원 및 Notion 연동", storageUsageLabel: "기기 저장소 사용량",
         btnExportFile: "백업 내보내기", btnImportFile: "백업 가져오기",
         btnNotionCsv: "Notion 일정 CSV 저장", btnNotionSample: "Notion 예시 CSV 받기",
         settingsDesc: "* 백업 파일을 가져오면 기존 여행을 지우지 않고 [새 여행으로 가져오기]로 안전하게 추가됩니다.",
-        emptyMsg: "등록된 일정이 없습니다.<br>지도에서 장소를 누르거나 [+ 일정 / 비용 추가]로 계획을 세워보세요!",
+        emptyMsg: "등록된 일정이 없습니다.<br>[지도] 탭에서 장소를 누르거나 [+ 일정 추가]로 계획을 세워보세요!",
         noPlaceTag: "장소 없음 (패스·기타)", editBtn: "수정", moveToDayBtn: "다른 날로 이동", delBtn: "삭제",
-        gmapBtn: "구글맵 길찾기", addPlaceToDayBtn: (d) => `${d}일차에 추가`, addPlaceAllBtn: "이 장소를 일정에 추가",
+        gmapBtn: "구글맵 길찾기", openLinkText: "링크 열기",
+        addPlaceToDayBtn: (d) => `${d}일차에 추가`, addPlaceAllBtn: "이 장소를 일정에 추가",
         addEmptyPinBtn: "이 위치에 추가", customPinDefault: "직접 지정한 위치",
         btnMultiSelect: "선택 이동", btnSwapDays: "일차 맞바꾸기", btnMoveSelected: "이동",
         selectedCount: (n) => `${n}개 선택됨`,
@@ -754,12 +961,19 @@
         types: { "여행": "✈️ 여행", "체크인": "🏨 체크인", "식사": "🍽️ 식사", "체험": "🎟️ 체험", "교통": "🚗 교통", "관광": "📸 관광", "쇼핑": "🛍️ 쇼핑", "휴식": "😴 휴식" }
       },
       en: {
-        allDays: "All Days", btnAdd: "+ Add Plan / Cost", btnToday: "Today",
+        navMap: "Map", navSchedule: "Plans", navSettings: "Settings",
+        allDays: "All Days", btnAdd: "+ Add Plan / Cost", btnAddShort: "+ Add Plan", btnToday: "Today",
         localDeviceBadge: "📱 Saved in this device's browser",
         totalGoalLabel: "Trip Target", dayGoalLabel: "Day Target",
         budgetSpent: "Est. Spent", budgetRemain: "Remaining",
+        rateCardTitle: "💱 Exchange Rate (JP¥ → KRW Display)",
+        btnApplyRate: "Apply Rate",
+        rateHint: "* Enter KRW per 1 JPY (e.g. 9.2 for ¥100 = ₩920, or 0 to hide KRW).",
+        categoryReportTitle: "📊 Spending Breakdown by Category",
+        reportEmpty: "No expenses recorded yet.",
+        krwApprox: (krw) => `≈ ₩${Math.round(krw).toLocaleString()}`,
         mapErrTitle: "Map could not be loaded",
-        mapErrDesc: "Even if the map fails to load, your saved schedules, addresses, notes, and budgets remain accessible and editable.",
+        mapErrDesc: "Even if the map fails to load, your saved schedules, addresses, notes, and budgets remain accessible in the [Plans] tab.",
         offlineFirstOpenTitle: "Opened without internet connection",
         offlineFirstOpenDesc: "Maps cannot load offline, but your saved schedules, addresses, budgets, and location-free expenses work normally.",
         modalAddTitle: "Add Plan or Expense", modalEditTitle: "Edit Plan or Expense",
@@ -767,17 +981,18 @@
         lblPlace: "Place Name & Pin Verification", btnVerify: "Verify Pin",
         lblDay: "Day (Date)", lblType: "Category", lblTime: "Time", lblCost: "Est. Cost (JP¥)",
         lblBooked: "Booked / Paid", bookedTag: "Booked",
-        lblPhoto: "Memory Photo (Optional)", lblNote: "Notes", btnSave: "Save",
+        lblPhoto: "Memory Photo (Optional)", lblNote: "Notes (URLs become clickable)", btnSave: "Save",
         modalTripTitle: "My Trips", lblNewTripName: "Create New Trip (Name)", lblEditTripName: "Edit Trip Details (Name)",
         lblStartDate: "Start Date", lblEndDate: "End Date", lblDailyBudget: "Daily Target Budget (JP¥)",
         btnCreateTrip: "Create Trip", btnUpdateTrip: "Save Trip Changes",
-        modalSettingsTitle: "Settings & Data Management", storageUsageLabel: "Device Storage Usage",
+        modalSettingsTitle: "📦 Backup, Restore & Notion Export", storageUsageLabel: "Device Storage Usage",
         btnExportFile: "Export Backup", btnImportFile: "Import Backup",
         btnNotionCsv: "Export Notion CSV", btnNotionSample: "Download Notion Sample CSV",
         settingsDesc: "* Importing a backup adds it as a [New Trip] without overwriting your existing trips.",
-        emptyMsg: "No plans yet.<br>Tap a place on the map or click [+ Add Plan / Cost]!",
+        emptyMsg: "No plans yet.<br>Tap a place in [Map] or click [+ Add Plan]!",
         noPlaceTag: "No location (Pass / Fee)", editBtn: "Edit", moveToDayBtn: "Move Day", delBtn: "Delete",
-        gmapBtn: "Directions", addPlaceToDayBtn: (d) => `Add to Day ${d}`, addPlaceAllBtn: "Add Place to Trip",
+        gmapBtn: "Directions", openLinkText: "Open Link",
+        addPlaceToDayBtn: (d) => `Add to Day ${d}`, addPlaceAllBtn: "Add Place to Trip",
         addEmptyPinBtn: "Add at This Pin", customPinDefault: "Pinned Location",
         btnMultiSelect: "Select Move", btnSwapDays: "Swap Days", btnMoveSelected: "Move",
         selectedCount: (n) => `${n} selected`,
@@ -815,12 +1030,19 @@
         types: { "여행": "✈️ Travel", "체크인": "🏨 Check-in", "식사": "🍽️ Dining", "체험": "🎟️ Activity", "교통": "🚗 Transit", "관광": "📸 Sightseeing", "쇼핑": "🛍️ Shopping", "휴식": "😴 Rest" }
       },
       ja: {
-        allDays: "全日程", btnAdd: "+ 予定・費用を追加", btnToday: "今日",
+        navMap: "地図", navSchedule: "予定", navSettings: "設定",
+        allDays: "全日程", btnAdd: "+ 予定・費用を追加", btnAddShort: "+ 予定追加", btnToday: "今日",
         localDeviceBadge: "📱 この端末のブラウザに保存されます",
         totalGoalLabel: "旅行全体予算", dayGoalLabel: "本日の目標予算",
         budgetSpent: "予定支出", budgetRemain: "残り予算",
+        rateCardTitle: "💱 基準為替レート設定 (JP¥ → KRW 併記)",
+        btnApplyRate: "レート適用",
+        rateHint: "* 1円あたりのウォン金額を入力してください（例：100円=920ウォンなら9.2、0で非表示）。",
+        categoryReportTitle: "📊 カテゴリー別支出精算",
+        reportEmpty: "まだ費用が入力された予定がありません。",
+        krwApprox: (krw) => `約 ₩${Math.round(krw).toLocaleString()}`,
         mapErrTitle: "地図を読み込めませんでした",
-        mapErrDesc: "地図が読み込めなくても、保存済みの予定・住所・メモ・予算はリストから確認・編集できます。",
+        mapErrDesc: "地図が読み込めなくても、下部[予定]タブから保存済みの予定・住所・メモ・予算を確認・編集できます。",
         offlineFirstOpenTitle: "インターネット未接続で開きました",
         offlineFirstOpenDesc: "オフライン時は地図を表示できませんが、保存済みの予定・住所・予算の確認や場所なし費用の登録は可能です。",
         modalAddTitle: "予定・費用の登録", modalEditTitle: "予定・費用の編集",
@@ -828,17 +1050,18 @@
         lblPlace: "場所名とピン位置確認", btnVerify: "位置確認",
         lblDay: "日程（日付）", lblType: "カテゴリー", lblTime: "訪問・予約時間", lblCost: "予想費用 (JP¥)",
         lblBooked: "予約・決済済み", bookedTag: "予約済",
-        lblPhoto: "思い出写真1枚（任意）", lblNote: "メモ（備考）", btnSave: "保存する",
+        lblPhoto: "思い出写真1枚（任意）", lblNote: "メモ（備考・URLは自動リンク）", btnSave: "保存する",
         modalTripTitle: "旅行一覧", lblNewTripName: "新しい旅行の作成（旅行名）", lblEditTripName: "旅行情報の編集（旅行名）",
         lblStartDate: "出発日", lblEndDate: "終了日", lblDailyBudget: "1日の目標予算 (JP¥)",
         btnCreateTrip: "新しい旅行を作成", btnUpdateTrip: "旅行情報を更新",
-        modalSettingsTitle: "設定・データ管理", storageUsageLabel: "端末ストレージ使用量",
+        modalSettingsTitle: "📦 バックアップ・復元・Notion連携", storageUsageLabel: "端末ストレージ使用量",
         btnExportFile: "バックアップ出力", btnImportFile: "バックアップ取込",
         btnNotionCsv: "Notion用CSV保存", btnNotionSample: "NotionサンプルCSV取得",
         settingsDesc: "* バックアップを取り込むと既存の旅行は残したまま[新しい旅行]として追加されます。",
-        emptyMsg: "予定がありません。<br>地図の場所をタップするか[+ 予定・費用を追加]で作成しましょう！",
+        emptyMsg: "予定がありません。<br>[地図]タブで場所をタップするか[+ 予定追加]で作成しましょう！",
         noPlaceTag: "場所なし（パス・諸費用）", editBtn: "編集", moveToDayBtn: "別の日へ移動", delBtn: "削除",
-        gmapBtn: "Googleマップ", addPlaceToDayBtn: (d) => `${d}日目に追加`, addPlaceAllBtn: "この場所を予定に追加",
+        gmapBtn: "Googleマップ", openLinkText: "リンクを開く",
+        addPlaceToDayBtn: (d) => `${d}日目に追加`, addPlaceAllBtn: "この場所を予定に追加",
         addEmptyPinBtn: "この位置に追加", customPinDefault: "指定した場所",
         btnMultiSelect: "選択移動", btnSwapDays: "日程入替", btnMoveSelected: "移動",
         selectedCount: (n) => `${n}件選択中`,
@@ -936,19 +1159,21 @@
     function migrateState(rawParsed) {
       const def = getDefaultTrip();
       if (!rawParsed || typeof rawParsed !== "object") {
-        return { schemaVersion: SCHEMA_VERSION, lang: "ko", initialized: true, activeTripId: def.id, trips: [def] };
+        return { schemaVersion: SCHEMA_VERSION, lang: "ko", krwPerJpy: 9.2, initialized: true, activeTripId: def.id, trips: [def] };
       }
+      const rate = typeof rawParsed.krwPerJpy === "number" ? rawParsed.krwPerJpy : 9.2;
       if (rawParsed.initialized && Array.isArray(rawParsed.trips) && rawParsed.trips.length === 0) {
         return {
           schemaVersion: SCHEMA_VERSION,
           lang: ["ko", "en", "ja"].includes(rawParsed.lang) ? rawParsed.lang : "ko",
+          krwPerJpy: rate,
           initialized: true,
           activeTripId: "",
           trips: []
         };
       }
       if (!Array.isArray(rawParsed.trips) || rawParsed.trips.length === 0) {
-        return { schemaVersion: SCHEMA_VERSION, lang: "ko", initialized: true, activeTripId: def.id, trips: [def] };
+        return { schemaVersion: SCHEMA_VERSION, lang: "ko", krwPerJpy: rate, initialized: true, activeTripId: def.id, trips: [def] };
       }
       const migratedTrips = rawParsed.trips.map((tr, idx) => ({
         id: tr.id || ("trip_" + idx),
@@ -964,6 +1189,7 @@
       return {
         schemaVersion: SCHEMA_VERSION,
         lang: ["ko", "en", "ja"].includes(rawParsed.lang) ? rawParsed.lang : "ko",
+        krwPerJpy: rate,
         initialized: true,
         activeTripId: activeId,
         trips: migratedTrips
@@ -981,6 +1207,7 @@
     }
 
     let appState = loadInitialState();
+    let activeMobileTab = "map"; // 'map' | 'schedule' | 'settings'
     let currentDayNum = 0;
     let selectedId = null;
     let verifiedLocation = null;
@@ -992,7 +1219,7 @@
     let selectedBulkIds = new Set();
     let dragSrcItemId = null;
 
-    let map = null, geocoder = null, placesService = null, infoWindow = null;
+    let map = null, geocoder = null, infoWindow = null;
     let markers = [];
     let routeLine = null;
     let mapAvailable = false;
@@ -1020,6 +1247,113 @@
         appState = JSON.parse(prevSnapshot);
         return { ok: false, error: e };
       }
+    }
+
+    // 하단 3단 탭 전환 (지도 · 일정 · 설정)
+    function switchMobileTab(tabName) {
+      activeMobileTab = tabName;
+      document.body.setAttribute("data-mobile-tab", tabName);
+
+      ["map", "schedule", "settings"].forEach(name => {
+        const btn = document.getElementById("navTab" + name.charAt(0).toUpperCase() + name.slice(1));
+        if (btn) btn.classList.toggle("active", name === tabName);
+      });
+
+      const dayBar = document.getElementById("dayTabsBar");
+      if (dayBar) dayBar.classList.toggle("hidden-on-settings", tabName === "settings");
+
+      if (tabName === "settings") {
+        updateStorageMeter();
+        renderCategoryReport();
+        const rateInput = document.getElementById("inExchangeRate");
+        if (rateInput) rateInput.value = String(appState.krwPerJpy ?? 9.2);
+      } else if (tabName === "map" && mapAvailable && map && window.google) {
+        setTimeout(() => google.maps.event.trigger(map, "resize"), 50);
+      }
+    }
+
+    function saveExchangeRate() {
+      const t = I18N[appState.lang || "ko"];
+      const val = Number(document.getElementById("inExchangeRate").value);
+      const safeRate = isNaN(val) || val < 0 ? 0 : val;
+      const res = commitState((st) => { st.krwPerJpy = safeRate; });
+      if (res.ok) {
+        renderUI();
+        renderCategoryReport();
+        showToast(t.msgSaved);
+      }
+    }
+
+    function formatKrwHint(jpyAmount, lang) {
+      const rate = Number(appState.krwPerJpy || 0);
+      if (rate <= 0) return "";
+      const krw = jpyAmount * rate;
+      return I18N[lang].krwApprox(krw);
+    }
+
+    function formatNoteWithLinks(noteText, lang) {
+      if (!noteText) return "";
+      const escaped = noteText
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+      return escaped.replace(/(https?:\/\/[^\s]+)/g, (url) => {
+        return `<a href="${url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">🔗 ${I18N[lang].openLinkText}</a>`;
+      });
+    }
+
+    // 유형별 지출 정산 리포트 렌더링
+    function renderCategoryReport() {
+      const lang = appState.lang || "ko";
+      const t = I18N[lang];
+      const trip = getActiveTrip();
+      const container = document.getElementById("categoryChartList");
+      const badge = document.getElementById("reportTotalBadge");
+      if (!container) return;
+
+      if (!trip || !trip.items || trip.items.length === 0) {
+        container.innerHTML = `<p style="font-size:12px; color:#64748B;">${t.reportEmpty}</p>`;
+        if (badge) badge.textContent = "¥0";
+        return;
+      }
+
+      const totalsByType = {};
+      let grandTotal = 0;
+      trip.items.forEach(it => {
+        const c = Number(it.cost || 0);
+        grandTotal += c;
+        const k = it.type || "여행";
+        totalsByType[k] = (totalsByType[k] || 0) + c;
+      });
+
+      const krwTotal = formatKrwHint(grandTotal, lang);
+      if (badge) badge.textContent = `¥${grandTotal.toLocaleString()}${krwTotal ? ` (${krwTotal})` : ""}`;
+
+      if (grandTotal === 0) {
+        container.innerHTML = `<p style="font-size:12px; color:#64748B;">${t.reportEmpty}</p>`;
+        return;
+      }
+
+      const sortedEntries = Object.entries(totalsByType)
+        .filter(([, amt]) => amt > 0)
+        .sort((a, b) => b[1] - a[1]);
+
+      container.innerHTML = sortedEntries.map(([typeKey, amt]) => {
+        const pct = Math.round((amt / grandTotal) * 100);
+        const label = t.types[typeKey] || typeKey;
+        const krwStr = formatKrwHint(amt, lang);
+        return `
+          <div class="cat-row">
+            <div class="cat-row-top">
+              <span>${label} (${pct}%)</span>
+              <span>¥${amt.toLocaleString()} <span class="cat-row-sub">${krwStr}</span></span>
+            </div>
+            <div class="cat-bar-bg">
+              <div class="cat-bar-fill" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
     function getTripDaysCount(trip) {
@@ -1086,6 +1420,7 @@
       if (todayDay > 0) {
         currentDayNum = todayDay;
         selectedId = null;
+        if (activeMobileTab === "settings") switchMobileTab("map");
         renderUI();
         showToast(t.todayAutoToast(todayDay));
       } else {
@@ -1107,14 +1442,12 @@
       }
     }
 
-    function openSettingsModal() {
-      updateStorageMeter();
-      openModal("settingsModal");
-    }
-
     function setLanguage(lang) {
       const res = commitState((st) => { st.lang = lang; });
-      if (res.ok) renderUI();
+      if (res.ok) {
+        renderUI();
+        if (activeMobileTab === "settings") renderCategoryReport();
+      }
     }
 
     function selectDay(dayNum) {
@@ -1124,7 +1457,6 @@
       renderUI();
     }
 
-    // 최신 Google Maps Async Loader + AdvancedMarkerElement & 신버전 Place API
     window.initMap = async function initMap() {
       try {
         const { Map } = await google.maps.importLibrary("maps");
@@ -1183,7 +1515,6 @@
             `;
           };
 
-          // 1. 등록된 POI(식당·역·관광지) 클릭 -> 신버전 Place.fetchFields로 상호명·주소 조회
           if (e.placeId) {
             e.stop();
             const openPoiCard = (pName, pAddr, pLat, pLng, gUrl) => {
@@ -1226,7 +1557,6 @@
               }
             }
           } else {
-            // 2. 지도 빈 지점 클릭 -> [이 위치에 추가] 카드
             const showEmptyPointCard = (addr) => {
               const gUrl = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
               const safeAddr = encodeURIComponent(addr);
@@ -1314,6 +1644,7 @@
         document.getElementById("headerTripTitle").textContent = "TABILOG";
         document.getElementById("dayTabsBar").innerHTML = "";
         document.getElementById("scheduleList").innerHTML = `<div class="empty-state">${t.emptyMsg}</div>`;
+        document.getElementById("navScheduleCount").textContent = "0";
         document.getElementById("targetBudgetText").textContent = "¥0";
         document.getElementById("spentBudgetText").textContent = "¥0";
         document.getElementById("remainBudgetText").textContent = "¥0";
@@ -1358,6 +1689,8 @@
         ? [...trip.items].sort((a, b) => Number(a.dayNum) - Number(b.dayNum))
         : trip.items.filter(item => Number(item.dayNum) === currentDayNum);
 
+      document.getElementById("navScheduleCount").textContent = String(filtered.length);
+
       if (mapAvailable && map) {
         clearAllMapMarkers();
         if (routeLine) { routeLine.setMap(null); routeLine = null; }
@@ -1376,7 +1709,8 @@
       let pinOrder = 0;
 
       filtered.forEach((item) => {
-        totalSpent += Number(item.cost || 0);
+        const itemCost = Number(item.cost || 0);
+        totalSpent += itemCost;
         const hasPin = !item.noPlace && typeof item.lat === "number" && typeof item.lng === "number";
         if (hasPin) pinOrder++;
 
@@ -1399,7 +1733,7 @@
                 ${item.photo ? `<img src="${item.photo}" class="iw-photo">` : ""}
                 <span class="iw-tag">${t.dayLabel(item.dayNum, dateStr)} · ${t.types[item.type] || item.type}${item.booked ? ` · ${t.bookedTag}` : ""}</span>
                 <div class="iw-title">${currentPinNum}. ${item.title}</div>
-                <div class="iw-desc">📍 ${item.place}<br>${item.address ? `${item.address}<br>` : ""}${item.time ? `⏰ ${item.time} · ` : ""}¥${Number(item.cost || 0).toLocaleString()}${item.note ? `<br>📝 ${item.note}` : ""}</div>
+                <div class="iw-desc">📍 ${item.place}<br>${item.address ? `${item.address}<br>` : ""}${item.time ? `⏰ ${item.time} · ` : ""}¥${itemCost.toLocaleString()}${item.note ? `<br>📝 ${formatNoteWithLinks(item.note, lang)}` : ""}</div>
                 <div class="iw-btn-row">
                   <button class="iw-btn secondary" onclick="openScheduleModal(${item.id})">${t.editBtn}</button>
                   <a href="${gmapLink}" target="_blank" class="iw-btn">${t.gmapBtn}</a>
@@ -1448,6 +1782,8 @@
         const thumbHtml = item.photo ? `<img src="${item.photo}" class="card-thumb">` : "";
         const bookedBadgeHtml = item.booked ? `<span class="booked-badge">${t.bookedTag}</span>` : "";
         const subPlace = hasPin ? item.place : t.noPlaceTag;
+        const krwCostStr = itemCost > 0 ? formatKrwHint(itemCost, lang) : "";
+        const noteHtml = item.note ? `<div class="card-note-line">📝 ${formatNoteWithLinks(item.note, lang)}</div>` : "";
 
         const dragHandleHtml = (!isSelectMode && currentDayNum !== 0)
           ? `<span class="drag-handle" draggable="true" ondragstart="handleDragStart(event, ${item.id})" ontouchstart="handleTouchDragStart(event, ${item.id})" ontouchmove="handleTouchDragMove(event)" ontouchend="handleTouchDragEnd(event)" onclick="event.stopPropagation()">⋮⋮</span>`
@@ -1472,10 +1808,14 @@
                 </div>
                 <div class="card-sub">${t.dayLabel(item.dayNum, dateStr)}${item.time ? ` · ${item.time}` : ""} · ${subPlace}</div>
                 ${item.address ? `<div class="card-addr">${item.address}</div>` : ""}
+                ${noteHtml}
               </div>
             </div>
             <div class="card-actions" onclick="event.stopPropagation()">
-              <div class="card-cost">¥${Number(item.cost || 0).toLocaleString()}</div>
+              <div class="card-cost-wrap">
+                <div class="card-cost">¥${itemCost.toLocaleString()}</div>
+                ${krwCostStr ? `<div class="card-cost-krw">${krwCostStr}</div>` : ""}
+              </div>
               <div class="mini-btns">
                 ${currentDayNum !== 0 ? `<button class="mini-btn" onclick="moveSchedule(${item.id}, -1)">↑</button><button class="mini-btn" onclick="moveSchedule(${item.id}, 1)">↓</button>` : ""}
                 <button class="mini-btn" onclick="openMoveSingleDayDialog(${item.id})">${t.moveToDayBtn}</button>
@@ -1514,6 +1854,20 @@
       document.getElementById("spentBudgetText").textContent = `¥${totalSpent.toLocaleString()}`;
       document.getElementById("remainBudgetText").textContent = `¥${remain.toLocaleString()}`;
       document.getElementById("remainBox").className = remain < 0 ? "budget-item over" : "budget-item remain";
+
+      document.getElementById("targetBudgetKrw").textContent = formatKrwHint(targetBudget, lang);
+      document.getElementById("spentBudgetKrw").textContent = formatKrwHint(totalSpent, lang);
+      document.getElementById("remainBudgetKrw").textContent = formatKrwHint(remain, lang);
+
+      // 지도 탭 플로팅 미니 예산 카드 동기화
+      document.getElementById("mapMiniBudgetLabel").textContent = t.budgetRemain;
+      document.getElementById("mapMiniRemainText").textContent = `¥${remain.toLocaleString()}`;
+      document.getElementById("mapMiniRemainText").style.color = remain < 0 ? "var(--danger)" : "var(--green-deep)";
+      document.getElementById("mapMiniRemainKrw").textContent = formatKrwHint(remain, lang);
+
+      if (activeMobileTab === "settings") {
+        renderCategoryReport();
+      }
     }
 
     function highlightSelectedCard() {
@@ -1530,9 +1884,14 @@
       selectedId = id;
       const trip = getActiveTrip();
       const item = trip && trip.items.find(x => x.id === id);
-      if (item && !item.noPlace && mapAvailable && map && typeof item.lat === "number") {
-        map.panTo({ lat: item.lat, lng: item.lng });
-        map.setZoom(16);
+      if (item && !item.noPlace && typeof item.lat === "number") {
+        if (window.innerWidth < 768 && activeMobileTab !== "map") {
+          switchMobileTab("map");
+        }
+        if (mapAvailable && map) {
+          map.panTo({ lat: item.lat, lng: item.lng });
+          map.setZoom(16);
+        }
       }
       highlightSelectedCard();
     }
@@ -1762,7 +2121,7 @@
       quick.innerHTML = "";
       for (let i = 1; i <= totalDays; i++) {
         const hasPlan = trip.items.some(x => Number(x.dayNum) === i);
-        quick.insertAdjacentHTML("beforeend", `<button type="button" class="tool-chip ${hasPlan ? 'active' : ''}" onclick="selectDay(${i}); closeModal('calendarModal');">${t.dayLabel(i, getFormattedDateForDay(trip, i, lang))}</button>`);
+        quick.insertAdjacentHTML("beforeend", `<button type="button" class="tool-chip ${hasPlan ? 'active' : ''}" onclick="selectDay(${i}); closeModal('calendarModal'); if(activeMobileTab==='settings') switchMobileTab('map');">${t.dayLabel(i, getFormattedDateForDay(trip, i, lang))}</button>`);
       }
       openModal("calendarModal");
     }
@@ -1775,6 +2134,7 @@
       const target = new Date(isoStr + "T00:00:00");
       const dayNum = Math.floor((target - s) / (1000 * 60 * 60 * 24)) + 1;
       selectDay(dayNum);
+      if (activeMobileTab === "settings") switchMobileTab("map");
       closeModal("calendarModal");
     }
 
@@ -1890,7 +2250,6 @@
       });
     }
 
-    // 신버전 Place.searchByText 우선 + Geocoding 폴백으로 동명 체인점·상호명 정확 구분
     async function verifyPlaceLocation() {
       const lang = appState.lang || "ko";
       const t = I18N[lang];
@@ -2402,7 +2761,7 @@
             });
             if (res.ok) {
               currentDayNum = 0;
-              closeModal("settingsModal");
+              switchMobileTab("schedule");
               renderUI();
               showToast(t.msgImportedAsNew(importedTrip.name));
             }
@@ -2462,7 +2821,7 @@
                     closeModal("customDialogModal");
                     if (res.ok) {
                       currentDayNum = 0;
-                      closeModal("settingsModal");
+                      switchMobileTab("schedule");
                       renderUI();
                       showToast(t.msgImportedAsNew(importedTrip.name));
                     }
@@ -2533,6 +2892,7 @@
 
     const initialTodayDay = detectJapanTodayDayNum(getActiveTrip());
     if (initialTodayDay > 0) currentDayNum = initialTodayDay;
+    switchMobileTab("map");
     renderUI();
   </script>
   <script>
