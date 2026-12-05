@@ -1729,6 +1729,21 @@
       try { localStorage.setItem(SHARE_REGISTRY_KEY, JSON.stringify(reg)); } catch (e) {}
     }
 
+   function getCurrentLikeActorId() {
+      const u = appState.authUser || {};
+      if (u.isLoggedIn && (u.email || u.id)) {
+        return `${u.provider || "acct"}:${u.email || u.id}`;
+      }
+      return u.id || LOCAL_SESSION_ID;
+    }
+
+    function ensureLikedByArray(list) {
+      return (Array.isArray(list) ? list : []).map(item => ({
+        ...item,
+        likedBy: Array.isArray(item.likedBy) ? item.likedBy : []
+      }));
+    }
+
     function migrateState(raw) {
       const def = getDefaultTrip();
       const seed = createInitialFeedAndQa();
@@ -1746,8 +1761,8 @@
           activeTripId: def.id,
           trips: [def],
           packing: PACKING_TEMPLATES,
-          sharedTrips: seed.sharedTrips,
-          qaPosts: seed.qaPosts
+          sharedTrips: ensureLikedByArray(seed.sharedTrips),
+          qaPosts: ensureLikedByArray(seed.qaPosts)
         };
       }
       const migratedTrips = Array.isArray(raw.trips) && raw.trips.length > 0
@@ -1778,8 +1793,8 @@
         activeTripId: activeId,
         trips: migratedTrips,
         packing: Array.isArray(raw.packing) && raw.packing.length > 0 ? raw.packing : PACKING_TEMPLATES,
-        sharedTrips: Array.isArray(raw.sharedTrips) ? raw.sharedTrips : seed.sharedTrips,
-        qaPosts: Array.isArray(raw.qaPosts) ? raw.qaPosts : seed.qaPosts
+        sharedTrips: Array.isArray(raw.sharedTrips) ? ensureLikedByArray(raw.sharedTrips) : ensureLikedByArray(seed.sharedTrips),
+        qaPosts: Array.isArray(raw.qaPosts) ? ensureLikedByArray(raw.qaPosts) : ensureLikedByArray(seed.qaPosts)
       };
     }
 
@@ -2442,11 +2457,13 @@
       const list = document.getElementById("unifiedFeedList");
       if (!list) return;
       const items = getUnifiedFeedItems();
+      const actorId = getCurrentLikeActorId();
       if (items.length === 0) {
         list.innerHTML = `<div class="empty-state">선택한 지역 조건에 맞는 공개 추천 일정·글이 없습니다.</div>`;
         return;
       }
       list.innerHTML = items.map(it => {
+        const isLiked = Array.isArray(it.raw?.likedBy) && it.raw.likedBy.includes(actorId);
         const photoHtml = it.photo
           ? `<img src="${it.photo}" class="feed-photo" onclick="event.stopPropagation(); openLightbox('${it.photo}')">`
           : "";
@@ -2467,12 +2484,37 @@
               </div>
             </div>
             <div class="feed-actions">
-              <button type="button" class="pill-btn" onclick="event.stopPropagation(); likeFeedItem('${it.kind}', '${it.id}')">👍 ${it.likes}</button>
+              <button type="button" class="pill-btn ${isLiked ? 'soft' : ''}" onclick="event.stopPropagation(); likeFeedItem('${it.kind}', '${it.id}')">${isLiked ? '💚' : '👍'} ${it.likes}</button>
               ${actionBtns}
             </div>
           </div>
         `;
       }).join("");
+    }
+
+    function likeFeedItem(kind, id) {
+      const actorId = getCurrentLikeActorId();
+      let alreadyLiked = false;
+
+      const res = commitState((st) => {
+        const list = kind === "shared" ? st.sharedTrips : st.qaPosts;
+        const found = (list || []).find(x => x.id === id);
+        if (!found) return;
+        if (!Array.isArray(found.likedBy)) found.likedBy = [];
+
+        if (found.likedBy.includes(actorId)) {
+          alreadyLiked = true;
+          return;
+        }
+        found.likedBy.push(actorId);
+        found.likes = (Number(found.likes) || 0) + 1;
+      });
+
+      if (alreadyLiked) {
+        showToast("이미 좋아요를 누른 게시글입니다. (계정당 1회)");
+        return;
+      }
+      if (res.ok) renderAllViews();
     }
 
     function likeFeedItem(kind, id) {
@@ -2674,6 +2716,7 @@
     function renderQaBoard() {
       const wrap = document.getElementById("qaListContainer");
       if (!wrap) return;
+      const actorId = getCurrentLikeActorId();
       const qText = (document.getElementById("qaSearchInput")?.value || "").trim().toLowerCase();
       const regFilter = document.getElementById("qaRegionFilter")?.value || "ALL";
       const list = (appState.qaPosts || []).filter(p => {
@@ -2685,7 +2728,9 @@
         wrap.innerHTML = `<div class="empty-state">검색 조건에 맞는 게시글이 없습니다.</div>`;
         return;
       }
-      wrap.innerHTML = list.map(p => `
+      wrap.innerHTML = list.map(p => {
+        const isLiked = Array.isArray(p.likedBy) && p.likedBy.includes(actorId);
+        return `
         <div class="feed-card" onclick="openQaDetailModal('${p.id}')">
           <div class="feed-top">
             <span class="feed-badge qa">[${p.prefix || "질문"}] #${p.region}</span>
@@ -2694,11 +2739,12 @@
           <div class="feed-title">${p.title}</div>
           <div class="feed-meta">${p.author || "여행자"}</div>
           <div class="feed-actions">
-            <button type="button" class="pill-btn" onclick="event.stopPropagation(); likeFeedItem('qa', '${p.id}')">👍 ${p.likes || 0}</button>
+            <button type="button" class="pill-btn ${isLiked ? 'soft' : ''}" onclick="event.stopPropagation(); likeFeedItem('qa', '${p.id}')">${isLiked ? '💚' : '👍'} ${p.likes || 0}</button>
             <button type="button" class="pill-btn soft" onclick="event.stopPropagation(); openQaDetailModal('${p.id}')">내용 보기</button>
           </div>
         </div>
-      `).join("");
+      `;
+      }).join("");
     }
 
     function openQaModal() {
