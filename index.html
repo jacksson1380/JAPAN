@@ -75,7 +75,7 @@
       height: calc(var(--nav-h) + env(safe-area-inset-bottom));
     }
 
-    /* 상단 초슬림 헤더 (여행 선택 + 고정 달력 아이콘) */
+    /* 상단 초슬림 헤더 (지도 탭에서는 숨김) */
     .app-header {
       background: #FFFFFF !important;
       padding: 8px 12px;
@@ -88,8 +88,8 @@
       z-index: 30;
       position: relative;
     }
+    body[data-active-tab="map"] .app-header { display: none; }
     .brand-left { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1; }
-    .clover-logo { width: 24px; height: 24px; flex-shrink: 0; }
     .trip-switcher {
       display: flex; align-items: center; gap: 5px;
       background: var(--bg-surface) !important; border: 1px solid var(--border);
@@ -109,13 +109,12 @@
       display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
     }
 
-    /* 일차 가로 탭 바 */
+    /* 일차 가로 탭 바 ('일정' 탭에서만 노출) */
     .day-tabs-bar {
       display: none; align-items: center; gap: 6px; padding: 6px 12px;
       background: var(--bg-surface) !important; overflow-x: auto; border-bottom: 1px solid var(--border);
       flex-shrink: 0;
     }
-    body[data-active-tab="map"] .day-tabs-bar,
     body[data-active-tab="schedule"] .day-tabs-bar { display: flex; }
     .day-tabs-bar::-webkit-scrollbar { display: none; }
     .day-tab {
@@ -229,8 +228,8 @@
       text-align: center; padding: 26px 12px; color: var(--text-sub) !important;
       font-size: 12.5px; line-height: 1.55;
     }
-    /* 지도 풀스크린 + 플로팅 알약 검색바 + 바텀시트 */
-    .map-pane { flex: 1; position: relative; min-height: 240px; background: #F1F5F9; display: flex; flex-direction: column; }
+    /* 지도 풀스크린 + 플로팅 검색바 + 슬라이드 바텀시트 */
+    .map-pane { flex: 1; position: relative; min-height: 240px; background: #F1F5F9; display: flex; flex-direction: column; overflow: hidden; }
     #map { width: 100%; height: 100%; flex: 1; }
     .map-floating-search {
       position: absolute;
@@ -280,31 +279,64 @@
     .search-result-addr { font-size: 10.5px; color: var(--text-sub) !important; margin-top: 1px; }
 
     .map-bottom-sheet {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 40%;
+      min-height: 44px;
+      max-height: calc(100% - 62px);
       background: #FFFFFF !important;
       border-top: 1px solid var(--border);
       border-radius: 18px 18px 0 0;
-      box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.08);
-      max-height: 42%;
+      box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.12);
       display: flex;
       flex-direction: column;
-      z-index: 18;
-      transition: max-height 0.22s ease;
+      z-index: 25;
+      overflow: hidden;
     }
-    .map-bottom-sheet.collapsed {
-      max-height: 44px;
+    .map-bottom-sheet.dragging {
+      transition: none;
+    }
+    .map-bottom-sheet.snapping {
+      transition: height 0.22s ease;
     }
     .map-sheet-handle-bar {
-      padding: 8px 14px;
+      padding: 8px 14px 6px 14px;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
+      justify-content: center;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
       border-bottom: 1px solid #F1F5F9;
       flex-shrink: 0;
+      background: #FFFFFF !important;
     }
     .map-sheet-pill {
-      width: 34px; height: 4px; border-radius: 999px; background: #CBD5E1; margin: 0 auto 4px auto;
+      width: 38px;
+      height: 5px;
+      border-radius: 999px;
+      background: #CBD5E1;
+      margin: 0 auto;
     }
+    .map-sheet-controls {
+      padding: 8px 12px;
+      background: #FFFFFF !important;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .map-day-chips {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+    }
+    .map-day-chips::-webkit-scrollbar { display: none; }
     .map-side-list {
       flex: 1;
       overflow-y: auto;
@@ -316,9 +348,14 @@
     }
     @media (min-width: 768px) {
       .map-bottom-sheet {
-        width: 340px; max-height: 100%; border-radius: 0; border-top: none; border-left: 1px solid var(--border);
+        position: static;
+        width: 340px;
+        height: 100% !important;
+        max-height: 100%;
+        border-radius: 0;
+        border-top: none;
+        border-left: 1px solid var(--border);
       }
-      .map-bottom-sheet.collapsed { max-height: 100%; }
     }
     .map-fallback {
       position: absolute; inset: 0; background: var(--bg-surface) !important;
@@ -327,7 +364,7 @@
     }
     .map-fallback.show { display: flex; }
     .fab-add {
-      position: absolute; bottom: 12px; right: 12px; z-index: 15;
+      position: absolute; bottom: 56px; right: 12px; z-index: 20;
       background: var(--green-deep) !important; color: #FFFFFF !important; border: none;
       padding: 10px 15px; border-radius: 999px; font-size: 12px; font-weight: 800;
       box-shadow: var(--shadow-md); cursor: pointer;
@@ -477,7 +514,7 @@
       background: var(--green-tint); color: var(--green-deep); border: 1px solid var(--green-border);
       margin-left: 4px;
     }
-    /* 5탭 메인 내비게이션 바 (추천 · 지도 · 일정 · 게시판 · MY) */
+/* 5탭 메인 내비게이션 바 (추천 · 지도 · 일정 · 게시판 · MY) */
     .main-nav {
       background: #FFFFFF !important;
       display: grid;
@@ -572,21 +609,6 @@
       margin-left: 4px;
     }
 
-    /* 콤팩트 팝오버 물레방아식(휠 피커) */
-    .wheel-popover {
-      position: fixed;
-      top: 48px;
-      right: 12px;
-      width: 280px;
-      background: #FFFFFF !important;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: var(--shadow-md);
-      padding: 12px;
-      z-index: 150;
-      display: none;
-    }
-    .wheel-popover.open { display: block; }
     .wheel-popover-inline {
       margin-top: 6px;
       background: #FFFFFF !important;
@@ -716,50 +738,20 @@
 </head>
 <body data-nav-pos="bottom" data-active-tab="explore" data-subtab="itinerary">
   <div class="app-shell">
-    <!-- 상단 초슬림 헤더 (여행 선택 + 고정 달력 아이콘) -->
+    <!-- 상단 슬림 헤더 -->
     <header class="app-header">
       <div class="brand-left">
-        <svg class="clover-logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="33" cy="33" r="22" stroke="#2EA35A" stroke-width="8"/>
-          <circle cx="33" cy="33" r="7" fill="#2EA35A"/>
-          <circle cx="67" cy="33" r="22" stroke="#218848" stroke-width="8"/>
-          <circle cx="67" cy="33" r="7" fill="#218848"/>
-          <circle cx="33" cy="67" r="22" stroke="#218848" stroke-width="8"/>
-          <circle cx="33" cy="67" r="7" fill="#218848"/>
-          <circle cx="67" cy="67" r="22" stroke="#2EA35A" stroke-width="8"/>
-          <circle cx="67" cy="67" r="7" fill="#2EA35A"/>
-        </svg>
         <div class="trip-switcher" onclick="openTripModal()">
           <span class="trip-switcher-title" id="headerTripTitle">일본 37일 종단 여행</span>
           <span class="trip-switcher-caret">▼</span>
         </div>
       </div>
-
-      <div class="header-actions">
-        <button type="button" class="icon-btn" id="btnHeaderCalendar" onclick="toggleHeaderWheelPopover(event)" title="Calendar" aria-label="Calendar">📅</button>
-      </div>
-
-      <!-- 콤팩트 팝오버 물레방아식(휠 피커) 날짜 이동 ('오늘' 버튼 통합) -->
-      <div class="wheel-popover" id="headerDateWheelPopover" onclick="event.stopPropagation()">
-        <div class="wheel-pop-head">
-          <span>🎡 날짜 휠 이동</span>
-          <div style="display:flex; gap:4px;">
-            <button type="button" class="pill-btn soft" onclick="jumpToJapanToday()" data-i18n="btnToday">오늘</button>
-            <button type="button" class="pill-btn primary" onclick="applyHeaderWheelDate()">이동</button>
-          </div>
-        </div>
-        <div class="wheel-cols cols-3">
-          <div class="wheel-col" id="wheelYearCol"></div>
-          <div class="wheel-col" id="wheelMonthCol"></div>
-          <div class="wheel-col" id="wheelDayCol"></div>
-        </div>
-        <div id="wheelDayHint" class="feed-meta" style="margin-top:6px; text-align:center;"></div>
-      </div>
+      <div class="header-actions"></div>
     </header>
 
-    <!-- 상단 일차 탭 바 -->
+    <!-- 상단 일차 탭 바 ('일정' 탭에서만 노출) -->
     <nav class="day-tabs-bar" id="dayTabsBar"></nav>
-    <!-- 메인 5탭 워크스페이스 (추천 · 지도 · 일정 · 게시판 · MY) -->
+<!-- 메인 5탭 워크스페이스 (추천 · 지도 · 일정 · 게시판 · MY) -->
     <main class="main-workspace">
       <!-- 1. 추천 탭 -->
       <section class="tab-view" id="viewExplore">
@@ -803,7 +795,7 @@
         </div>
       </section>
 
-      <!-- 2. 지도 탭 (플로팅 검색바 + 풀스크린 지도 + 접이식 바텀시트) -->
+      <!-- 2. 지도 탭 (상단 플로팅 검색란 + 슬라이드 바텀시트 내 여행·일차 선택) -->
       <section class="tab-view desktop-split" id="viewMap">
         <div class="map-pane">
           <div class="map-floating-search">
@@ -819,19 +811,20 @@
             <p id="mapFallbackDesc" data-i18n="mapErrDesc">오프라인 상태에서도 [일정] 탭에서 저장된 일정·가계부·준비물을 모두 확인하고 수정할 수 있습니다.</p>
           </div>
           <button type="button" class="fab-add" onclick="openScheduleModal()" data-i18n="btnAdd">+ 일정 추가</button>
-        </div>
 
-        <div class="map-bottom-sheet" id="mapBottomSheet">
-          <div class="map-sheet-handle-bar" onclick="toggleMapBottomSheet()">
-            <div style="flex:1;">
+          <div class="map-bottom-sheet" id="mapBottomSheet">
+            <div class="map-sheet-handle-bar" id="mapSheetHandleBar" title="위아래로 드래그하여 조절">
               <div class="map-sheet-pill"></div>
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span id="mapSheetTitle" style="font-size:12px; font-weight:800;">📍 저장된 장소 목록</span>
-                <span id="mapSheetToggleText" style="font-size:11px; color:var(--text-sub); font-weight:700;">접기 ▾</span>
-              </div>
             </div>
+            <div class="map-sheet-controls">
+              <div style="display:flex; gap:6px; align-items:center;">
+                <select id="mapTripSelect" class="form-input" style="padding:6px 9px; font-size:12px; font-weight:800;" onchange="switchTripFromMap(this.value)"></select>
+                <button type="button" class="pill-btn soft" onclick="openTripModal()">여행 관리</button>
+              </div>
+              <div class="map-day-chips" id="mapDayChips"></div>
+            </div>
+            <div class="map-side-list" id="mapScheduleSummaryList"></div>
           </div>
-          <div class="map-side-list" id="mapScheduleSummaryList"></div>
         </div>
       </section>
 
@@ -847,6 +840,7 @@
           <div class="collab-bar">
             <div style="display:flex; gap:4px; flex-wrap:wrap;">
               <button type="button" class="pill-btn primary" onclick="openScheduleModal()" data-i18n="btnAddShort">+ 일정 추가</button>
+              <button type="button" class="pill-btn" onclick="openTripModal()">🗂️ 여행 관리</button>
               <button type="button" class="pill-btn soft" onclick="openShareCodeModal()" data-i18n="btnShareOnly">🔗 일정 공유</button>
             </div>
             <button type="button" class="pill-btn" onclick="openSwapDaysModal()" data-i18n="btnSwapDays">일차 맞바꾸기</button>
@@ -924,7 +918,7 @@
         </div>
       </section>
 
-      <!-- 4. 게시판 탭 (구 Q&A) -->
+      <!-- 4. 게시판 탭 -->
       <section class="tab-view" id="viewQa">
         <div class="scroll-container">
           <div class="card-box">
@@ -950,7 +944,7 @@
         </div>
       </section>
 
-      <!-- 5. MY 탭 (로그인/프로필 + 내 리스트 요약 + 설정 통합 + 우측 상단 ⚙️) -->
+      <!-- 5. MY 탭 -->
       <section class="tab-view" id="viewMy">
         <div class="scroll-container" id="myScrollContainer">
           <div class="my-top-bar">
@@ -1075,8 +1069,7 @@
       </button>
     </nav>
   </div>
-
-  <!-- 원버튼 가입/로그인 모달 (레퍼런스 기반 단순화 + 로컬 일정 승계) -->
+<!-- 원버튼 가입/로그인 모달 (레퍼런스 기반 단순화 + 로컬 일정 승계) -->
   <div class="modal-overlay" id="authModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -1369,7 +1362,7 @@
   </div>
 
   <div class="toast" id="toast"></div>
-  <script>
+<script>
     const GOOGLE_MAPS_API_KEY = "AIzaSyALclczMF8Hg79RYxBAtIOPZhH7uGyxyJg";
     const APP_STORAGE_KEY = "tabilog_v1_state";
     const SHARE_REGISTRY_KEY = "tabilog_share_codes_v1";
@@ -1811,10 +1804,7 @@
     let selectedCities = new Set();
     let composedRouteDraft = null;
     let dragSrcItemId = null;
-    let mapSheetCollapsed = false;
 
-    // 휠 피커 & 단일 달력 상태
-    let wheelSelectedDate = { year: 2026, month: 12, day: 29 };
     let tripCalCursor = { year: 2026, month: 12 };
     let tripRangePick = { start: "2026-12-29", end: "2027-01-02", pickingEnd: false };
     let itemDayRangePick = { start: 1, end: 1, pickingEnd: false };
@@ -1822,11 +1812,6 @@
 
     let map = null, geocoder = null, infoWindow = null;
     let markers = [], routeLine = null, mapAvailable = false, mapDragged = false;
-
-    document.addEventListener("click", () => {
-      const pop = document.getElementById("headerDateWheelPopover");
-      if (pop && pop.classList.contains("open")) pop.classList.remove("open");
-    });
 
     function getActiveTrip() {
       if (!appState.trips || appState.trips.length === 0) return null;
@@ -1852,83 +1837,86 @@
       }
     }
 
-    /* 1. 상단 달력 아이콘 고정 + 팝오버 물레방아식(휠 피커) 날짜 이동 */
-    function toggleHeaderWheelPopover(ev) {
-      ev.stopPropagation();
-      const pop = document.getElementById("headerDateWheelPopover");
-      const willOpen = !pop.classList.contains("open");
-      if (!willOpen) {
-        pop.classList.remove("open");
-        return;
-      }
-      const trip = getActiveTrip();
-      const baseIso = (trip && currentDayNum > 0)
-        ? getIsoDateForDay(trip, currentDayNum)
-        : (trip ? trip.startDate : getJapanTodayIso());
-      const [y, m, d] = (baseIso || "2026-12-29").split("-").map(Number);
-      wheelSelectedDate = { year: y || 2026, month: m || 12, day: d || 29 };
-      buildHeaderWheelColumns();
-      pop.classList.add("open");
-    }
-
     function daysInMonth(y, m) {
       return new Date(y, m, 0).getDate();
     }
 
-    function buildHeaderWheelColumns() {
-      const yCol = document.getElementById("wheelYearCol");
-      const mCol = document.getElementById("wheelMonthCol");
-      const dCol = document.getElementById("wheelDayCol");
-      const years = [2025, 2026, 2027, 2028];
-      const months = Array.from({ length: 12 }, (_, i) => i + 1);
-      const maxD = daysInMonth(wheelSelectedDate.year, wheelSelectedDate.month);
-      if (wheelSelectedDate.day > maxD) wheelSelectedDate.day = maxD;
-      const days = Array.from({ length: maxD }, (_, i) => i + 1);
-
-      yCol.innerHTML = years.map(y =>
-        `<div class="wheel-item ${y === wheelSelectedDate.year ? 'active' : ''}" onclick="onPickWheelYear(${y})">${y}년</div>`
-      ).join("");
-      mCol.innerHTML = months.map(m =>
-        `<div class="wheel-item ${m === wheelSelectedDate.month ? 'active' : ''}" onclick="onPickWheelMonth(${m})">${m}월</div>`
-      ).join("");
-      dCol.innerHTML = days.map(d =>
-        `<div class="wheel-item ${d === wheelSelectedDate.day ? 'active' : ''}" onclick="onPickWheelDay(${d})">${d}일</div>`
-      ).join("");
-
-      const activeDayEl = dCol.querySelector(".wheel-item.active");
-      if (activeDayEl) activeDayEl.scrollIntoView({ block: "center" });
-
-      const iso = `${wheelSelectedDate.year}-${String(wheelSelectedDate.month).padStart(2, "0")}-${String(wheelSelectedDate.day).padStart(2, "0")}`;
-      const trip = getActiveTrip();
-      const hint = document.getElementById("wheelDayHint");
-      if (trip && iso >= trip.startDate && iso <= trip.endDate) {
-        const dn = Math.floor((new Date(iso + "T00:00:00") - new Date(trip.startDate + "T00:00:00")) / 86400000) + 1;
-        hint.textContent = `${iso} → ${dn}일차`;
-      } else {
-        hint.textContent = `${iso} (선택한 날짜로 기준 이동)`;
+    function switchTripFromMap(tripId) {
+      if (!tripId) return;
+      const res = commitState((st) => { st.activeTripId = tripId; });
+      if (res.ok) {
+        currentDayNum = 0;
+        selectedId = null;
+        renderAllViews();
       }
     }
 
-    function onPickWheelYear(y) { wheelSelectedDate.year = y; buildHeaderWheelColumns(); }
-    function onPickWheelMonth(m) { wheelSelectedDate.month = m; buildHeaderWheelColumns(); }
-    function onPickWheelDay(d) { wheelSelectedDate.day = d; buildHeaderWheelColumns(); }
+    function initMapBottomSheetDrag() {
+      const sheet = document.getElementById("mapBottomSheet");
+      const handle = document.getElementById("mapSheetHandleBar");
+      const pane = sheet ? sheet.parentElement : null;
+      if (!sheet || !handle || !pane) return;
 
-    function applyHeaderWheelDate() {
-      const iso = `${wheelSelectedDate.year}-${String(wheelSelectedDate.month).padStart(2, "0")}-${String(wheelSelectedDate.day).padStart(2, "0")}`;
-      const trip = getActiveTrip();
-      document.getElementById("headerDateWheelPopover").classList.remove("open");
-      if (!trip) return;
-      if (iso >= trip.startDate && iso <= trip.endDate) {
-        const dn = Math.floor((new Date(iso + "T00:00:00") - new Date(trip.startDate + "T00:00:00")) / 86400000) + 1;
-        selectDay(dn);
-        if (document.body.getAttribute("data-active-tab") === "explore") switchMainTab("schedule");
-        showToast(`🎡 ${dn}일차(${iso})로 이동했습니다.`);
-      } else {
-        showToast(`선택한 날짜(${iso})가 현재 여행 기간(${trip.startDate}~${trip.endDate})에 없습니다.`);
-      }
+      let isDragging = false;
+      let startY = 0;
+      let startHeight = 0;
+
+      const getBounds = () => {
+        const minH = 44; // 맨 밑 한계점 (동그란 핸들 바만 노출)
+        const maxH = Math.max(120, pane.clientHeight - 62); // 지도 검색란 바로 아래 한계점
+        return { minH, maxH };
+      };
+
+      const onStart = (clientY) => {
+        if (window.innerWidth >= 768) return;
+        isDragging = true;
+        startY = clientY;
+        startHeight = sheet.getBoundingClientRect().height;
+        sheet.classList.remove("snapping");
+        sheet.classList.add("dragging");
+      };
+
+      const onMove = (clientY) => {
+        if (!isDragging) return;
+        const { minH, maxH } = getBounds();
+        const deltaY = startY - clientY;
+        const nextH = Math.min(maxH, Math.max(minH, startHeight + deltaY));
+        sheet.style.height = `${nextH}px`;
+      };
+
+      const onEnd = () => {
+        if (!isDragging) return;
+        isDragging = false;
+        sheet.classList.remove("dragging");
+        sheet.classList.add("snapping");
+        const { minH, maxH } = getBounds();
+        const curH = sheet.getBoundingClientRect().height;
+        const midH = Math.round((minH + maxH) * 0.45);
+        const candidates = [minH, midH, maxH];
+        const nearest = candidates.reduce((prev, curr) =>
+          Math.abs(curr - curH) < Math.abs(prev - curH) ? curr : prev
+        );
+        sheet.style.height = `${nearest}px`;
+      };
+
+      handle.addEventListener("touchstart", (e) => {
+        if (e.touches && e.touches[0]) onStart(e.touches[0].clientY);
+      }, { passive: true });
+      window.addEventListener("touchmove", (e) => {
+        if (isDragging && e.touches && e.touches[0]) onMove(e.touches[0].clientY);
+      }, { passive: true });
+      window.addEventListener("touchend", onEnd);
+
+      handle.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+        onStart(e.clientY);
+      });
+      window.addEventListener("mousemove", (e) => {
+        if (isDragging) onMove(e.clientY);
+      });
+      window.addEventListener("mouseup", onEnd);
     }
 
-    /* 1-3. 새 여행 생성 시 단일 달력 범위 선택 */
     function toggleTripRangeCalendar() {
       const box = document.getElementById("tripRangeCalendarBox");
       box.classList.toggle("open");
@@ -1984,7 +1972,6 @@
       gridEl.innerHTML = html;
     }
 
-    /* 2-1. 일정 등록 모달 내 달력 기반 단일·다중 일차 선택 */
     function toggleItemDayCalendar() {
       const pop = document.getElementById("itemDayCalendarPopover");
       const tPop = document.getElementById("timeWheelPopover");
@@ -2043,7 +2030,6 @@
       grid.innerHTML = html;
     }
 
-    /* 2-2. 12시간제 물레방아식(휠) 방문 시각 피커 [오전/오후 · 1~12시 · 00~59분] */
     function parseTimeTo12Wheel(timeStr) {
       const match = /^(\d{1,2}):(\d{2})$/.exec((timeStr || "").trim());
       if (!match) return { ampm: "오전", hour12: 12, minute: 0 };
@@ -2114,8 +2100,7 @@
       document.getElementById("inTime").value = "";
       document.getElementById("timeWheelPopover").classList.remove("open");
     }
-
-    /* 로그인 / 계정 모달 */
+/* 로그인 / 계정 모달 */
     function openAuthModal() {
       const u = appState.authUser || {};
       document.getElementById("recentBadgeGoogle").style.display = u.provider === "Google" ? "inline-block" : "none";
@@ -2167,14 +2152,6 @@
     function scrollToMySettings() {
       const anchor = document.getElementById("mySettingsAnchor");
       if (anchor) anchor.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    function toggleMapBottomSheet() {
-      mapSheetCollapsed = !mapSheetCollapsed;
-      const sheet = document.getElementById("mapBottomSheet");
-      const txt = document.getElementById("mapSheetToggleText");
-      if (sheet) sheet.classList.toggle("collapsed", mapSheetCollapsed);
-      if (txt) txt.textContent = mapSheetCollapsed ? "펼치기 ▴" : "접기 ▾";
     }
 
     function switchMainTab(tab) {
@@ -3225,6 +3202,10 @@
       if (!trip) {
         document.getElementById("headerTripTitle").textContent = "TABILOG";
         document.getElementById("dayTabsBar").innerHTML = "";
+        const mapTripSelEmpty = document.getElementById("mapTripSelect");
+        if (mapTripSelEmpty) mapTripSelEmpty.innerHTML = "";
+        const mapDayChipsEmpty = document.getElementById("mapDayChips");
+        if (mapDayChipsEmpty) mapDayChipsEmpty.innerHTML = "";
         document.getElementById("scheduleList").innerHTML =
           `<div class="empty-state">등록된 여행이 없습니다.<br><button type="button" class="pill-btn primary" style="margin-top:8px;" onclick="openTripModal()">+ 새 여행 만들기</button></div>`;
         document.getElementById("mapScheduleSummaryList").innerHTML = "";
@@ -3247,6 +3228,23 @@
       for (let i = 1; i <= totalDays; i++) {
         const isTodayCls = todayDay === i ? "is-today" : "";
         tabsBar.insertAdjacentHTML("beforeend", `<button type="button" class="day-tab ${currentDayNum === i ? 'active' : ''} ${isTodayCls}" onclick="selectDay(${i})">${t.dayLabel(i, getFormattedDate(trip, i, lang))}</button>`);
+      }
+
+      const mapTripSel = document.getElementById("mapTripSelect");
+      if (mapTripSel) {
+        mapTripSel.innerHTML = (appState.trips || []).map(tr =>
+          `<option value="${tr.id}" ${tr.id === trip.id ? "selected" : ""}>${tr.name}</option>`
+        ).join("");
+      }
+
+      const mapDayChips = document.getElementById("mapDayChips");
+      if (mapDayChips) {
+        let chipHtml = `<button type="button" class="day-tab ${currentDayNum === 0 ? 'active' : ''}" onclick="selectDay(0)">${t.allDays}</button>`;
+        for (let i = 1; i <= totalDays; i++) {
+          const isTodayCls = todayDay === i ? "is-today" : "";
+          chipHtml += `<button type="button" class="day-tab ${currentDayNum === i ? 'active' : ''} ${isTodayCls}" onclick="selectDay(${i})">${t.dayLabel(i, getFormattedDate(trip, i, lang))}</button>`;
+        }
+        mapDayChips.innerHTML = chipHtml;
       }
 
       const filtered = currentDayNum === 0
@@ -3975,20 +3973,6 @@
       return Math.floor((new Date(jp + "T00:00:00") - new Date(trip.startDate + "T00:00:00")) / 86400000) + 1;
     }
 
-    function jumpToJapanToday() {
-      const trip = getActiveTrip();
-      document.getElementById("headerDateWheelPopover").classList.remove("open");
-      if (!trip) return;
-      const dayNum = detectJapanTodayDayNum(trip);
-      if (dayNum > 0) {
-        currentDayNum = dayNum;
-        renderAllViews();
-        showToast(`📅 오늘(${currentDayNum}일차)로 이동했습니다.`);
-      } else {
-        showToast("현재 일본 날짜가 여행 기간 밖에 있습니다.");
-      }
-    }
-
     function openModal(id) { document.getElementById(id).classList.add("open"); }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
@@ -4018,6 +4002,7 @@
       toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
+    initMapBottomSheetDrag();
     renderAllViews();
   </script>
   <script>
