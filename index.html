@@ -198,7 +198,86 @@
       width: auto; min-width: 84px; padding: 6px 8px; font-size: 12px; background: #FFFFFF !important;
     }
 
-    .feed-card {
+    .feed-card 
+    /* 게시판 카테고리 요약 카드 (즐겨찾는 게시판 스타일) */
+    .board-hub-card {
+      background: #FFFFFF !important;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .board-hub-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .board-hub-head h3 {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--text-main) !important;
+    }
+    .board-hub-more {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-sub) !important;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    .board-cat-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 4px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .board-cat-row:hover {
+      background: var(--bg-surface) !important;
+    }
+    .board-cat-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-main) !important;
+      min-width: 78px;
+      flex-shrink: 0;
+    }
+    .board-cat-latest {
+      font-size: 12.5px;
+      color: var(--text-sub) !important;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+      min-width: 0;
+    }
+    .board-new-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #EF4444;
+      color: #FFFFFF !important;
+      font-size: 9.5px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .board-hot-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 2px 4px 2px;
+    }
+    .board-hot-head h3 {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--text-main) !important;
+    }
+    {
       background: #FFFFFF !important; border: 1px solid var(--border);
       border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px;
       box-shadow: var(--shadow-sm);
@@ -918,19 +997,37 @@
         </div>
       </section>
 
-      <!-- 4. 게시판 탭 -->
+      <!-- 4. 게시판 탭 (카테고리 요약 허브 + 실시간 필터/검색 목록) -->
       <section class="tab-view" id="viewQa">
         <div class="scroll-container">
-          <div class="card-box">
-            <div class="card-head">
-              <h3 data-i18n="qaBoardTitle">💬 여행 게시판</h3>
-              <button type="button" class="pill-btn primary" onclick="openQaModal()" data-i18n="btnAskQuestion">+ 글쓰기</button>
+          <!-- 상단 검색 & 글쓰기 바 -->
+          <div class="card-box" style="padding:10px 12px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+              <h3 style="font-size:14px; font-weight:900;" data-i18n="qaBoardTitle">💬 여행 게시판</h3>
+              <div style="display:flex; gap:5px; align-items:center;">
+                <span id="boardSyncBadge" style="font-size:10px; font-weight:800; color:var(--green-deep); background:var(--green-tint); border:1px solid var(--green-border); padding:2px 7px; border-radius:999px;">● 실시간 동기화 준비됨</span>
+                <button type="button" class="pill-btn primary" onclick="openQaModal()" data-i18n="btnAskQuestion">+ 글쓰기</button>
+              </div>
             </div>
-            <div style="display:flex; gap:6px; margin-bottom:8px;">
-              <input type="text" id="qaSearchInput" placeholder="키워드 검색 (예: 난바, 패스)" onkeydown="if(event.key==='Enter'){event.preventDefault(); renderQaBoard();}">
+            <div style="display:flex; gap:6px;">
+              <input type="text" id="qaSearchInput" placeholder="게시판 글·지역 검색 (예: 난바, 패스, 동행)" onkeydown="if(event.key==='Enter'){event.preventDefault(); renderQaBoard();}">
               <button type="button" class="pill-btn primary" onclick="renderQaBoard()" data-i18n="btnSearch">검색</button>
             </div>
-            <select id="qaRegionFilter" class="form-input" onchange="renderQaBoard()">
+          </div>
+
+          <!-- 즐겨찾는 게시판 스타일 카테고리 요약 허브 -->
+          <div class="board-hub-card">
+            <div class="board-hub-head">
+              <h3>즐겨찾는 게시판</h3>
+              <button type="button" class="board-hub-more" onclick="selectBoardCategory('ALL')">전체 보기 ›</button>
+            </div>
+            <div id="boardCategorySummaryList"></div>
+          </div>
+
+          <!-- 실시간 HOT / 선택 카테고리 게시글 목록 -->
+          <div class="board-hot-head">
+            <h3 id="boardCurrentListTitle">🔥 실시간 최신 · 인기글</h3>
+            <select id="qaRegionFilter" class="form-input" style="width:auto; padding:4px 8px; font-size:11.5px;" onchange="renderQaBoard()">
               <option value="ALL">전체 지역</option>
               <option value="간사이">간사이</option>
               <option value="간토">간토</option>
@@ -1577,7 +1674,16 @@
         ]
       };
     }
+const BOARD_CATEGORIES = [
+      { id: "자유게시판", label: "자유게시판" },
+      { id: "질문·패스", label: "질문·패스" },
+      { id: "맛집·카페", label: "맛집·카페" },
+      { id: "숙소·지역", label: "숙소·지역" },
+      { id: "동행·양도", label: "동행·양도" },
+      { id: "후기·꿀팁", label: "후기·꿀팁" }
+    ];
 
+    let activeBoardCategory = "ALL";
     function getTripDaysCount(trip) {
       if (!trip || !trip.startDate || !trip.endDate) return 37;
       const s = new Date(trip.startDate + "T00:00:00");
@@ -1670,8 +1776,7 @@
         items: Array.isArray(tr.items) ? tr.items.map((it, i) => normalizeItem(it, i)) : []
       };
     }
-
-    function createInitialFeedAndQa() {
+function createInitialFeedAndQa() {
       return {
         sharedTrips: [
           {
@@ -1684,6 +1789,7 @@
             title: "오사카 2일차 난바·도톤보리 미식 루트",
             author: "사쿠라",
             likes: 14,
+            likedBy: [],
             saves: 9,
             photo: "",
             days: 2,
@@ -1696,24 +1802,94 @@
         qaPosts: [
           {
             id: "qa_1",
+            category: "자유게시판",
             region: "간사이",
             city: "오사카",
-            prefix: "교통",
+            prefix: "자유",
+            title: "혼자 일본 37일 종단 여행 첫날 숙소 체크인 완료!",
+            body: "난바역 근처에 짐 풀고 구로몬시장부터 돌아보려고 합니다.",
+            author: "여행자",
+            createdAt: Date.now() - 1000 * 60 * 12,
+            isNew: true,
+            promoteToFeed: false,
+            likes: 5,
+            likedBy: [],
+            photo: "",
+            comments: []
+          },
+          {
+            id: "qa_2",
+            category: "질문·패스",
+            region: "간사이",
+            city: "오사카",
+            prefix: "질문·패스",
             title: "난카이 라피트 특급권 현장 발권 vs 사전 예매 차이?",
             body: "간사이공항에서 난바까지 갈 때 특급권 좌석 지정은 어떻게 하는지 궁금해요.",
             author: "하루카",
+            createdAt: Date.now() - 1000 * 60 * 35,
             isNew: true,
             promoteToFeed: true,
             likes: 8,
+            likedBy: [],
             photo: "",
             comments: [
               { id: "c1", author: "켄지", text: "역 창구나 키오스크에서 바로 좌석 지정 가능하고 성수기엔 사전 예매가 편해요." }
             ]
+          },
+          {
+            id: "qa_3",
+            category: "맛집·카페",
+            region: "간토",
+            city: "도쿄",
+            prefix: "맛집·카페",
+            title: "시부야·신주쿠 웨이팅 적은 로컬 라멘집 추천",
+            body: "관광객 줄 긴 곳 말고 현지 직장인들 자주 가는 곳 공유해요.",
+            author: "소라",
+            createdAt: Date.now() - 1000 * 60 * 90,
+            isNew: true,
+            promoteToFeed: true,
+            likes: 11,
+            likedBy: [],
+            photo: "",
+            comments: []
+          },
+          {
+            id: "qa_4",
+            category: "동행·양도",
+            region: "간사이",
+            city: "오사카",
+            prefix: "동행·양도",
+            title: "유니버설 스튜디오 익스프레스 티켓 1매 양도 (날짜 변경)",
+            body: "일정 변경으로 정가 양도합니다. 댓글 남겨주세요.",
+            author: "유이",
+            createdAt: Date.now() - 1000 * 60 * 140,
+            isNew: true,
+            promoteToFeed: false,
+            likes: 3,
+            likedBy: [],
+            photo: "",
+            comments: []
+          },
+          {
+            id: "qa_5",
+            category: "후기·꿀팁",
+            region: "규슈/오키나와",
+            city: "후쿠오카",
+            prefix: "후기·꿀팁",
+            title: "🌱 2027 겨울 일본 입국 비짓재팬웹·교통IC카드 최신 정리",
+            body: "모바일 스이카/이코카 애플페이 충전 팁 정리했습니다.",
+            author: "타비로그",
+            createdAt: Date.now() - 1000 * 60 * 240,
+            isNew: false,
+            promoteToFeed: true,
+            likes: 19,
+            likedBy: [],
+            photo: "",
+            comments: []
           }
         ]
       };
     }
-
     const LOCAL_SESSION_ID = "sess_" + Math.random().toString(36).slice(2, 9);
 
     function loadShareRegistry() {
@@ -1760,7 +1936,7 @@
           initialized: true,
           activeTripId: def.id,
           trips: [def],
-          packing: PACKING_TEMPLATES,
+          packing: ,
           sharedTrips: ensureLikedByArray(seed.sharedTrips),
           qaPosts: ensureLikedByArray(seed.qaPosts)
         };
@@ -1792,7 +1968,7 @@
         initialized: true,
         activeTripId: activeId,
         trips: migratedTrips,
-        packing: Array.isArray(raw.packing) && raw.packing.length > 0 ? raw.packing : PACKING_TEMPLATES,
+        packing: Array.isArray(raw.packing) && raw.packing.length > 0 ? raw.packing : ,
         sharedTrips: Array.isArray(raw.sharedTrips) ? ensureLikedByArray(raw.sharedTrips) : ensureLikedByArray(seed.sharedTrips),
         qaPosts: Array.isArray(raw.qaPosts) ? ensureLikedByArray(raw.qaPosts) : ensureLikedByArray(seed.qaPosts)
       };
@@ -2712,35 +2888,108 @@
       showToast("📋 메신저 공유 텍스트를 복사했습니다.");
     }
 
-    // 게시판 (즉시 반영 + 검색 버튼 연동)
+  // === [JS: REALTIME BOARD ADAPTER (추후 DB 연동 훅)] ===
+    const BoardRealtimeAdapter = {
+      dbClient: null, // 추후 Supabase / Firebase 인스턴스 연결 위치
+      async pushPost(post) {
+        // DB 연결 시: await this.dbClient.from('qa_posts').upsert(post)
+        return post;
+      },
+      async pushComment(postId, comment) {
+        // DB 연결 시: await this.dbClient.from('qa_comments').insert({ post_id: postId, ...comment })
+        return comment;
+      },
+      subscribe() {
+        // 1) 다중 탭 실시간 동기화 (현재 브라우저 내 즉시 반영)
+        window.addEventListener("storage", (e) => {
+          if (e.key === APP_STORAGE_KEY && e.newValue) {
+            try {
+              appState = migrateState(JSON.parse(e.newValue));
+              renderAllViews();
+            } catch (err) {}
+          }
+        });
+        // 2) 추후 DB 실시간 구독 연결 위치 (예: supabase.channel('board-live').on(...).subscribe())
+      }
+    };
+    BoardRealtimeAdapter.subscribe();
+
+    function selectBoardCategory(catId) {
+      activeBoardCategory = catId;
+      renderQaBoard();
+      const listEl = document.getElementById("qaListContainer");
+      if (listEl && catId !== "ALL") {
+        listEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function renderBoardCategoryHub() {
+      const wrap = document.getElementById("boardCategorySummaryList");
+      if (!wrap) return;
+      const posts = appState.qaPosts || [];
+      const dayMs = 24 * 60 * 60 * 1000;
+      const now = Date.now();
+
+      wrap.innerHTML = BOARD_CATEGORIES.map(cat => {
+        const catPosts = posts.filter(p => (p.category || p.prefix || "자유게시판") === cat.id);
+        const latest = catPosts[0];
+        const hasNew = latest && (latest.isNew || (latest.createdAt && now - latest.createdAt < dayMs));
+        const previewText = latest ? latest.title : "아직 등록된 글이 없습니다. 첫 글을 남겨보세요!";
+        const isSelected = activeBoardCategory === cat.id;
+
+        return `
+          <div class="board-cat-row" style="${isSelected ? 'background:var(--green-tint) !important;' : ''}" onclick="selectBoardCategory('${cat.id}')">
+            <span class="board-cat-name" style="${isSelected ? 'color:var(--green-deep) !important;' : ''}">${cat.label}</span>
+            <span class="board-cat-latest">${previewText}</span>
+            ${hasNew ? '<span class="board-new-dot">N</span>' : ''}
+          </div>
+        `;
+      }).join("");
+    }
+
     function renderQaBoard() {
+      renderBoardCategoryHub();
       const wrap = document.getElementById("qaListContainer");
       if (!wrap) return;
       const actorId = getCurrentLikeActorId();
       const qText = (document.getElementById("qaSearchInput")?.value || "").trim().toLowerCase();
       const regFilter = document.getElementById("qaRegionFilter")?.value || "ALL";
+
+      const titleEl = document.getElementById("boardCurrentListTitle");
+      if (titleEl) {
+        titleEl.textContent = activeBoardCategory === "ALL"
+          ? "🔥 실시간 최신 · 인기글"
+          : `📌 ${activeBoardCategory} 목록`;
+      }
+
       const list = (appState.qaPosts || []).filter(p => {
+        const pCat = p.category || p.prefix || "자유게시판";
+        const matchCat = activeBoardCategory === "ALL" || pCat === activeBoardCategory;
         const matchReg = regFilter === "ALL" || p.region === regFilter;
         const matchKw = !qText || p.title.toLowerCase().includes(qText) || p.body.toLowerCase().includes(qText);
-        return matchReg && matchKw;
+        return matchCat && matchReg && matchKw;
       });
+
       if (list.length === 0) {
-        wrap.innerHTML = `<div class="empty-state">검색 조건에 맞는 게시글이 없습니다.</div>`;
+        wrap.innerHTML = `<div class="empty-state">조건에 맞는 게시글이 없습니다.<br><button type="button" class="pill-btn soft" style="margin-top:8px;" onclick="selectBoardCategory('ALL')">전체 게시판 보기</button></div>`;
         return;
       }
+
       wrap.innerHTML = list.map(p => {
         const isLiked = Array.isArray(p.likedBy) && p.likedBy.includes(actorId);
+        const catLabel = p.category || p.prefix || "자유게시판";
+        const hotBadge = (p.likes || 0) >= 10 ? "🔥 " : "";
         return `
         <div class="feed-card" onclick="openQaDetailModal('${p.id}')">
           <div class="feed-top">
-            <span class="feed-badge qa">[${p.prefix || "질문"}] #${p.region}</span>
+            <span class="feed-badge qa">[${catLabel}] #${p.region}</span>
             <span class="feed-meta">${p.isNew ? "🆕 NEW · " : ""}💬 ${p.comments.length}</span>
           </div>
-          <div class="feed-title">${p.title}</div>
+          <div class="feed-title">${hotBadge}${p.title}</div>
           <div class="feed-meta">${p.author || "여행자"}</div>
           <div class="feed-actions">
             <button type="button" class="pill-btn ${isLiked ? 'soft' : ''}" onclick="event.stopPropagation(); likeFeedItem('qa', '${p.id}')">${isLiked ? '💚' : '👍'} ${p.likes || 0}</button>
-            <button type="button" class="pill-btn soft" onclick="event.stopPropagation(); openQaDetailModal('${p.id}')">내용 보기</button>
+            <button type="button" class="pill-btn soft" onclick="event.stopPropagation(); openQaDetailModal('${p.id}')">내용 · 댓글</button>
           </div>
         </div>
       `;
@@ -2748,10 +2997,19 @@
     }
 
     function openQaModal() {
+      const defaultCat = activeBoardCategory !== "ALL" ? activeBoardCategory : "자유게시판";
+      const catOpts = BOARD_CATEGORIES.map(c =>
+        `<option value="${c.id}" ${c.id === defaultCat ? "selected" : ""}>${c.label}</option>`
+      ).join("");
+
       document.getElementById("qaModalTitle").textContent = "💬 새 게시글 작성";
       document.getElementById("qaModalContent").innerHTML = `
         <form onsubmit="handleCreateQa(event)">
           <div class="form-row">
+            <div class="form-group">
+              <label>게시판 선택</label>
+              <select id="inQaCategory" class="form-input">${catOpts}</select>
+            </div>
             <div class="form-group">
               <label>지역</label>
               <select id="inQaRegion" class="form-input">
@@ -2763,18 +3021,14 @@
                 <option value="주고쿠/시코쿠">주고쿠/시코쿠</option>
               </select>
             </div>
-            <div class="form-group">
-              <label>말머리</label>
-              <input type="text" id="inQaPrefix" value="질문">
-            </div>
           </div>
           <div class="form-group">
             <label>제목</label>
-            <input type="text" id="inQaTitle" required placeholder="제목 입력">
+            <input type="text" id="inQaTitle" required placeholder="제목을 입력하세요">
           </div>
           <div class="form-group">
             <label>내용</label>
-            <textarea id="inQaBody" class="form-input" required placeholder="질문이나 후기, 팁을 작성하세요"></textarea>
+            <textarea id="inQaBody" class="form-input" required placeholder="질문, 후기, 동행 모집 내용을 작성하세요"></textarea>
           </div>
           <label class="checkbox-row">
             <input type="checkbox" id="inQaPromote" checked>
@@ -2788,40 +3042,49 @@
 
     function handleCreateQa(e) {
       e.preventDefault();
+      const category = document.getElementById("inQaCategory").value || "자유게시판";
       const post = {
         id: "qa_" + Date.now(),
+        category,
         region: document.getElementById("inQaRegion").value,
         city: "",
-        prefix: document.getElementById("inQaPrefix").value.trim() || "질문",
+        prefix: category,
         title: document.getElementById("inQaTitle").value.trim(),
         body: document.getElementById("inQaBody").value.trim(),
         author: appState.authUser.nickname || "여행자",
+        createdAt: Date.now(),
         isNew: true,
         promoteToFeed: document.getElementById("inQaPromote").checked,
         likes: 0,
+        likedBy: [],
         photo: "",
         comments: []
       };
       const res = commitState((st) => { st.qaPosts.unshift(post); });
       if (res.ok) {
+        BoardRealtimeAdapter.pushPost(post);
         closeModal("qaModal");
         renderAllViews();
-        showToast("✅ 게시글이 등록되었습니다.");
+        showToast(`✅ [${category}]에 글이 실시간 반영되었습니다.`);
       }
     }
 
     function openQaDetailModal(qaId) {
       const post = (appState.qaPosts || []).find(x => x.id === qaId);
       if (!post) return;
-      document.getElementById("qaModalTitle").textContent = post.title;
-      const commentsHtml = (post.comments || []).map(c =>
-        `<div style="padding:7px 9px; background:var(--bg-surface); border-radius:8px; margin-bottom:6px; font-size:12px;"><strong>${c.author}:</strong> ${c.text}</div>`
-      ).join("");
+      const catLabel = post.category || post.prefix || "자유게시판";
+      document.getElementById("qaModalTitle").textContent = `[${catLabel}] ${post.title}`;
+      const commentsHtml = (post.comments || []).length === 0
+        ? `<div class="feed-meta" style="padding:8px 0;">첫 번째 댓글을 남겨보세요.</div>`
+        : (post.comments || []).map(c =>
+            `<div style="padding:7px 9px; background:var(--bg-surface); border-radius:8px; margin-bottom:6px; font-size:12px;"><strong>${c.author}:</strong> ${c.text}</div>`
+          ).join("");
       document.getElementById("qaModalContent").innerHTML = `
-        <p style="font-size:12.5px; line-height:1.55; margin-bottom:10px;">${post.body}</p>
-        <div style="margin-bottom:10px;">${commentsHtml}</div>
+        <div class="feed-meta" style="margin-bottom:8px;">작성자: ${post.author || "여행자"} · #${post.region}</div>
+        <p style="font-size:12.5px; line-height:1.55; margin-bottom:12px; white-space:pre-line;">${post.body}</p>
+        <div style="border-top:1px solid var(--border); padding-top:10px; margin-bottom:10px;">${commentsHtml}</div>
         <div style="display:flex; gap:6px;">
-          <input type="text" id="inQaComment" placeholder="댓글을 입력하세요" onkeydown="if(event.key==='Enter'){event.preventDefault(); addQaComment('${post.id}');}">
+          <input type="text" id="inQaComment" placeholder="실시간 댓글을 입력하세요" onkeydown="if(event.key==='Enter'){event.preventDefault(); addQaComment('${post.id}');}">
           <button type="button" class="pill-btn primary" onclick="addQaComment('${post.id}')">등록</button>
         </div>
       `;
@@ -2831,13 +3094,20 @@
     function addQaComment(qaId) {
       const txt = (document.getElementById("inQaComment")?.value || "").trim();
       if (!txt) return;
+      const commentObj = {
+        id: "c_" + Date.now(),
+        author: appState.authUser.nickname || "여행자",
+        text: txt,
+        createdAt: Date.now()
+      };
       const res = commitState((st) => {
         const p = st.qaPosts.find(x => x.id === qaId);
         if (p) {
-          p.comments.push({ id: "c_" + Date.now(), author: st.authUser.nickname || "여행자", text: txt });
+          p.comments.push(commentObj);
         }
       });
       if (res.ok) {
+        BoardRealtimeAdapter.pushComment(qaId, commentObj);
         openQaDetailModal(qaId);
         renderAllViews();
       }
