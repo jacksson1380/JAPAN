@@ -75,7 +75,7 @@
       height: calc(var(--nav-h) + env(safe-area-inset-bottom));
     }
 
-    /* 상단 헤더 */
+    /* 상단 초슬림 헤더 (여행 선택 + 고정 달력 아이콘) */
     .app-header {
       background: #FFFFFF !important;
       padding: 8px 12px;
@@ -84,7 +84,7 @@
       justify-content: space-between;
       border-bottom: 1px solid var(--border);
       flex-shrink: 0;
-      gap: 6px;
+      gap: 8px;
       z-index: 30;
       position: relative;
     }
@@ -93,34 +93,19 @@
     .trip-switcher {
       display: flex; align-items: center; gap: 5px;
       background: var(--bg-surface) !important; border: 1px solid var(--border);
-      padding: 5px 9px; border-radius: 10px; cursor: pointer;
+      padding: 6px 10px; border-radius: 10px; cursor: pointer;
       max-width: 100%; min-width: 0;
     }
     .trip-switcher-title {
-      font-size: 12.5px; font-weight: 800; color: var(--text-main) !important;
+      font-size: 13px; font-weight: 800; color: var(--text-main) !important;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .trip-switcher-caret { font-size: 10px; color: var(--green-deep) !important; flex-shrink: 0; }
 
-    .header-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
-    .today-jump-btn {
-      height: 28px; padding: 0 8px; border-radius: 8px;
-      border: 1px solid var(--green-border); background: var(--green-tint) !important;
-      color: var(--green-deep) !important; font-size: 11px; font-weight: 800;
-      cursor: pointer; white-space: nowrap;
-    }
-    .lang-group {
-      display: flex; background: var(--bg-surface) !important; border: 1px solid var(--border);
-      border-radius: 8px; overflow: hidden;
-    }
-    .lang-btn {
-      border: none; background: transparent !important; padding: 5px 6px;
-      font-size: 10px; font-weight: 800; color: var(--text-sub) !important; cursor: pointer;
-    }
-    .lang-btn.active { background: var(--green-deep) !important; color: #FFFFFF !important; }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .icon-btn {
-      width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border);
-      background: #FFFFFF !important; color: var(--text-main) !important; font-size: 13px;
+      width: 30px; height: 30px; border-radius: 9px; border: 1px solid var(--border);
+      background: #FFFFFF !important; color: var(--text-main) !important; font-size: 14px;
       display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
     }
 
@@ -152,7 +137,7 @@
     body[data-active-tab="map"] #viewMap { display: flex; }
     body[data-active-tab="schedule"] #viewSchedule { display: flex; }
     body[data-active-tab="qa"] #viewQa { display: flex; }
-    body[data-active-tab="settings"] #viewSettings { display: flex; }
+    body[data-active-tab="my"] #viewMy { display: flex; }
 
     @media (min-width: 768px) {
       body[data-active-tab="map"] #viewMap.desktop-split { flex-direction: row; }
@@ -244,33 +229,44 @@
       text-align: center; padding: 26px 12px; color: var(--text-sub) !important;
       font-size: 12.5px; line-height: 1.55;
     }
-
-    /* 지도 검색 바 & 지도 영역 */
+    /* 지도 풀스크린 + 플로팅 알약 검색바 + 바텀시트 */
+    .map-pane { flex: 1; position: relative; min-height: 240px; background: #F1F5F9; display: flex; flex-direction: column; }
+    #map { width: 100%; height: 100%; flex: 1; }
+    .map-floating-search {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      z-index: 22;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
     .map-search-bar {
-      padding: 8px 10px;
+      padding: 6px 8px 6px 12px;
       background: #FFFFFF !important;
-      border-bottom: 1px solid var(--border);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: var(--shadow-md);
       display: flex;
       gap: 6px;
       align-items: center;
-      z-index: 20;
-      flex-shrink: 0;
     }
     .map-search-bar input {
-      flex: 1; padding: 7px 10px; font-size: 12.5px; background: var(--bg-surface) !important;
+      flex: 1; border: none !important; padding: 5px 4px; font-size: 12.5px; background: transparent !important;
     }
     .map-search-results {
       background: #FFFFFF !important;
-      border-bottom: 1px solid var(--border);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow-md);
       max-height: 190px;
       overflow-y: auto;
       display: none;
-      z-index: 20;
-      flex-shrink: 0;
     }
     .map-search-results.show { display: block; }
     .search-result-row {
-      padding: 8px 12px;
+      padding: 9px 12px;
       border-bottom: 1px solid #F1F5F9;
       cursor: pointer;
       display: flex;
@@ -283,17 +279,46 @@
     .search-result-name { font-weight: 800; color: var(--text-main) !important; }
     .search-result-addr { font-size: 10.5px; color: var(--text-sub) !important; margin-top: 1px; }
 
-    .map-pane { flex: 1; position: relative; min-height: 220px; background: #F1F5F9; display: flex; flex-direction: column; }
-    #map { width: 100%; height: 100%; flex: 1; }
+    .map-bottom-sheet {
+      background: #FFFFFF !important;
+      border-top: 1px solid var(--border);
+      border-radius: 18px 18px 0 0;
+      box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.08);
+      max-height: 42%;
+      display: flex;
+      flex-direction: column;
+      z-index: 18;
+      transition: max-height 0.22s ease;
+    }
+    .map-bottom-sheet.collapsed {
+      max-height: 44px;
+    }
+    .map-sheet-handle-bar {
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      border-bottom: 1px solid #F1F5F9;
+      flex-shrink: 0;
+    }
+    .map-sheet-pill {
+      width: 34px; height: 4px; border-radius: 999px; background: #CBD5E1; margin: 0 auto 4px auto;
+    }
     .map-side-list {
-      max-height: 40%; overflow-y: auto; padding: 8px 12px;
-      background: var(--bg-surface) !important; border-top: 1px solid var(--border);
-      display: flex; flex-direction: column; gap: 6px;
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 12px;
+      background: var(--bg-surface) !important;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
     @media (min-width: 768px) {
-      .map-side-list {
-        width: 340px; max-height: 100%; border-top: none; border-left: 1px solid var(--border);
+      .map-bottom-sheet {
+        width: 340px; max-height: 100%; border-radius: 0; border-top: none; border-left: 1px solid var(--border);
       }
+      .map-bottom-sheet.collapsed { max-height: 100%; }
     }
     .map-fallback {
       position: absolute; inset: 0; background: var(--bg-surface) !important;
@@ -400,7 +425,59 @@
     }
     .pack-item.checked span.pack-name { text-decoration: line-through; color: var(--text-sub) !important; }
 
-    /* 5탭 메인 내비게이션 바 */
+    /* MY 허브 & 원버튼 로그인 UI */
+    .my-top-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 2px 2px 4px 2px;
+    }
+    .my-top-bar h2 { font-size: 16px; font-weight: 900; color: var(--text-main) !important; }
+    .my-welcome-card {
+      background: linear-gradient(135deg, #F0FDF4 0%, #FFFFFF 100%) !important;
+      border: 1px solid var(--green-border);
+      border-radius: 16px;
+      padding: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .my-welcome-title { font-size: 16px; font-weight: 900; color: var(--text-main) !important; }
+    .my-welcome-title span { color: var(--green-deep) !important; }
+    .my-stat-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    }
+    .my-stat-box {
+      background: var(--bg-surface) !important;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      cursor: pointer;
+    }
+    .my-stat-box .lbl { font-size: 11px; font-weight: 700; color: var(--text-sub) !important; }
+    .my-stat-box .val { font-size: 16px; font-weight: 900; color: var(--text-main) !important; margin-top: 3px; }
+    .auth-provider-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #FFFFFF !important;
+      color: var(--text-main) !important;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+    .auth-provider-btn.google { border-color: #CBD5E1; }
+    .recent-login-badge {
+      font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 999px;
+      background: var(--green-tint); color: var(--green-deep); border: 1px solid var(--green-border);
+      margin-left: 4px;
+    }
+    /* 5탭 메인 내비게이션 바 (추천 · 지도 · 일정 · 게시판 · MY) */
     .main-nav {
       background: #FFFFFF !important;
       display: grid;
@@ -489,13 +566,18 @@
       border-radius: 5px; background: var(--green-tint); color: var(--green-deep); border: 1px solid var(--green-border);
       margin-left: 4px;
     }
+    .private-badge {
+      display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 6px;
+      border-radius: 5px; background: var(--bg-surface); color: var(--text-sub); border: 1px solid var(--border);
+      margin-left: 4px;
+    }
 
     /* 콤팩트 팝오버 물레방아식(휠 피커) */
     .wheel-popover {
       position: fixed;
-      top: 46px;
+      top: 48px;
       right: 12px;
-      width: 276px;
+      width: 280px;
       background: #FFFFFF !important;
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -518,7 +600,7 @@
     .wheel-popover-inline.open { display: block; }
     .wheel-pop-head {
       display: flex; align-items: center; justify-content: space-between;
-      font-size: 12px; font-weight: 800; margin-bottom: 8px;
+      font-size: 12px; font-weight: 800; margin-bottom: 8px; gap: 4px;
     }
     .wheel-cols {
       display: grid;
@@ -634,7 +716,7 @@
 </head>
 <body data-nav-pos="bottom" data-active-tab="explore" data-subtab="itinerary">
   <div class="app-shell">
-    <!-- 상단 헤더 (달력 아이콘 항상 고정) -->
+    <!-- 상단 초슬림 헤더 (여행 선택 + 고정 달력 아이콘) -->
     <header class="app-header">
       <div class="brand-left">
         <svg class="clover-logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -654,20 +736,17 @@
       </div>
 
       <div class="header-actions">
-        <button type="button" class="today-jump-btn" onclick="jumpToJapanToday()" data-i18n="btnToday">오늘</button>
         <button type="button" class="icon-btn" id="btnHeaderCalendar" onclick="toggleHeaderWheelPopover(event)" title="Calendar" aria-label="Calendar">📅</button>
-        <div class="lang-group">
-          <button type="button" class="lang-btn" id="btnLangKo" onclick="setLanguage('ko')">KO</button>
-          <button type="button" class="lang-btn" id="btnLangEn" onclick="setLanguage('en')">EN</button>
-          <button type="button" class="lang-btn" id="btnLangJa" onclick="setLanguage('ja')">JA</button>
-        </div>
       </div>
 
-      <!-- 콤팩트 팝오버 물레방아식(휠 피커) 날짜 이동 -->
+      <!-- 콤팩트 팝오버 물레방아식(휠 피커) 날짜 이동 ('오늘' 버튼 통합) -->
       <div class="wheel-popover" id="headerDateWheelPopover" onclick="event.stopPropagation()">
         <div class="wheel-pop-head">
           <span>🎡 날짜 휠 이동</span>
-          <button type="button" class="pill-btn primary" onclick="applyHeaderWheelDate()">이동</button>
+          <div style="display:flex; gap:4px;">
+            <button type="button" class="pill-btn soft" onclick="jumpToJapanToday()" data-i18n="btnToday">오늘</button>
+            <button type="button" class="pill-btn primary" onclick="applyHeaderWheelDate()">이동</button>
+          </div>
         </div>
         <div class="wheel-cols cols-3">
           <div class="wheel-col" id="wheelYearCol"></div>
@@ -680,10 +759,9 @@
 
     <!-- 상단 일차 탭 바 -->
     <nav class="day-tabs-bar" id="dayTabsBar"></nav>
-
-    <!-- 메인 5탭 워크스페이스 -->
+    <!-- 메인 5탭 워크스페이스 (추천 · 지도 · 일정 · 게시판 · MY) -->
     <main class="main-workspace">
-      <!-- 1. 탐색·추천 탭 -->
+      <!-- 1. 추천 탭 -->
       <section class="tab-view" id="viewExplore">
         <div class="scroll-container" id="exploreScroll">
           <div class="card-box">
@@ -725,14 +803,16 @@
         </div>
       </section>
 
-      <!-- 2. 지도 탭 (일본 지역 고정 검색 + 후보 목록 + 자동 뷰포트 보정) -->
+      <!-- 2. 지도 탭 (플로팅 검색바 + 풀스크린 지도 + 접이식 바텀시트) -->
       <section class="tab-view desktop-split" id="viewMap">
         <div class="map-pane">
-          <div class="map-search-bar">
-            <input type="text" id="mapSearchInput" placeholder="일본 장소·역·식당 검색 (예: 난바, 시부야, 도쿄타워)" onkeydown="if(event.key==='Enter'){event.preventDefault(); searchJapanMapPlaces();}">
-            <button type="button" class="pill-btn primary" onclick="searchJapanMapPlaces()" data-i18n="btnSearch">검색</button>
+          <div class="map-floating-search">
+            <div class="map-search-bar">
+              <input type="text" id="mapSearchInput" placeholder="일본 장소·역·식당 검색 (예: 난바, 시부야, 도쿄타워)" onkeydown="if(event.key==='Enter'){event.preventDefault(); searchJapanMapPlaces();}">
+              <button type="button" class="pill-btn primary" style="border-radius:999px;" onclick="searchJapanMapPlaces()" data-i18n="btnSearch">검색</button>
+            </div>
+            <div class="map-search-results" id="mapSearchResults"></div>
           </div>
-          <div class="map-search-results" id="mapSearchResults"></div>
           <div id="map"></div>
           <div class="map-fallback" id="mapFallback">
             <strong id="mapFallbackTitle" data-i18n="mapErrTitle">지도를 불러오지 못했습니다</strong>
@@ -740,10 +820,22 @@
           </div>
           <button type="button" class="fab-add" onclick="openScheduleModal()" data-i18n="btnAdd">+ 일정 추가</button>
         </div>
-        <div class="map-side-list" id="mapScheduleSummaryList"></div>
+
+        <div class="map-bottom-sheet" id="mapBottomSheet">
+          <div class="map-sheet-handle-bar" onclick="toggleMapBottomSheet()">
+            <div style="flex:1;">
+              <div class="map-sheet-pill"></div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span id="mapSheetTitle" style="font-size:12px; font-weight:800;">📍 저장된 장소 목록</span>
+                <span id="mapSheetToggleText" style="font-size:11px; color:var(--text-sub); font-weight:700;">접기 ▾</span>
+              </div>
+            </div>
+          </div>
+          <div class="map-side-list" id="mapScheduleSummaryList"></div>
+        </div>
       </section>
 
-      <!-- 3. 내 일정 탭 -->
+      <!-- 3. 일정 탭 -->
       <section class="tab-view" id="viewSchedule">
         <div class="subtab-bar">
           <button type="button" class="subtab-btn active" id="subTabItinerary" onclick="switchSubTab('itinerary')" data-i18n="subItinerary">📍 일정</button>
@@ -832,13 +924,13 @@
         </div>
       </section>
 
-      <!-- 4. Q&A 탭 (검색 버튼 활성화 + 즉시 반영) -->
+      <!-- 4. 게시판 탭 (구 Q&A) -->
       <section class="tab-view" id="viewQa">
         <div class="scroll-container">
           <div class="card-box">
             <div class="card-head">
-              <h3 data-i18n="qaBoardTitle">💬 여행 Q&A</h3>
-              <button type="button" class="pill-btn primary" onclick="openQaModal()" data-i18n="btnAskQuestion">+ 질문하기</button>
+              <h3 data-i18n="qaBoardTitle">💬 여행 게시판</h3>
+              <button type="button" class="pill-btn primary" onclick="openQaModal()" data-i18n="btnAskQuestion">+ 글쓰기</button>
             </div>
             <div style="display:flex; gap:6px; margin-bottom:8px;">
               <input type="text" id="qaSearchInput" placeholder="키워드 검색 (예: 난바, 패스)" onkeydown="if(event.key==='Enter'){event.preventDefault(); renderQaBoard();}">
@@ -858,18 +950,58 @@
         </div>
       </section>
 
-      <!-- 5. 설정 탭 -->
-      <section class="tab-view" id="viewSettings">
-        <div class="scroll-container">
+      <!-- 5. MY 탭 (로그인/프로필 + 내 리스트 요약 + 설정 통합 + 우측 상단 ⚙️) -->
+      <section class="tab-view" id="viewMy">
+        <div class="scroll-container" id="myScrollContainer">
+          <div class="my-top-bar">
+            <h2>MY</h2>
+            <button type="button" class="icon-btn" onclick="scrollToMySettings()" title="Settings" aria-label="Settings">⚙️</button>
+          </div>
+
+          <div class="my-welcome-card">
+            <div style="min-width:0; flex:1;">
+              <div class="my-welcome-title" id="myWelcomeTitle"><span>여행자</span>님 WELCOME</div>
+              <div class="feed-meta" id="myAccountStatusSub" style="margin-top:3px;">비회원 모드 · 현재 기기의 브라우저에 저장 중</div>
+            </div>
+            <button type="button" class="pill-btn primary" id="btnMyAuthAction" onclick="openAuthModal()">로그인 / 연동</button>
+          </div>
+
+          <div class="my-stat-grid">
+            <div class="my-stat-box" onclick="openTripModal()">
+              <div class="lbl">🗺️ 내 여행 리스트</div>
+              <div class="val" id="myStatTripCount">1개</div>
+            </div>
+            <div class="my-stat-box" onclick="switchMainTab('qa')">
+              <div class="lbl">💬 게시판 · 추천 활동</div>
+              <div class="val" id="myStatPostCount">2건</div>
+            </div>
+          </div>
+
           <div class="card-box">
             <div class="card-head">
-              <h3 data-i18n="profileNavTitle">👤 닉네임 및 화면 배치</h3>
+              <h3>📋 내 공개 / 비공개 여행 목록</h3>
+              <button type="button" class="pill-btn soft" onclick="openTripModal()">+ 새 여행</button>
+            </div>
+            <div id="myTripsSummaryList" style="display:flex; flex-direction:column; gap:6px;"></div>
+          </div>
+
+          <div class="card-box" id="mySettingsAnchor">
+            <div class="card-head">
+              <h3 data-i18n="profileNavTitle">⚙️ 앱 설정 · 언어 및 화면</h3>
             </div>
             <div class="form-group">
-              <label data-i18n="lblNickname">작성자·공유 닉네임</label>
+              <label data-i18n="lblNickname">표시 닉네임</label>
               <div style="display:flex; gap:6px;">
                 <input type="text" id="inNickname" placeholder="여행자">
                 <button type="button" class="pill-btn primary" onclick="saveNickname()" data-i18n="btnSave">저장하기</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label data-i18n="lblLanguage">언어 선택 (Language)</label>
+              <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px;">
+                <button type="button" class="pill-btn" id="btnLangKo" onclick="setLanguage('ko')">한국어 (KO)</button>
+                <button type="button" class="pill-btn" id="btnLangEn" onclick="setLanguage('en')">English (EN)</button>
+                <button type="button" class="pill-btn" id="btnLangJa" onclick="setLanguage('ja')">日本語 (JA)</button>
               </div>
             </div>
             <div class="form-group" style="margin-bottom:0">
@@ -919,11 +1051,11 @@
       </section>
     </main>
 
-    <!-- 5탭 내비게이션 바 -->
+    <!-- 5탭 내비게이션 바 (추천 · 지도 · 일정 · 게시판 · MY) -->
     <nav class="main-nav" id="mainNav">
       <button type="button" class="nav-btn active" id="navExplore" onclick="switchMainTab('explore')">
         <span class="ico">✨</span>
-        <span class="txt" data-i18n="navExplore">탐색·추천</span>
+        <span class="txt" data-i18n="navExplore">추천</span>
       </button>
       <button type="button" class="nav-btn" id="navMap" onclick="switchMainTab('map')">
         <span class="ico">🗺️</span>
@@ -935,13 +1067,42 @@
       </button>
       <button type="button" class="nav-btn" id="navQa" onclick="switchMainTab('qa')">
         <span class="ico">💬</span>
-        <span class="txt" data-i18n="navQa">Q&A</span>
+        <span class="txt" data-i18n="navQa">게시판</span>
       </button>
-      <button type="button" class="nav-btn" id="navSettings" onclick="switchMainTab('settings')">
-        <span class="ico">⚙️</span>
-        <span class="txt" data-i18n="navSettings">설정</span>
+      <button type="button" class="nav-btn" id="navMy" onclick="switchMainTab('my')">
+        <span class="ico">👤</span>
+        <span class="txt" data-i18n="navMy">MY</span>
       </button>
     </nav>
+  </div>
+
+  <!-- 원버튼 가입/로그인 모달 (레퍼런스 기반 단순화 + 로컬 일정 승계) -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>TABILOG 시작하기</h2>
+        <button type="button" class="btn-close" onclick="closeModal('authModal')">✕</button>
+      </div>
+      <p style="font-size:12px; color:var(--text-sub); line-height:1.5; margin-bottom:12px;">
+        로그인하면 현재 기기에 작성한 여행 일정이 계정에 안전하게 연결되며, 추천 피드와 게시판 활동 내역이 관리됩니다.
+      </p>
+      <button type="button" class="auth-provider-btn google" onclick="completeLocalAuthLogin('Google')">
+        <span>G</span>
+        <span>Google로 계속하기</span>
+        <span class="recent-login-badge" id="recentBadgeGoogle" style="display:none;">최근 로그인</span>
+      </button>
+      <div class="form-group" style="margin-top:8px;">
+        <label>이메일로 간편 시작</label>
+        <div style="display:flex; gap:6px;">
+          <input type="email" id="inAuthEmail" placeholder="traveler@example.com">
+          <button type="button" class="pill-btn primary" onclick="handleEmailQuickLogin()">계속하기</button>
+        </div>
+      </div>
+      <div class="dialog-btn-row" style="justify-content:space-between;">
+        <button type="button" class="btn-secondary" id="btnLogoutInModal" style="display:none;" onclick="logoutLocalAuth()">로그아웃</button>
+        <button type="button" class="btn-secondary" style="margin-left:auto;" onclick="closeModal('authModal')">비회원으로 계속하기</button>
+      </div>
+    </div>
   </div>
 
   <!-- 일정 추가/수정 모달 (단일·다중 일차 달력 선택 + 12시간제 3열 휠 시각 피커) -->
@@ -1118,7 +1279,7 @@
     </div>
   </div>
 
-  <!-- 추천 등록 모달 (탐색·추천 탭의 추천 피드 올리기 전용 흐름) -->
+  <!-- 추천 등록 모달 (추천 탭의 추천 피드 올리기 전용 흐름) -->
   <div class="modal-overlay" id="recommendPublishModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -1152,11 +1313,11 @@
     </div>
   </div>
 
-  <!-- Q&A 작성/상세 모달 -->
+  <!-- 게시판 작성/상세 모달 -->
   <div class="modal-overlay" id="qaModal">
     <div class="modal-card">
       <div class="modal-header">
-        <h2 id="qaModalTitle" data-i18n="qaWriteTitle">질문 작성</h2>
+        <h2 id="qaModalTitle" data-i18n="qaWriteTitle">게시글 작성</h2>
         <button type="button" class="btn-close" onclick="closeModal('qaModal')">✕</button>
       </div>
       <div id="qaModalContent"></div>
@@ -1208,7 +1369,6 @@
   </div>
 
   <div class="toast" id="toast"></div>
-
   <script>
     const GOOGLE_MAPS_API_KEY = "AIzaSyALclczMF8Hg79RYxBAtIOPZhH7uGyxyJg";
     const APP_STORAGE_KEY = "tabilog_v1_state";
@@ -1286,7 +1446,7 @@
 
     const I18N = {
       ko: {
-        navExplore: "탐색·추천", navMap: "지도", navSchedule: "일정", navQa: "Q&A", navSettings: "설정",
+        navExplore: "추천", navMap: "지도", navSchedule: "일정", navQa: "게시판", navMy: "MY",
         allDays: "전체 일정", btnAdd: "+ 일정 추가", btnAddShort: "+ 일정 추가", btnToday: "오늘",
         btnSearch: "검색",
         localDeviceBadge: "📱 현재 기기의 브라우저에 저장됩니다",
@@ -1310,8 +1470,8 @@
         routeComposerTitle: "🧭 일수 맞춤 추천 일정 조합",
         lblDaysCount: "일수", btnBuildRoute: "루트 조합", btnSaveRouteToTrip: "일정에 담기",
         unifiedFeedTitle: "✨ 추천 피드",
-        qaBoardTitle: "💬 여행 Q&A", btnAskQuestion: "+ 질문하기", qaWriteTitle: "질문 작성",
-        profileNavTitle: "👤 닉네임 및 화면 배치", lblNickname: "작성자·공유 닉네임",
+        qaBoardTitle: "💬 여행 게시판", btnAskQuestion: "+ 글쓰기", qaWriteTitle: "게시글 작성",
+        profileNavTitle: "⚙️ 앱 설정 · 언어 및 화면", lblNickname: "표시 닉네임", lblLanguage: "언어 선택 (Language)",
         lblNavPos: "내비게이션 바 위치", navPosBottom: "하단 고정", navPosTop: "상단 배치",
         btnCopyShareText: "메신저 텍스트 복사",
         ledgerSummaryTitle: "💴 예산 대비 지출 현황", btnAddExpense: "+ 지출 추가",
@@ -1324,7 +1484,7 @@
         types: { "여행": "✈️ 여행", "체크인": "🏨 체크인", "식사": "🍽️ 식사", "체험": "🎟️ 체험", "교통": "🚗 교통", "관광": "📸 관광", "쇼핑": "🛍️ 쇼핑", "휴식": "😴 휴식" }
       },
       en: {
-        navExplore: "Explore", navMap: "Map", navSchedule: "Plans", navQa: "Q&A", navSettings: "Settings",
+        navExplore: "Explore", navMap: "Map", navSchedule: "Plans", navQa: "Board", navMy: "MY",
         allDays: "All Days", btnAdd: "+ Add Plan", btnAddShort: "+ Add Plan", btnToday: "Today",
         btnSearch: "Search",
         localDeviceBadge: "📱 Saved in this device's browser",
@@ -1348,8 +1508,8 @@
         routeComposerTitle: "🧭 N-Day Route Builder",
         lblDaysCount: "Days", btnBuildRoute: "Build Route", btnSaveRouteToTrip: "Add to Trip",
         unifiedFeedTitle: "✨ Recommended Feed",
-        qaBoardTitle: "💬 Travel Q&A", btnAskQuestion: "+ Ask", qaWriteTitle: "New Question",
-        profileNavTitle: "👤 Nickname & Nav Layout", lblNickname: "Display Nickname",
+        qaBoardTitle: "💬 Travel Board", btnAskQuestion: "+ Write", qaWriteTitle: "New Post",
+        profileNavTitle: "⚙️ Settings · Language & Layout", lblNickname: "Display Nickname", lblLanguage: "Language",
         lblNavPos: "Navigation Position", navPosBottom: "Bottom", navPosTop: "Top",
         btnCopyShareText: "Copy Text",
         ledgerSummaryTitle: "💴 Budget vs Spent", btnAddExpense: "+ Expense",
@@ -1362,7 +1522,7 @@
         types: { "여행": "✈️ Travel", "체크인": "🏨 Check-in", "식사": "🍽️ Dining", "체험": "🎟️ Activity", "교통": "🚗 Transit", "관광": "📸 Sightseeing", "쇼핑": "🛍️ Shopping", "휴식": "😴 Rest" }
       },
       ja: {
-        navExplore: "探索・推薦", navMap: "地図", navSchedule: "予定", navQa: "Q&A", navSettings: "設定",
+        navExplore: "推薦", navMap: "地図", navSchedule: "予定", navQa: "掲示板", navMy: "MY",
         allDays: "全日程", btnAdd: "+ 予定追加", btnAddShort: "+ 予定追加", btnToday: "今日",
         btnSearch: "検索",
         localDeviceBadge: "📱 この端末のブラウザに保存されます",
@@ -1386,8 +1546,8 @@
         routeComposerTitle: "🧭 日数別ルート作成",
         lblDaysCount: "日数", btnBuildRoute: "ルート作成", btnSaveRouteToTrip: "予定に追加",
         unifiedFeedTitle: "✨ 推薦フィード",
-        qaBoardTitle: "💬 旅行Q&A", btnAskQuestion: "+ 質問する", qaWriteTitle: "質問作成",
-        profileNavTitle: "👤 ニックネーム・配置", lblNickname: "ニックネーム",
+        qaBoardTitle: "💬 旅行掲示板", btnAskQuestion: "+ 投稿する", qaWriteTitle: "新規投稿",
+        profileNavTitle: "⚙️ アプリ設定・言語と配置", lblNickname: "ニックネーム", lblLanguage: "言語選択",
         lblNavPos: "ナビゲーション位置", navPosBottom: "下部固定", navPosTop: "上部配置",
         btnCopyShareText: "テキストコピー",
         ledgerSummaryTitle: "💴 予算と支出", btnAddExpense: "+ 支出追加",
@@ -1588,7 +1748,7 @@
           krwPer100Jpy: 900,
           usdPer100Jpy: 0.65,
           cnyPer100Jpy: 4.70,
-          authUser: { id: LOCAL_SESSION_ID, nickname: "여행자" },
+          authUser: { id: LOCAL_SESSION_ID, nickname: "여행자", isLoggedIn: false, provider: "", email: "" },
           initialized: true,
           activeTripId: def.id,
           trips: [def],
@@ -1612,7 +1772,15 @@
         krwPer100Jpy: typeof raw.krwPer100Jpy === "number" ? raw.krwPer100Jpy : (typeof raw.krwPerJpy === "number" ? Math.round(raw.krwPerJpy * 100) : 900),
         usdPer100Jpy: typeof raw.usdPer100Jpy === "number" ? raw.usdPer100Jpy : 0.65,
         cnyPer100Jpy: typeof raw.cnyPer100Jpy === "number" ? raw.cnyPer100Jpy : 4.70,
-        authUser: raw.authUser && raw.authUser.nickname ? { ...raw.authUser, id: raw.authUser.id || LOCAL_SESSION_ID } : { id: LOCAL_SESSION_ID, nickname: "여행자" },
+        authUser: raw.authUser && raw.authUser.nickname
+          ? {
+              id: raw.authUser.id || LOCAL_SESSION_ID,
+              nickname: raw.authUser.nickname,
+              isLoggedIn: Boolean(raw.authUser.isLoggedIn),
+              provider: raw.authUser.provider || "",
+              email: raw.authUser.email || ""
+            }
+          : { id: LOCAL_SESSION_ID, nickname: "여행자", isLoggedIn: false, provider: "", email: "" },
         initialized: true,
         activeTripId: activeId,
         trips: migratedTrips,
@@ -1643,6 +1811,7 @@
     let selectedCities = new Set();
     let composedRouteDraft = null;
     let dragSrcItemId = null;
+    let mapSheetCollapsed = false;
 
     // 휠 피커 & 단일 달력 상태
     let wheelSelectedDate = { year: 2026, month: 12, day: 29 };
@@ -1878,12 +2047,12 @@
     function parseTimeTo12Wheel(timeStr) {
       const match = /^(\d{1,2}):(\d{2})$/.exec((timeStr || "").trim());
       if (!match) return { ampm: "오전", hour12: 12, minute: 0 };
-      let h24 = Number(match[1]);
+      const h24 = Math.min(23, Math.max(0, Number(match[1])));
       const min = Math.min(59, Math.max(0, Number(match[2])));
-      if (h24 === 0) return { ampm: "오전", hour12: 12, minute: min };
-      if (h24 === 12) return { ampm: "오후", hour12: 12, minute: min };
-      if (h24 > 12) return { ampm: "오후", hour12: Math.min(12, h24 - 12), minute: min };
-      return { ampm: "오전", hour12: Math.max(1, h24), minute: min };
+      const ampm = h24 >= 12 ? "오후" : "오전";
+      const mod12 = h24 % 12;
+      const hour12 = mod12 === 0 ? 12 : mod12;
+      return { ampm, hour12, minute: min };
     }
 
     function formatWheelTo24Time(st) {
@@ -1946,16 +2115,78 @@
       document.getElementById("timeWheelPopover").classList.remove("open");
     }
 
+    /* 로그인 / 계정 모달 */
+    function openAuthModal() {
+      const u = appState.authUser || {};
+      document.getElementById("recentBadgeGoogle").style.display = u.provider === "Google" ? "inline-block" : "none";
+      document.getElementById("inAuthEmail").value = u.email || "";
+      document.getElementById("btnLogoutInModal").style.display = u.isLoggedIn ? "inline-block" : "none";
+      openModal("authModal");
+    }
+
+    function completeLocalAuthLogin(providerName, emailAddr = "") {
+      const nick = emailAddr
+        ? emailAddr.split("@")[0]
+        : (appState.authUser.nickname || "여행자");
+      const res = commitState((st) => {
+        st.authUser = {
+          id: "user_" + providerName.toLowerCase() + "_" + LOCAL_SESSION_ID,
+          nickname: nick,
+          isLoggedIn: true,
+          provider: providerName,
+          email: emailAddr
+        };
+      });
+      if (res.ok) {
+        closeModal("authModal");
+        renderAllViews();
+        showToast(`✅ ${providerName} 계정으로 로그인되었습니다. 현재 기기 일정이 계정에 연결되었습니다.`);
+      }
+    }
+
+    function handleEmailQuickLogin() {
+      const email = (document.getElementById("inAuthEmail")?.value || "").trim();
+      if (!email || !email.includes("@")) {
+        showToast("⚠️ 올바른 이메일 주소를 입력해 주세요.");
+        return;
+      }
+      completeLocalAuthLogin("Email", email);
+    }
+
+    function logoutLocalAuth() {
+      const res = commitState((st) => {
+        st.authUser.isLoggedIn = false;
+      });
+      if (res.ok) {
+        closeModal("authModal");
+        renderAllViews();
+        showToast("로그아웃되었습니다. 로컬 일정은 기기에 안전하게 유지됩니다.");
+      }
+    }
+
+    function scrollToMySettings() {
+      const anchor = document.getElementById("mySettingsAnchor");
+      if (anchor) anchor.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function toggleMapBottomSheet() {
+      mapSheetCollapsed = !mapSheetCollapsed;
+      const sheet = document.getElementById("mapBottomSheet");
+      const txt = document.getElementById("mapSheetToggleText");
+      if (sheet) sheet.classList.toggle("collapsed", mapSheetCollapsed);
+      if (txt) txt.textContent = mapSheetCollapsed ? "펼치기 ▴" : "접기 ▾";
+    }
+
     function switchMainTab(tab) {
       document.body.setAttribute("data-active-tab", tab);
-      ["explore", "map", "schedule", "qa", "settings"].forEach(k => {
+      ["explore", "map", "schedule", "qa", "my"].forEach(k => {
         const btn = document.getElementById("nav" + k.charAt(0).toUpperCase() + k.slice(1));
         if (btn) btn.classList.toggle("active", k === tab);
       });
       if (tab === "map" && mapAvailable && map && window.google) {
         setTimeout(() => google.maps.event.trigger(map, "resize"), 60);
       }
-      if (tab === "settings") {
+      if (tab === "my") {
         document.getElementById("inNickname").value = appState.authUser.nickname;
         updateStorageText();
       }
@@ -1988,7 +2219,10 @@
     function saveNickname() {
       const nick = document.getElementById("inNickname").value.trim() || "여행자";
       const res = commitState((st) => { st.authUser.nickname = nick; });
-      if (res.ok) showToast("✅ 닉네임이 저장되었습니다.");
+      if (res.ok) {
+        renderAllViews();
+        showToast("✅ 닉네임이 저장되었습니다.");
+      }
     }
 
     function setLanguage(lang) {
@@ -2208,7 +2442,7 @@
         .map(q => ({
           id: q.id,
           kind: "qa",
-          badge: "💬 Q&A 추천",
+          badge: "💬 게시판 추천",
           region: q.region || "간사이",
           city: q.city || "",
           title: q.title,
@@ -2241,7 +2475,7 @@
           : "";
         const actionBtns = it.kind === "shared"
           ? `<button type="button" class="pill-btn primary" onclick="event.stopPropagation(); importSharedFeedTrip('${it.id}')">일정에 담기</button>`
-          : `<button type="button" class="pill-btn soft" onclick="event.stopPropagation(); openQaDetailModal('${it.id}')">Q&A 보기</button>`;
+          : `<button type="button" class="pill-btn soft" onclick="event.stopPropagation(); openQaDetailModal('${it.id}')">게시글 보기</button>`;
         return `
           <div class="feed-card" onclick="${it.kind === 'shared' ? `previewSharedOnMap('${it.id}')` : `openQaDetailModal('${it.id}')`}">
             <div class="feed-top">
@@ -2352,7 +2586,7 @@
         code,
         trip: normalizeTrip(trip),
         createdAt: Date.now(),
-        authorSessionId: LOCAL_SESSION_ID
+        authorSessionId: appState.authUser.id || LOCAL_SESSION_ID
       };
       saveShareRegistry(reg);
 
@@ -2459,7 +2693,7 @@
       showToast("📋 메신저 공유 텍스트를 복사했습니다.");
     }
 
-    // Q&A 커뮤니티 (즉시 반영 + 검색 버튼 연동)
+    // 게시판 (즉시 반영 + 검색 버튼 연동)
     function renderQaBoard() {
       const wrap = document.getElementById("qaListContainer");
       if (!wrap) return;
@@ -2471,7 +2705,7 @@
         return matchReg && matchKw;
       });
       if (list.length === 0) {
-        wrap.innerHTML = `<div class="empty-state">검색 조건에 맞는 Q&A가 없습니다.</div>`;
+        wrap.innerHTML = `<div class="empty-state">검색 조건에 맞는 게시글이 없습니다.</div>`;
         return;
       }
       wrap.innerHTML = list.map(p => `
@@ -2484,14 +2718,14 @@
           <div class="feed-meta">${p.author || "여행자"}</div>
           <div class="feed-actions">
             <button type="button" class="pill-btn" onclick="event.stopPropagation(); likeFeedItem('qa', '${p.id}')">👍 ${p.likes || 0}</button>
-            <button type="button" class="pill-btn soft" onclick="event.stopPropagation(); openQaDetailModal('${p.id}')">답변 보기</button>
+            <button type="button" class="pill-btn soft" onclick="event.stopPropagation(); openQaDetailModal('${p.id}')">내용 보기</button>
           </div>
         </div>
       `).join("");
     }
 
     function openQaModal() {
-      document.getElementById("qaModalTitle").textContent = "💬 새 질문 작성";
+      document.getElementById("qaModalTitle").textContent = "💬 새 게시글 작성";
       document.getElementById("qaModalContent").innerHTML = `
         <form onsubmit="handleCreateQa(event)">
           <div class="form-row">
@@ -2513,11 +2747,11 @@
           </div>
           <div class="form-group">
             <label>제목</label>
-            <input type="text" id="inQaTitle" required placeholder="질문 제목">
+            <input type="text" id="inQaTitle" required placeholder="제목 입력">
           </div>
           <div class="form-group">
             <label>내용</label>
-            <textarea id="inQaBody" class="form-input" required placeholder="궁금한 점을 작성하세요"></textarea>
+            <textarea id="inQaBody" class="form-input" required placeholder="질문이나 후기, 팁을 작성하세요"></textarea>
           </div>
           <label class="checkbox-row">
             <input type="checkbox" id="inQaPromote" checked>
@@ -2549,7 +2783,7 @@
       if (res.ok) {
         closeModal("qaModal");
         renderAllViews();
-        showToast("✅ 질문이 등록되었습니다.");
+        showToast("✅ 게시글이 등록되었습니다.");
       }
     }
 
@@ -2903,6 +3137,47 @@
 
     setTimeout(() => { if (!mapAvailable) handleMapFailure(); }, 5000);
 
+    function renderMyHub() {
+      const u = appState.authUser || { nickname: "여행자", isLoggedIn: false, provider: "" };
+      const titleEl = document.getElementById("myWelcomeTitle");
+      const subEl = document.getElementById("myAccountStatusSub");
+      const authBtn = document.getElementById("btnMyAuthAction");
+      if (titleEl) {
+        const badge = u.isLoggedIn && u.provider ? `<span class="recent-login-badge">${u.provider}</span>` : "";
+        titleEl.innerHTML = `<span>${u.nickname}</span>님 WELCOME${badge}`;
+      }
+      if (subEl) {
+        subEl.textContent = u.isLoggedIn
+          ? `${u.email || u.provider} 계정 연동됨 · 내 여행 및 공유 기록 보호 중`
+          : "비회원 모드 · 현재 기기의 브라우저에 안전하게 저장 중";
+      }
+      if (authBtn) {
+        authBtn.textContent = u.isLoggedIn ? "계정 관리" : "로그인 / 연동";
+      }
+
+      const trips = appState.trips || [];
+      const myPostsCount = (appState.qaPosts || []).length + (appState.sharedTrips || []).filter(x => x.isPublic).length;
+      const tripCntEl = document.getElementById("myStatTripCount");
+      const postCntEl = document.getElementById("myStatPostCount");
+      if (tripCntEl) tripCntEl.textContent = `${trips.length}개`;
+      if (postCntEl) postCntEl.textContent = `${myPostsCount}건`;
+
+      const listEl = document.getElementById("myTripsSummaryList");
+      if (listEl) {
+        listEl.innerHTML = trips.length === 0
+          ? `<div class="feed-meta">등록된 여행이 없습니다.</div>`
+          : trips.map(tr => `
+              <div class="trip-item ${tr.id === appState.activeTripId ? 'active' : ''}" style="margin-bottom:0;" onclick="switchTrip('${tr.id}'); switchMainTab('schedule');">
+                <div>
+                  <div class="trip-item-title">${tr.name}${tr.isPublic ? '<span class="public-badge">공개 추천중</span>' : '<span class="private-badge">비공개</span>'}</div>
+                  <div class="trip-item-sub">${tr.startDate} ~ ${tr.endDate} · 일정 ${tr.items.length}개</div>
+                </div>
+                <span style="font-size:11px; font-weight:800; color:var(--green-deep);">열기 ›</span>
+              </div>
+            `).join("");
+      }
+    }
+
     function renderAllViews() {
       const lang = appState.lang || "ko";
       const t = I18N[lang];
@@ -2945,6 +3220,7 @@
       renderRegionsAndCities();
       renderUnifiedFeed();
       renderQaBoard();
+      renderMyHub();
 
       if (!trip) {
         document.getElementById("headerTripTitle").textContent = "TABILOG";
@@ -2977,6 +3253,13 @@
         ? [...trip.items].sort((a, b) => Number(getItemDayNums(a)[0] || 1) - Number(getItemDayNums(b)[0] || 1))
         : trip.items.filter(x => itemCoversDay(x, currentDayNum));
 
+      const mapSheetTitle = document.getElementById("mapSheetTitle");
+      if (mapSheetTitle) {
+        mapSheetTitle.textContent = currentDayNum === 0
+          ? `📍 전체 저장 장소 (${filtered.length}개)`
+          : `📍 ${currentDayNum}일차 장소 (${filtered.length}개)`;
+      }
+
       if (mapAvailable && map) {
         clearMarkers();
         if (routeLine) { routeLine.setMap(null); routeLine = null; }
@@ -2989,6 +3272,7 @@
 
       if (filtered.length === 0) {
         listEl.innerHTML = `<div class="empty-state">일정이 비어 있습니다. 지도에서 검색해 장소를 담거나 [+ 일정 추가]로 등록해 보세요.</div>`;
+        mapSideEl.innerHTML = `<div class="feed-meta" style="text-align:center; padding:12px;">선택된 일차에 등록된 장소가 없습니다.</div>`;
       }
 
       const bounds = mapAvailable ? new google.maps.LatLngBounds() : null;
@@ -3693,6 +3977,7 @@
 
     function jumpToJapanToday() {
       const trip = getActiveTrip();
+      document.getElementById("headerDateWheelPopover").classList.remove("open");
       if (!trip) return;
       const dayNum = detectJapanTodayDayNum(trip);
       if (dayNum > 0) {
