@@ -2,12 +2,12 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light only">
   <meta name="supported-color-schemes" content="light">
   <title>TABILOG · 타비로그 일본 여행 플래너</title>
-  <link rel="apple-touch-icon" href="icon.png">
-  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20class%3D%22clover-logo%22%20viewBox%3D%220%200%20100%20100%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2233%22%20cy%3D%2233%22%20r%3D%2222%22%20stroke%3D%22%2348A868%22%20stroke-width%3D%228%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2233%22%20cy%3D%2233%22%20r%3D%227%22%20fill%3D%22%2348A868%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2267%22%20cy%3D%2233%22%20r%3D%2222%22%20stroke%3D%22%23218848%22%20stroke-width%3D%228%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2267%22%20cy%3D%2233%22%20r%3D%227%22%20fill%3D%22%23218848%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2233%22%20cy%3D%2267%22%20r%3D%2222%22%20stroke%3D%22%23218848%22%20stroke-width%3D%228%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2233%22%20cy%3D%2267%22%20r%3D%227%22%20fill%3D%22%23218848%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2267%22%20cy%3D%2267%22%20r%3D%2222%22%20stroke%3D%22%2348A868%22%20stroke-width%3D%228%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2267%22%20cy%3D%2267%22%20r%3D%227%22%20fill%3D%22%2348A868%22%2F%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20class%3D%22clover-logo%22%20viewBox%3D%220%200%20100%20100%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2233%22%20cy%3D%2233%22%20r%3D%2222%22%20stroke%3D%22%2348A868%22%20stroke-width%3D%228%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2233%22%20cy%3D%2233%22%20r%3D%227%22%20fill%3D%22%2348A868%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2267%22%20cy%3D%2233%22%20r%3D%2222%22%20stroke%3D%22%23218848%22%20stroke-width%3D%228%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2267%22%20cy%3D%2233%22%20r%3D%227%22%20fill%3D%22%23218848%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2233%22%20cy%3D%2267%22%20r%3D%2222%22%20stroke%3D%22%23218848%22%20stroke-width%3D%228%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2233%22%20cy%3D%2267%22%20r%3D%227%22%20fill%3D%22%23218848%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2267%22%20cy%3D%2267%22%20r%3D%2222%22%20stroke%3D%22%2348A868%22%20stroke-width%3D%228%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2267%22%20cy%3D%2267%22%20r%3D%227%22%20fill%3D%22%2348A868%22%2F%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="TABILOG">
@@ -574,7 +574,12 @@
       background: #FFFFFF !important; color: var(--green-deep) !important; border: none; border-radius: 999px;
       padding: 2px 8px; font-size: 11px; font-weight: 800; cursor: pointer;
     }
-  </style>
+  .main-workspace,.schedule-panel,.schedule-list{min-height:0}.schedule-list{overscroll-behavior:contain}.schedule-card{flex-shrink:0;gap:8px}.card-open{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left;border:0;background:transparent;color:#203c30;padding:4px;cursor:pointer}.card-open strong{font-size:15px}.card-open small,.ledger small{display:block;font-size:12px;color:#56645a;margin-top:4px}.more,.month-head button{background:#f6f5ee;border:0;color:#244b34;border-radius:50%;width:36px;height:36px;font-size:20px}.strip{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#fffdf7;border:0;border-bottom:1px solid #dddcd2;text-align:left;font-size:13px;flex:none}.strip b{margin-left:auto}.strip small{color:#345a42}.strip.over small,.map-mini-budget.over .fx-sub,.map-mini-budget.over strong{color:#a72342!important}.map-mini-budget{cursor:pointer}.leaf{display:block;color:#297b4f;font-size:42px}.empty-state p{margin:.4rem 0 1rem}.tool-chip{min-height:32px}.panel-toolbar{background:#f6f5ee!important}.schedule-list{background:#faf8f0}.bottom-nav{flex-shrink:0}
+#sheet{width:min(430px,calc(100vw - 24px));max-height:82dvh;margin:auto;padding:20px;border:1px solid #dddcd2;background:#fffdf7;color:#243a2c;border-radius:18px;overflow:auto}
+#sheet::backdrop{background:#142c225e}#sheet header,.month-head,.ledger{display:flex;align-items:center;justify-content:space-between;gap:10px}#sheet h2{font-size:19px}#sheet header{margin-bottom:15px}#sheet label{display:block;font-size:14px;font-weight:650;margin:12px 0}#sheet [hidden],[hidden]{display:none!important}#sheet input,#sheet select{display:block;width:100%;padding:12px;border:1px solid #b9c7bc;border-radius:9px;margin-top:6px;font:inherit;background:white}#sheet p{margin:8px 0;overflow-wrap:anywhere}.journal-photo{max-width:100%;max-height:240px;border-radius:10px}.journal-note{white-space:pre-line}.quick-options,.menu-stack{display:flex;gap:8px;flex-wrap:wrap}.quick-options{margin:12px 0}.menu-stack button,.budget-lines button{border:1px solid #d9e1d9;background:white;padding:10px;border-radius:8px}.ledger{width:100%;padding:8px 0;text-align:left}.ledger strong{text-align:right}.budget-lines{border-top:1px solid #ddd;margin-top:14px}.month-head{margin:6px 0 14px}.month-grid{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:3px}.month-grid button{position:relative;background:transparent;border:0;color:#243c2d;border-radius:24px;height:39px;font-size:15px}.month-grid button:disabled,.month-head button:disabled{color:#b8bcb6}.month-grid .picked{background:#236c43;color:white}.month-grid .planned:after{content:"";position:absolute;width:4px;height:4px;border-radius:50%;background:currentColor;bottom:4px;left:calc(50% - 2px)}#calendarBody>small{display:block;text-align:center;margin-top:12px;color:#387948}.month-grid small{padding:4px}.map-bottom-overlay{z-index:4}
+@media(max-width:767px){#sheet{margin:auto auto 0;width:100%;border-radius:20px 20px 0 0;padding-bottom:max(20px,env(safe-area-inset-bottom))}.schedule-panel{overflow:hidden}.panel-toolbar,.strip,.day-tabs-bar{flex-shrink:0}.strip{flex-wrap:wrap}.toolbar-actions{flex-wrap:wrap}}
+
+</style>
 </head>
 <body data-mobile-tab="map">
   <header class="app-header">
@@ -617,20 +622,21 @@
         <p id="mapFallbackDesc" data-i18n="mapErrDesc">지도 연결이 원활하지 않아도 하단 [일정] 탭에서 저장된 장소, 주소, 메모, 예산을 모두 확인하고 수정할 수 있습니다.</p>
       </div>
       <div class="map-bottom-overlay">
-        <div class="map-mini-budget" onclick="switchMobileTab('schedule')">
+        <div class="map-mini-budget" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openBudget()" onclick="openBudget()">
           <span id="mapMiniBudgetLabel">남은 예산</span>
           <strong id="mapMiniRemainText">¥555,000</strong>
           <span class="fx-sub" id="mapMiniRemainFx"></span>
         </div>
-        <button class="fab-add" onclick="openScheduleModal()" data-i18n="btnAdd">+ 일정 / 비용 추가</button>
+        <button class="fab-add" onclick="openQuick()" data-i18n="btnAdd">+ 일정 / 비용 추가</button>
       </div>
     </div>
 
     <!-- 2. 일정 영역 -->
     <section class="schedule-panel">
+      <button id="budgetStrip" class="strip" onclick="openBudget()"></button>
       <div class="panel-toolbar">
-        <button class="tool-chip active" onclick="openScheduleModal()" data-i18n="btnAddShort">+ 일정 추가</button>
-        <div class="toolbar-actions">
+        <button class="tool-chip active" onclick="openQuick()" data-i18n="btnAddShort">+ 일정 추가</button>
+        <button class="tool-chip" onclick="openQuick(true)" data-i18n="expense"></button><div class="toolbar-actions"><button class="tool-chip" id="reorderBtn" onclick="toggleOrder()"></button>
           <button class="tool-chip" id="btnToggleSelectMode" onclick="toggleSelectMode()" data-i18n="btnMultiSelect">선택 이동</button>
           <button class="tool-chip" onclick="openSwapDaysModal()" data-i18n="btnSwapDays">일차 맞바꾸기</button>
         </div>
@@ -646,23 +652,6 @@
 
       <div class="schedule-list" id="scheduleList"></div>
 
-      <div class="budget-footer">
-        <div class="budget-item">
-          <span class="lbl" id="budgetGoalLabel">여행 전체 예산</span>
-          <strong id="targetBudgetText">¥555,000</strong>
-          <span class="fx-sub" id="targetBudgetFx"></span>
-        </div>
-        <div class="budget-item">
-          <span class="lbl" data-i18n="budgetSpent">예상 지출</span>
-          <strong id="spentBudgetText">¥0</strong>
-          <span class="fx-sub" id="spentBudgetFx"></span>
-        </div>
-        <div class="budget-item remain" id="remainBox">
-          <span class="lbl" data-i18n="budgetRemain">남은 예산</span>
-          <strong id="remainBudgetText">¥555,000</strong>
-          <span class="fx-sub" id="remainBudgetFx"></span>
-        </div>
-      </div>
     </section>
 
     <!-- 3. 설정 & 정산 요약 영역 -->
@@ -717,7 +706,7 @@
         <p style="font-size:11.5px; font-weight:700; color:var(--green-deep); margin-bottom:10px;" data-i18n="localDeviceBadge">
           📱 현재 기기의 브라우저에 저장됩니다
         </p>
-        <div class="settings-grid">
+        <div class="settings-grid"><button class="setting-btn" onclick="notionCSV()">Notion CSV ↓</button>
           <button class="setting-btn primary" onclick="exportBackupFile()">
             <span>📦</span>
             <span data-i18n="btnExportFile">백업 내보내기</span>
@@ -797,7 +786,7 @@
           </div>
           <div class="form-group">
             <label data-i18n="lblCost">예상 비용 (엔)</label>
-            <input type="number" id="inCost" value="0" min="0">
+            <input type="number" id="inCost" min="0">
           </div>
         </div>
 
@@ -847,7 +836,7 @@
         </div>
         <div class="form-group">
           <label data-i18n="lblTotalTripBudget">여행 전체 예산 (엔)</label>
-          <input type="number" id="newTripTotalBudget" value="555000" min="0" required>
+          <input type="number" id="newTripTotalBudget" min="0">
         </div>
         <button type="submit" class="btn-submit" id="tripSubmitBtn" data-i18n="btnCreateTrip">새 여행 생성하기</button>
       </form>
@@ -858,16 +847,11 @@
   <div class="modal-overlay" id="calendarModal">
     <div class="modal-card">
       <div class="modal-header">
-        <h2 data-i18n="modalCalTitle">날짜로 일차 이동</h2>
+        <h2 data-i18n="calendarTitle">날짜로 일차 이동</h2>
         <button class="btn-close" onclick="closeModal('calendarModal')">✕</button>
       </div>
-      <div class="form-group">
-        <label data-i18n="lblPickDate">여행 기간 중 날짜 선택</label>
-        <input type="date" id="calDateInput" onchange="handlePickCalendarDate(this.value)">
-      </div>
-      <div id="calQuickList" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;"></div>
-    </div>
-  </div>
+      <div id="calendarBody"></div></div></div>
+  <dialog id="sheet"><header><h2 id="sheetTitle"></h2><button class="btn-close" onclick="sheet.close()" aria-label="Close">×</button></header><div id="sheetContent"></div></dialog>
 
   <!-- 4. 두 일차 맞바꾸기 모달 -->
   <div class="modal-overlay" id="swapModal">
@@ -1207,9 +1191,9 @@
       const endDate = tr.endDate || def.endDate;
       const days = getTripDaysCount({ startDate, endDate });
       // 기존 여행 데이터 마이그레이션: totalBudget이 없고 dailyBudget만 있으면 dailyBudget * 여행 일수를 totalBudget으로 이전
-      const migratedTotalBudget = typeof tr.totalBudget === "number"
-        ? tr.totalBudget
-        : (typeof tr.dailyBudget === "number" ? Math.round(tr.dailyBudget * days) : 555000);
+      const migratedTotalBudget = Object.hasOwn(tr, "totalBudget")
+        ? optionalAmount(tr.totalBudget)
+        : (typeof tr.dailyBudget === "number" ? Math.round(tr.dailyBudget * days) : null);
       return {
         id: tr.id || ("trip_" + idx),
         name: tr.name || def.name,
@@ -1234,7 +1218,7 @@
         lng: typeof it.lng === "number" ? it.lng : null,
         type: it.type || "여행",
         status: it.booked ? "예약 완료" : (it.status || "계획 중"),
-        cost: Number(it.cost || 0),
+        cost: optionalAmount(it.cost),
         booked: Boolean(it.booked),
         note: it.note || "",
         photo: it.photo || ""
@@ -1473,10 +1457,7 @@
 
     function formatNoteWithLinks(noteText, lang) {
       if (!noteText) return "";
-      const escaped = noteText
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
+      const escaped = escapeText(noteText);
       return escaped.replace(/(https?:\/\/[^\s]+)/g, (url) => {
         return `<a href="${url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">🔗 ${I18N[lang].openLinkText}</a>`;
       });
@@ -1616,6 +1597,7 @@
     function setLanguage(lang) {
       const res = commitState((st) => { st.lang = lang; });
       if (res.ok) {
+        document.documentElement.lang=lang;
         renderUI();
         if (activeMobileTab === "settings") {
           syncCurrencySettingsUI();
@@ -1625,10 +1607,12 @@
     }
 
     function selectDay(dayNum) {
+      mapPick++; infoWindow?.close(); orderMode=false;
       currentDayNum = dayNum;
       selectedId = null;
       selectedBulkIds.clear();
       renderUI();
+      document.querySelector(".day-tab.active")?.scrollIntoView({block:"nearest",inline:"nearest"});
     }
 
     window.initMap = async function initMap() {
@@ -1670,14 +1654,15 @@
           const lat = e.latLng.lat();
           const lng = e.latLng.lng();
 
+          const epoch = ++mapPick;
           const buildAddControlHtml = (pName, pAddr, placeId, pLat, pLng) => {
-            const safeName = encodeURIComponent(pName);
-            const safeAddr = encodeURIComponent(pAddr);
+            const safeName = encodeURIComponent(pName).replaceAll("'", "%27");
+            const safeAddr = encodeURIComponent(pAddr).replaceAll("'", "%27");
             const safePid = encodeURIComponent(placeId || "");
             const totalDays = getTripDaysCount(trip);
 
             if (currentDayNum > 0) {
-              return `<button class="iw-btn" onclick="openAddModalFromMap('${safeName}','${safeAddr}','${safePid}',${pLat},${pLng},${currentDayNum})">${t.addPlaceToDayBtn(currentDayNum)}</button>`;
+              return `<button class="iw-btn" onclick="savePick(${epoch},'${safeName}','${safeAddr}','${safePid}',${pLat},${pLng},${currentDayNum})">${t.addPlaceToDayBtn(currentDayNum)}</button>`;
             }
             let opts = "";
             for (let i = 1; i <= totalDays; i++) {
@@ -1685,19 +1670,20 @@
             }
             return `
               <select id="iwTargetDaySelect" class="iw-day-select">${opts}</select>
-              <button class="iw-btn" onclick="openAddModalFromMap('${safeName}','${safeAddr}','${safePid}',${pLat},${pLng}, Number(document.getElementById('iwTargetDaySelect').value))">${t.addPlaceAllBtn}</button>
+              <button class="iw-btn" onclick="savePick(${epoch},'${safeName}','${safeAddr}','${safePid}',${pLat},${pLng}, Number(document.getElementById('iwTargetDaySelect').value))">${t.addPlaceAllBtn}</button>
             `;
           };
 
           if (e.placeId) {
             e.stop();
             const openPoiCard = (pName, pAddr, pLat, pLng, gUrl) => {
+              if(epoch!==mapPick || trip.id!==getActiveTrip()?.id) return;
               infoWindow.setPosition({ lat: pLat, lng: pLng });
               infoWindow.setContent(`
                 <div class="iw-box">
                   <span class="iw-tag">📍 POI</span>
-                  <div class="iw-title">${pName}</div>
-                  <div class="iw-desc">${pAddr}</div>
+                  <div class="iw-title">${escapeText(pName)}</div>
+                  <div class="iw-desc">${escapeText(pAddr)}</div>
                   ${buildAddControlHtml(pName, pAddr, e.placeId, pLat, pLng)}
                   <div class="iw-btn-row" style="margin-top:5px;">
                     <a href="${gUrl}" target="_blank" class="iw-btn secondary">${t.gmapBtn}</a>
@@ -1732,8 +1718,9 @@
             }
           } else {
             const showEmptyPointCard = (addr) => {
+              if(epoch!==mapPick || trip.id!==getActiveTrip()?.id) return;
               const gUrl = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
-              const safeAddr = encodeURIComponent(addr);
+              const safeAddr = encodeURIComponent(addr).replaceAll("'", "%27");
               const totalDays = getTripDaysCount(trip);
               let daySelector = "";
               if (currentDayNum === 0) {
@@ -1749,9 +1736,9 @@
                 <div class="iw-box">
                   <span class="iw-tag">📌 ${lat.toFixed(4)}, ${lng.toFixed(4)}</span>
                   <div class="iw-title">${t.addEmptyPinBtn}</div>
-                  <div class="iw-desc">${addr}</div>
+                  <div class="iw-desc">${escapeText(addr)}</div>
                   ${daySelector}
-                  <button class="iw-btn" onclick="openAddModalFromMap('','${safeAddr}','',${lat},${lng},${targetArg})">${t.addEmptyPinBtn}</button>
+                  <button class="iw-btn" onclick="savePick(${epoch},'','${safeAddr}','',${lat},${lng},${targetArg})">${t.addEmptyPinBtn}</button>
                   <div class="iw-btn-row" style="margin-top:5px;">
                     <a href="${gUrl}" target="_blank" class="iw-btn secondary">${t.gmapBtn}</a>
                   </div>
@@ -1819,9 +1806,8 @@
         document.getElementById("dayTabsBar").innerHTML = "";
         document.getElementById("scheduleList").innerHTML = `<div class="empty-state">${t.emptyMsg}</div>`;
         document.getElementById("navScheduleCount").textContent = "0";
-        document.getElementById("targetBudgetText").textContent = "¥0";
-        document.getElementById("spentBudgetText").textContent = "¥0";
-        document.getElementById("remainBudgetText").textContent = "¥0";
+        document.getElementById("budgetStrip").textContent = "";
+        for (const id of ["mapMiniBudgetLabel","mapMiniRemainText","mapMiniRemainFx"]) byId(id).textContent="";
         if (mapAvailable && map) {
           clearAllMapMarkers();
           if (routeLine) { routeLine.setMap(null); routeLine = null; }
@@ -1900,24 +1886,7 @@
           const currentPinNum = pinOrder;
           const isSel = selectedId === item.id;
 
-          const openPinDetail = (anchorObj) => {
-            selectedId = item.id;
-            infoWindow.setContent(`
-              <div class="iw-box">
-                ${item.photo ? `<img src="${item.photo}" class="iw-photo">` : ""}
-                <span class="iw-tag">${t.dayLabel(item.dayNum, dateStr)} · ${t.types[item.type] || item.type}${item.booked ? ` · ${t.bookedTag}` : ""}</span>
-                <div class="iw-title">${currentPinNum}. ${item.title}</div>
-                <div class="iw-desc">📍 ${item.place}<br>${item.address ? `${item.address}<br>` : ""}${item.time ? `⏰ ${item.time} · ` : ""}¥${itemCost.toLocaleString()}${item.note ? `<br>📝 ${formatNoteWithLinks(item.note, lang)}` : ""}</div>
-                <div class="iw-btn-row">
-                  <button class="iw-btn secondary" onclick="openScheduleModal(${item.id})">${t.editBtn}</button>
-                  <a href="${gmapLink}" target="_blank" class="iw-btn">${t.gmapBtn}</a>
-                </div>
-              </div>
-            `);
-            infoWindow.open({ map, anchor: anchorObj });
-            highlightSelectedCard();
-          };
-
+          const openPinDetail = () => itemDetail(item.id);
           if (window._AdvancedMarkerElement) {
             const pinEl = document.createElement("div");
             pinEl.className = `tabilog-pin ${isSel ? "selected" : ""}`;
@@ -1949,58 +1918,7 @@
           }
         }
 
-        const isSel = selectedId === item.id;
-        const badgeHtml = hasPin
-          ? `<div class="order-badge">${pinOrder}</div>`
-          : `<div class="order-badge no-pin">¥</div>`;
-        const thumbHtml = item.photo ? `<img src="${item.photo}" class="card-thumb">` : "";
-        const bookedBadgeHtml = item.booked ? `<span class="booked-badge">${t.bookedTag}</span>` : "";
-        const subPlace = hasPin ? item.place : t.noPlaceTag;
-        const fxCostStr = itemCost > 0 ? formatConvertedCurrency(itemCost, lang) : "";
-        const costDisplayHtml = fxCostStr
-          ? `¥${itemCost.toLocaleString()} <span class="card-cost-inline-fx">· ${fxCostStr}</span>`
-          : `¥${itemCost.toLocaleString()}`;
-        const noteHtml = item.note ? `<div class="card-note-line">📝 ${formatNoteWithLinks(item.note, lang)}</div>` : "";
-
-        const dragHandleHtml = (!isSelectMode && currentDayNum !== 0)
-          ? `<span class="drag-handle" draggable="true" ondragstart="handleDragStart(event, ${item.id})" ontouchstart="handleTouchDragStart(event, ${item.id})" ontouchmove="handleTouchDragMove(event)" ontouchend="handleTouchDragEnd(event)" onclick="event.stopPropagation()">⋮⋮</span>`
-          : "";
-        const bulkCheckHtml = isSelectMode
-          ? `<input type="checkbox" class="bulk-check" ${selectedBulkIds.has(item.id) ? "checked" : ""} onclick="event.stopPropagation(); toggleBulkItem(${item.id})">`
-          : "";
-
-        listEl.insertAdjacentHTML("beforeend", `
-          <div class="schedule-card ${isSel ? 'selected' : ''}" data-id="${item.id}"
-               ondragover="handleDragOver(event)" ondrop="handleDrop(event, ${item.id})"
-               onclick="focusScheduleItem(${item.id})">
-            <div class="card-left">
-              ${dragHandleHtml}
-              ${bulkCheckHtml}
-              ${badgeHtml}
-              ${thumbHtml}
-              <div class="card-info">
-                <div class="card-title-row">
-                  <div class="card-title">${item.title}</div>
-                  ${bookedBadgeHtml}
-                </div>
-                <div class="card-sub">${t.dayLabel(item.dayNum, dateStr)}${item.time ? ` · ${item.time}` : ""} · ${subPlace}</div>
-                ${item.address ? `<div class="card-addr">${item.address}</div>` : ""}
-                ${noteHtml}
-              </div>
-            </div>
-            <div class="card-actions" onclick="event.stopPropagation()">
-              <div class="card-cost-wrap">
-                <div class="card-cost">${costDisplayHtml}</div>
-              </div>
-              <div class="mini-btns">
-                ${currentDayNum !== 0 ? `<button class="mini-btn" onclick="moveSchedule(${item.id}, -1)">↑</button><button class="mini-btn" onclick="moveSchedule(${item.id}, 1)">↓</button>` : ""}
-                <button class="mini-btn" onclick="openMoveSingleDayDialog(${item.id})">${t.moveToDayBtn}</button>
-                <button class="mini-btn" onclick="openScheduleModal(${item.id})">${t.editBtn}</button>
-                <button class="mini-btn del" onclick="confirmDeleteSchedule(${item.id})">${t.delBtn}</button>
-              </div>
-            </div>
-          </div>
-        `);
+        drawCard(listEl,item,hasPin ? pinOrder : null);
       });
 
       if (mapAvailable && map) {
@@ -2023,32 +1941,17 @@
         }
       }
 
-      // 선택된 탭에 맞춰 예산 제목 및 금액 계산
-      const targetBudget = currentDayNum === 0
-        ? Math.max(0, Math.round(Number(trip.totalBudget || 0)))
-        : getDayTargetBudget(trip, currentDayNum);
-      const remain = targetBudget - totalSpent;
-
-      document.getElementById("budgetGoalLabel").textContent = currentDayNum === 0
-        ? t.totalGoalLabel
-        : t.dayGoalLabel(currentDayNum);
-      document.getElementById("targetBudgetText").textContent = `¥${targetBudget.toLocaleString()}`;
-      document.getElementById("spentBudgetText").textContent = `¥${totalSpent.toLocaleString()}`;
-      document.getElementById("remainBudgetText").textContent = `¥${remain.toLocaleString()}`;
-      document.getElementById("remainBox").className = remain < 0 ? "budget-item over" : "budget-item remain";
-
-      document.getElementById("targetBudgetFx").textContent = formatConvertedCurrency(targetBudget, lang);
-      document.getElementById("spentBudgetFx").textContent = formatConvertedCurrency(totalSpent, lang);
-      document.getElementById("remainBudgetFx").textContent = formatConvertedCurrency(remain, lang);
-
-      // 지도 탭 플로팅 미니 예산 카드 동기화
-      document.getElementById("mapMiniBudgetLabel").textContent = currentDayNum === 0
-        ? `${t.allDays} · ${t.budgetRemain}`
-        : `${t.dayLabel(currentDayNum, "")} · ${t.budgetRemain}`;
-      document.getElementById("mapMiniRemainText").textContent = `¥${remain.toLocaleString()}`;
-      document.getElementById("mapMiniRemainText").style.color = remain < 0 ? "var(--danger)" : "var(--green-deep)";
-      document.getElementById("mapMiniRemainFx").textContent = formatConvertedCurrency(remain, lang);
-
+      drawBudget();
+      const orderButton = byId("reorderBtn");
+      orderButton.hidden = !currentDayNum;
+      orderButton.textContent = orderMode ? word("done") : word("order");
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="empty-state"><span class="leaf">☘</span><p></p><button class="tool-chip"></button></div>';
+        listEl.querySelector("p").textContent = word("emptyTrip");
+        const first = listEl.querySelector("button");
+        first.textContent = word("first");
+        first.onclick = () => switchMobileTab("map");
+      }
       if (activeMobileTab === "settings") {
         renderCategoryReport();
       }
@@ -2290,38 +2193,6 @@
       }
     }
 
-    function openCalendarModal() {
-      const lang = appState.lang || "ko";
-      const t = I18N[lang];
-      const trip = getActiveTrip();
-      if (!trip) return;
-      const input = document.getElementById("calDateInput");
-      input.min = trip.startDate;
-      input.max = trip.endDate;
-      input.value = currentDayNum > 0 ? getIsoDateForDay(trip, currentDayNum) : trip.startDate;
-
-      const quick = document.getElementById("calQuickList");
-      const totalDays = getTripDaysCount(trip);
-      quick.innerHTML = "";
-      for (let i = 1; i <= totalDays; i++) {
-        const hasPlan = trip.items.some(x => Number(x.dayNum) === i);
-        quick.insertAdjacentHTML("beforeend", `<button type="button" class="tool-chip ${hasPlan ? 'active' : ''}" onclick="selectDay(${i}); closeModal('calendarModal'); if(activeMobileTab==='settings') switchMobileTab('map');">${t.dayLabel(i, getFormattedDateForDay(trip, i, lang))}</button>`);
-      }
-      openModal("calendarModal");
-    }
-
-    function handlePickCalendarDate(isoStr) {
-      const trip = getActiveTrip();
-      if (!trip || !isoStr) return;
-      if (isoStr < trip.startDate || isoStr > trip.endDate) return;
-      const s = new Date(trip.startDate + "T00:00:00");
-      const target = new Date(isoStr + "T00:00:00");
-      const dayNum = Math.floor((target - s) / (1000 * 60 * 60 * 24)) + 1;
-      selectDay(dayNum);
-      if (activeMobileTab === "settings") switchMobileTab("map");
-      closeModal("calendarModal");
-    }
-
     function openModal(id) { document.getElementById(id).classList.add("open"); }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
@@ -2385,7 +2256,7 @@
         document.getElementById("inDay").value = String(item.dayNum);
         document.getElementById("inType").value = item.type;
         document.getElementById("inTime").value = item.time || "";
-        document.getElementById("inCost").value = item.cost || 0;
+        document.getElementById("inCost").value = item.cost ?? "";
         document.getElementById("inBooked").checked = Boolean(item.booked);
         document.getElementById("inNote").value = item.note || "";
         compressedPhotoData = item.photo || "";
@@ -2423,17 +2294,6 @@
       openModal("scheduleModal");
     }
 
-    function openAddModalFromMap(encName, encAddr, encPid, lat, lng, targetDay) {
-      openScheduleModal(null, {
-        place: decodeURIComponent(encName),
-        address: decodeURIComponent(encAddr),
-        placeId: decodeURIComponent(encPid),
-        lat: Number(lat),
-        lng: Number(lng),
-        targetDay: Number(targetDay) || 1
-      });
-    }
-
     async function verifyPlaceLocation() {
       const lang = appState.lang || "ko";
       const t = I18N[lang];
@@ -2459,7 +2319,7 @@
             window._placeCandidates.map((c, idx) =>
               `<div class="candidate-item" onclick="selectPlaceCandidate(${idx})">
                 <span class="candidate-name">📍 ${c.place}</span>
-                <span class="candidate-addr">${c.address}</span>
+                <span class="candidate-addr">${escapeText(c.address)}</span>
               </div>`
             ).join("");
         }
@@ -2514,7 +2374,7 @@
     function showVerifiedLocationBox(loc) {
       const t = I18N[appState.lang || "ko"];
       const box = document.getElementById("verifyBox");
-      box.innerHTML = `<strong>✅ ${t.verifyFound}</strong><div>${loc.place} · ${loc.address} (${loc.lat.toFixed(5)}, ${loc.lng.toFixed(5)})</div>`;
+      box.innerHTML = `<strong>✅ ${t.verifyFound}</strong><div>${escapeText(loc.place)} · ${loc.address} (${loc.lat.toFixed(5)}, ${loc.lng.toFixed(5)})</div>`;
       box.classList.add("show");
       if (mapAvailable && map) {
         map.panTo({ lat: loc.lat, lng: loc.lng });
@@ -2555,7 +2415,7 @@
       const dayNum = Number(document.getElementById("inDay").value);
       const type = document.getElementById("inType").value;
       const time = document.getElementById("inTime").value.trim();
-      const cost = Number(document.getElementById("inCost").value || 0);
+      const cost = optionalAmount(document.getElementById("inCost").value);
       const booked = document.getElementById("inBooked").checked;
       const note = document.getElementById("inNote").value.trim();
 
@@ -2568,6 +2428,7 @@
       const finalPlaceName = noPlace ? "" : (placeInput || verifiedLocation.place || t.customPinDefault);
 
       const attemptSave = (allowPhotoDrop) => {
+        const trip = getActiveTrip();
         let savedItemRef = null;
         const res = commitState(() => {
           if (editId) {
@@ -2621,7 +2482,7 @@
         if (res.ok) {
           closeModal("scheduleModal");
           renderUI();
-          showToast(res.photoDropped ? t.msgSavedNoPhoto : t.msgSaved);
+          showToast(allowPhotoDrop ? t.msgSavedNoPhoto : t.msgSaved);
         } else {
           openCustomDialog({
             title: t.msgQuotaErrorTitle,
@@ -2689,7 +2550,7 @@
       document.getElementById("editTripId").value = "";
       document.getElementById("tripFormTitleLabel").textContent = t.lblNewTripName;
       document.getElementById("tripSubmitBtn").textContent = t.btnCreateTrip;
-      document.getElementById("newTripTotalBudget").value = "300000";
+      document.getElementById("newTripTotalBudget").value = "";
 
       const container = document.getElementById("tripListContainer");
       container.innerHTML = appState.trips.map(tr => {
@@ -2699,8 +2560,8 @@
         return `
           <div class="trip-item ${isAct ? 'active' : ''}" onclick="switchTrip('${tr.id}')">
             <div class="trip-item-info">
-              <div class="trip-item-title">${isAct ? '✓ ' : ''}${tr.name}</div>
-              <div class="trip-item-sub">${tr.startDate} ~ ${tr.endDate} (${days}일 · ${tr.items.length}건 · ¥${spent.toLocaleString()} / ¥${Number(tr.totalBudget || 0).toLocaleString()})</div>
+              <div class="trip-item-title">${isAct ? '✓ ' : ''}${escapeText(tr.name)}</div>
+              <div class="trip-item-sub">${tr.startDate} ~ ${tr.endDate} (${days}일 · ${tr.items.length}건 · ¥${spent.toLocaleString()}${tr.totalBudget==null ? "" : " / "+money(tr.totalBudget)})</div>
             </div>
             <div class="trip-more-wrap" onclick="event.stopPropagation()">
               <button type="button" class="trip-more-btn" onclick="toggleTripMenu(event, '${tr.id}')">⋯</button>
@@ -2729,6 +2590,7 @@
     });
 
     function switchTrip(tripId) {
+      mapPick++;infoWindow?.close();orderMode=false;
       const res = commitState((st) => { st.activeTripId = tripId; });
       if (!res.ok) return;
       currentDayNum = 0;
@@ -2811,7 +2673,7 @@
       const name = document.getElementById("newTripName").value.trim();
       const startDate = document.getElementById("newTripStart").value;
       const endDate = document.getElementById("newTripEnd").value;
-      const totalBudget = Math.max(0, Math.round(Number(document.getElementById("newTripTotalBudget").value || 0)));
+      const totalBudget = optionalAmount(document.getElementById("newTripTotalBudget").value);
 
       if (new Date(endDate) < new Date(startDate)) {
         alert(t.msgDateErr);
@@ -3031,6 +2893,205 @@
         if (!allowUndo) lastUndoSnapshot = null;
       }, allowUndo ? 5000 : 3000);
     }
+
+    const byId = id => document.getElementById(id);
+const words = {
+  attach:["일정에 담기","Add to itinerary","予定に追加"],
+  detail:["자세히 입력","Add details","詳細を入力"],
+  expense:["비용만 추가","Add expense","費用のみ追加"],
+  what:["어디에 가거나 무엇을 할까요?","Where to, or what’s the plan?","どこで何をしますか？"],
+  why:["어디에 쓸 돈인가요?","What is this expense for?","何に使う費用ですか？"],
+  how:["얼마인가요?","How much?","金額はいくらですか？"],
+  free:["무료","Free","無料"], order:["순서 편집","Reorder","順番を編集"], done:["완료","Done","完了"],
+  first:["지도에서 첫 장소 찾기","Find a place on the map","地図で場所を探す"],
+  emptyTrip:["이번 여행, 어디부터 가볼까?","Where shall we go first?","どこから旅を始めよう？"],
+  calendarTitle:["여행 달력","Trip calendar","旅のカレンダー"], planned:["일정 있음","Has plans","予定あり"],
+  over:["초과","over budget","超過"],left:["남음","left","残り"],
+  totalLeft:["여행 전체 남은 예산","Remaining trip budget","旅全体の残り予算"],
+  missing:["비용 미입력","Cost not entered","費用未入力"],setBudget:["예산 설정","Set budget","予算設定"],
+  savedDay:["일차에 담았어요","Added to day","日目に追加しました"],
+  failed:["저장하지 못했어요. 다시 시도해 주세요.","Could not save. Please retry.","保存できませんでした。もう一度お試しください。"],
+  budget:["예산 상세","Budget details","予算の内訳"],more:["일정 메뉴","Plan options","予定メニュー"],
+  placeName:["장소 이름","Place name","場所の名前"],notBooked:["예약 미표시","Not marked as booked","予約未設定"],
+  time:["시간","Time","時刻"],cost:["예상 비용","Estimated cost","予想費用"],memo:["메모","Note","メモ"]
+};
+for (const [index,lang] of ["ko","en","ja"].entries()) {
+  for (const [key,labels] of Object.entries(words)) I18N[lang][key]=labels[index];
+}
+I18N.ko.addPlaceToDayBtn = day => day+"일차에 담기";
+I18N.ko.addPlaceAllBtn = "일정에 담기";
+I18N.ko.btnAdd = "+ 일정 추가";
+const word = key => I18N[appState.lang][key];
+const dayName = n => word("dayLabel")(n,"");
+const money = value => "¥"+Number(value).toLocaleString("en-US");
+function optionalAmount(value) { return value == null || value === "" ? null : Number(value); }
+function escapeText(value) {
+  return String(value ?? "").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+I18N.ko.lblNoPlace="장소 없이 저장"; I18N.en.lblNoPlace="Save without a location"; I18N.ja.lblNoPlace="場所を指定しない";
+let orderMode=false, mapPick=0, calendarMonth="";
+const sheet = byId("sheet");
+function showSheet(title,body) {
+  byId("sheetTitle").textContent=title;
+  byId("sheetContent").innerHTML=body;
+  if (!sheet.open) sheet.showModal();
+}
+function editItem(id){ if(sheet.open) sheet.close(); openScheduleModal(id); }
+function amountText(item){ return item.cost == null ? "" : item.cost===0 ? word("free") : money(item.cost); }
+function dayOptions(trip){
+  return Array.from({length:getTripDaysCount(trip)},(_,i)=>'<option value="'+(i+1)+'">'+word("dayLabel")(i+1,getFormattedDateForDay(trip,i+1,appState.lang))+'</option>').join("");
+}
+function saveQuick(fields, day){
+  const trip=getActiveTrip();
+  let id=Date.now();while(trip.items.some(i=>i.id===id)) id++;
+  const item=normalizeItem({...fields,dayNum:day,id});
+  const result=commitState(()=>getActiveTrip().items.push(item));
+  if (!result.ok){ if(sheet.open){let error=sheet.querySelector("[role=alert]"); if(!error){error=document.createElement("p");error.setAttribute("role","alert");byId("sheetContent").append(error)}error.textContent=word("failed")}else showToast(word("failed"));return false; }
+  if(sheet.open) sheet.close();
+  selectDay(day);
+  const msg = appState.lang==="en" ? word("savedDay")+" "+day : day+word("savedDay");
+  showToast(msg);
+  const action=document.createElement("button");
+  action.className="toast-undo-btn";action.textContent=word("detail");action.onclick=()=>editItem(item.id);
+  byId("toastMsg").append(" ",action);
+  return true;
+}
+function savePick(epoch, name,addr,pid,lat,lng,day){
+  if(epoch!==mapPick)return;
+  const place={place:decodeURIComponent(name),address:decodeURIComponent(addr),placeId:decodeURIComponent(pid),lat,lng,noPlace:false};
+  if(!place.place){ infoWindow?.close();mapPick++;openQuick(false,place,day);return; }
+  if(saveQuick({...place,title:place.place},day)){mapPick++;infoWindow?.close();}
+}
+function openQuick(expense=false, location=null, day=currentDayNum){
+  const trip=getActiveTrip();
+  if(!trip){openTripModal();return;}
+  const label=expense?word("why"):location?word("placeName"):word("what");
+  const controls=[["time","time"],["cost","number"],["memo","text"]];
+  const dayField=day?'<p>'+word("dayLabel")(day,getFormattedDateForDay(trip,day,appState.lang))+'</p>':'<label>'+word("lblDay")+'<select id="quickDay">'+dayOptions(trip)+'</select></label>';
+  showSheet(expense?word("expense"):word("attach"),'<form id="quickForm">'+dayField+
+    '<label>'+label+'<input id="quickTitle" required autocomplete="off"></label>'+
+    (expense?'<label>'+word("how")+' (JPY)<input id="quickCost" required type="number" min="0" step="1"></label>':
+    '<div class="quick-options">'+controls.map(([k])=>'<button type="button" class="tool-chip" data-field="'+k+'">+ '+word(k)+'</button>').join("")+'</div>'+
+    controls.map(([k,type])=>'<label hidden data-group="'+k+'">'+word(k)+(k==="cost"?' (JPY)':'')+'<input id="q_'+k+'" type="'+type+'" '+(k==="cost"?'min="0" step="1"':'')+'></label>').join(""))+
+    '<button class="btn-submit">'+(expense?word("expense"):word("attach"))+'</button></form>');
+  const form=byId("quickForm");
+  form.querySelectorAll("[data-field]").forEach(b=>b.onclick=()=>{
+    const k=b.dataset.field;form.querySelector('[data-group="'+k+'"]').hidden=false;b.hidden=true;byId("q_"+k).focus();
+  });
+  form.onsubmit=e=>{
+    e.preventDefault(); const title=byId("quickTitle").value.trim();
+    if(!title){byId("quickTitle").focus();return;}
+    saveQuick({title,noPlace:!location,...location,place:location?title:"",cost:optionalAmount((byId("quickCost")||byId("q_cost"))?.value),
+      time:byId("q_time")?.value||"",note:byId("q_memo")?.value||""},day||Number(byId("quickDay").value));
+  };
+  byId("quickTitle").focus();
+}
+function toggleOrder(){orderMode=!orderMode;renderUI();}
+function drawCard(list,item,num){
+  const id=Number(item.id), title=item.place||item.title;
+  const secondary=[currentDayNum?null:dayName(item.dayNum),item.time,item.place && item.title!==item.place?item.title:null,amountText(item),
+    item.cost>0?formatConvertedCurrency(item.cost,appState.lang):null].filter(Boolean);
+  const edit=orderMode && currentDayNum && !isSelectMode;
+  const row=document.createElement("div");row.className="schedule-card";row.dataset.id=id;
+  row.ondragover=handleDragOver;row.ondrop=e=>handleDrop(e,id);
+  row.innerHTML=(edit?'<span class="drag-handle" draggable="true" ondragstart="handleDragStart(event,'+id+')" ontouchstart="handleTouchDragStart(event,'+id+')" ontouchmove="handleTouchDragMove(event)" ontouchend="handleTouchDragEnd(event)">⋮⋮</span>':'')+
+    (isSelectMode?'<input type="checkbox" '+(selectedBulkIds.has(id)?'checked':'')+' onchange="toggleBulkItem('+id+')">':'')+
+    '<button class="card-open"><span class="order-badge">'+(num||'·')+'</span><span><strong>'+escapeText(title)+'</strong><small>'+escapeText(secondary.join(" · "))+'</small></span></button>'+
+    (edit?'<button class="mini-btn" onclick="moveSchedule('+id+',-1)">↑</button><button class="mini-btn" onclick="moveSchedule('+id+',1)">↓</button>':'')+
+    '<button class="more" aria-label="'+word("more")+'">⋯</button>';
+  row.querySelector(".card-open").onclick=()=>isSelectMode?toggleBulkItem(id):itemDetail(id);
+  row.querySelector(".more").onclick=()=>itemMenu(item);
+  list.append(row);
+}
+function itemMenu(item){
+  showSheet(item.title,'<div class="menu-stack"></div>');
+  const parent=sheet.querySelector(".menu-stack");
+  for(const [label,fn] of [["editBtn",openScheduleModal],["moveToDayBtn",openMoveSingleDayDialog],["delBtn",confirmDeleteSchedule]]){
+    const b=document.createElement("button");b.textContent=word(label);b.onclick=()=>{sheet.close();fn(item.id)};parent.append(b);
+  }
+}
+function itemDetail(id){
+  const item=getActiveTrip().items.find(x=>x.id===id); if(!item)return;
+  const text=[word("dayLabel")(item.dayNum,getFormattedDateForDay(getActiveTrip(),item.dayNum,appState.lang)),item.time,item.place,item.address,amountText(item),item.booked?word("bookedTag"):word("notBooked")];
+  showSheet(item.title,text.filter(Boolean).map(x=>'<p>'+escapeText(x)+'</p>').join("")+
+    (item.photo?'<img class="journal-photo" src="'+escapeText(item.photo)+'" alt="">':'')+
+    (item.note?'<p class="journal-note">'+formatNoteWithLinks(item.note,appState.lang)+'</p>':'')+
+    (item.lat!=null&&!item.noPlace?'<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+Number(item.lat)+','+Number(item.lng)+(item.placeId?'&destination_place_id='+encodeURIComponent(item.placeId):'')+'">'+word("gmapBtn")+'</a>':'')+
+    '<button class="btn-submit" onclick="editItem('+Number(id)+')">'+word("editBtn")+'</button>');
+}
+function budgetView(){
+  const trip=getActiveTrip(),day=currentDayNum;
+  const items=trip.items.filter(i=>!day||i.dayNum===day);
+  const spent=items.reduce((sum,i)=>sum+(i.cost??0),0);
+  const target=trip.totalBudget==null?null:day?getDayTargetBudget(trip,day):trip.totalBudget;
+  const left=target==null?null:target-spent;
+  const balance=left==null?word("setBudget"):money(Math.abs(left))+" "+word(left<0?"over":"left");
+  return {items,spent,target,left,balance};
+}
+function drawBudget(){
+  const {spent,target,left,balance}=budgetView(),day=currentDayNum;
+  const title=day?dayName(day)+" "+word("budgetSpent"):target==null?word("budgetSpent"):word("totalLeft");
+  const value=day||target==null?money(spent):left<0?balance:money(left);
+  const foot=day||target==null?balance:formatConvertedCurrency(Math.abs(left),appState.lang);
+  byId("mapMiniBudgetLabel").textContent=title;byId("mapMiniRemainText").textContent=value;byId("mapMiniRemainFx").textContent=foot;
+  byId("budgetStrip").innerHTML='<span>'+title+'</span><b>'+value+'</b><small>'+foot+'</small><span>⌄</span>';
+  for(const el of [byId("budgetStrip"),document.querySelector(".map-mini-budget")])el.classList.toggle("over",left!=null&&left<0);
+}
+function openBudget(){
+  if(!getActiveTrip())return;
+  const v=budgetView(),t=I18N[appState.lang];
+  function line(label,amount){return '<p class="ledger"><span>'+label+'</span><strong>'+money(amount)+'<small>'+formatConvertedCurrency(amount,appState.lang)+'</small></strong></p>'}
+  const missing=v.items.filter(i=>i.cost==null).length;
+  showSheet(word("budget"),(v.target==null?'<button class="tool-chip" id="setTarget">'+word("setBudget")+'</button>':line(currentDayNum?t.dayGoalLabel(currentDayNum):t.totalGoalLabel,v.target))+
+    line(t.budgetSpent,v.spent)+(v.left!=null?line(v.left<0?word("over"):t.budgetRemain,Math.abs(v.left)):"")+
+    (missing?'<p>'+word("missing")+' · '+missing+'</p>':'')+'<div class="budget-lines"></div>');
+  if(byId("setTarget"))byId("setTarget").onclick=()=>{sheet.close();openTripModal();editTrip(getActiveTrip().id)};
+  const parent=sheet.querySelector(".budget-lines");
+  for(const i of v.items){
+    const pin=!i.noPlace&&i.lat!=null;
+    const row=document.createElement(pin?"button":"p");row.className="ledger";
+    row.innerHTML='<span>'+escapeText(i.title)+'</span><b>'+escapeText(amountText(i)||"—")+'</b>';
+    if(pin)row.onclick=()=>{sheet.close();switchMobileTab("map");selectDay(i.dayNum);selectedId=i.id;renderUI();focusScheduleItem(i.id)};
+    parent.append(row);
+  }
+}
+function openCalendarModal(){
+  const trip=getActiveTrip();if(!trip)return;
+  const today=getJapanTodayIso();
+  const iso=currentDayNum?getIsoDateForDay(trip,currentDayNum):today<trip.startDate?trip.startDate:today>trip.endDate?trip.endDate:today;
+  calendarMonth=iso.slice(0,7);drawCalendar();openModal("calendarModal");
+}
+function drawCalendar(){
+  const trip=getActiveTrip(),locale=appState.lang,base=new Date(calendarMonth+"-01T00:00:00Z");
+  const iso=d=>d.toISOString().slice(0,10),month=base.getUTCMonth(),year=base.getUTCFullYear();
+  const dated=n=>new Date(Date.UTC(year,month,n));
+  const root=byId("calendarBody");
+  root.innerHTML='<div class="month-head"><button>‹</button><strong></strong><button>›</button></div><div class="month-grid"></div><small>● '+word("planned")+'</small>';
+  root.querySelector("strong").textContent=base.toLocaleDateString(locale,{year:"numeric",month:"long",timeZone:"UTC"});
+  root.querySelectorAll("button").forEach((b,i)=>{
+    const next=iso(new Date(Date.UTC(year,month+(i?1:-1),1))).slice(0,7);
+    b.disabled=next<trip.startDate.slice(0,7)||next>trip.endDate.slice(0,7);
+    b.onclick=()=>{calendarMonth=next;drawCalendar()};
+  });
+  const grid=root.querySelector(".month-grid"),planned=new Set(trip.items.map(i=>i.dayNum));
+  for(let i=0;i<7;i++){const label=document.createElement("small");label.textContent=new Date(Date.UTC(2023,0,1+i)).toLocaleDateString(locale,{weekday:"narrow",timeZone:"UTC"});grid.append(label)}
+  const offset=base.getUTCDay(),last=new Date(Date.UTC(year,month+1,0)).getUTCDate();
+  for(let n=1-offset;n<=Math.ceil((last+offset)/7)*7-offset;n++){
+    const d=dated(n),date=iso(d),day=Math.round((Date.parse(date)-Date.parse(trip.startDate))/86400000)+1;
+    const b=document.createElement("button");b.textContent=d.getUTCDate();b.dataset.date=date;
+    b.disabled=n<1||n>last||date<trip.startDate||date>trip.endDate;
+    const has=!b.disabled&&planned.has(day);
+    b.classList.toggle("planned",has);b.classList.toggle("picked",!b.disabled&&day===currentDayNum);
+    b.setAttribute("aria-label",date+(has?" "+word("planned"):""));
+    b.onclick=()=>{selectDay(day);closeModal("calendarModal");if(activeMobileTab==="settings")switchMobileTab("map")};grid.append(b);
+  }
+}
+function notionCSV(){
+  const tr=getActiveTrip();if(!tr)return;
+  const rows=[["활동","날짜","시간","장소","유형","상태","예상 비용","예약됨","비고"],...tr.items.map(i=>[i.title,i.dayNum+((i.dayNum<=12||[14,15].includes(i.dayNum))?"일차":"일"),i.time,i.place,i.type,i.status,i.cost,i.booked?"Yes":"No",i.note])];
+  const csv=rows.map(row=>row.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(",")).join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\uFEFF",csv],{type:"text/csv;charset=utf-8"}));a.download="tabilog-notion.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
 
     currentDayNum = 0;
     switchMobileTab("map");
