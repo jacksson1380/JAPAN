@@ -110,7 +110,7 @@
     .day-tab.active { background: var(--green-deep) !important; color: #FFFFFF !important; border-color: var(--green-deep); }
     .day-tab.is-today { border-color: var(--green-soft); box-shadow: inset 0 0 0 1px var(--green-soft); }
 
-    /* 메인 작업 영역: 모바일(3단 탭 전환) & PC(2단 분할 유지 + 설정 오버레이/뷰) */
+    /* 메인 작업 영역: 모바일(3단 탭 전환) & PC(2단 분할 유지 + 설정 뷰) */
     .main-workspace {
       flex: 1; display: flex; flex-direction: column; overflow: hidden; position: relative;
     }
@@ -222,7 +222,7 @@
     .map-mini-budget strong {
       display: block; font-size: 13px; font-weight: 800; color: var(--green-deep) !important;
     }
-    .map-mini-budget span.krw-sub {
+    .map-mini-budget span.fx-sub {
       display: block; font-size: 10px; color: #64748B !important; margin-top: 1px;
     }
     .fab-add {
@@ -316,7 +316,7 @@
     .card-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
     .card-cost-wrap { text-align: right; }
     .card-cost { font-size: 13px; font-weight: 800; color: #0F172A !important; }
-    .card-cost-krw { font-size: 10px; font-weight: 600; color: #64748B !important; }
+    .card-cost-inline-fx { font-size: 11px; font-weight: 700; color: #475569 !important; }
     .mini-btns { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; justify-content: flex-end; }
     .mini-btn {
       padding: 3px 6px; border-radius: 6px; border: 1px solid var(--border);
@@ -325,14 +325,14 @@
     .mini-btn:hover { border-color: var(--green-deep); color: var(--green-deep) !important; }
     .mini-btn.del:hover { border-color: var(--danger); color: var(--danger) !important; }
 
-    /* 하단 3단 예산 요약 바 (원화 병기 지원) */
+    /* 하단 3단 예산 요약 바 */
     .budget-footer {
       background: #FFFFFF !important; border-top: 1px solid var(--border);
       padding: 9px 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; flex-shrink: 0;
     }
     .budget-item span.lbl { display: block; font-size: 10.5px; font-weight: 700; color: #64748B !important; }
     .budget-item strong { display: block; font-size: 13.5px; font-weight: 800; color: #0F172A !important; margin-top: 1px; }
-    .budget-item span.krw-sub { display: block; font-size: 10px; font-weight: 600; color: #64748B !important; margin-top: 1px; }
+    .budget-item span.fx-sub { display: block; font-size: 10px; font-weight: 600; color: #64748B !important; margin-top: 1px; }
     .budget-item.remain strong { color: var(--green-deep) !important; }
     .budget-item.over strong { color: var(--danger) !important; }
 
@@ -347,16 +347,38 @@
     }
     .settings-card h3 {
       font-size: 14px; font-weight: 800; color: var(--green-deep) !important; margin-bottom: 10px;
-      display: flex; align-items: center; justify-content: space-between;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
     }
-    .rate-row {
-      display: flex; align-items: center; gap: 8px;
+    .currency-pills {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 10px;
     }
-    .rate-row input { flex: 1; }
+    .curr-pill {
+      padding: 9px 8px; border-radius: 10px; border: 1.5px solid var(--border);
+      background: #FAF9F5 !important; color: #475569 !important;
+      font-size: 12px; font-weight: 800; cursor: pointer; text-align: center;
+    }
+    .curr-pill.active {
+      border-color: var(--green-deep); background: var(--green-tint) !important; color: var(--green-deep) !important;
+    }
+    .rate-equation-box {
+      display: flex; align-items: center; gap: 6px;
+      background: #FAF9F5 !important; border: 1px solid var(--border);
+      border-radius: 12px; padding: 8px 10px;
+    }
+    .rate-prefix {
+      font-size: 13px; font-weight: 800; color: #0F172A !important; white-space: nowrap;
+    }
+    .rate-equation-box input {
+      width: 92px; padding: 7px 8px; text-align: right; font-weight: 800;
+      background: #FFFFFF !important;
+    }
+    .rate-suffix {
+      font-size: 13px; font-weight: 800; color: #0F172A !important; white-space: nowrap; flex: 1;
+    }
     .rate-save-btn {
-      padding: 9px 14px; border-radius: 10px; border: none;
+      padding: 8px 13px; border-radius: 9px; border: none;
       background: var(--green-deep) !important; color: #FFFFFF !important;
-      font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+      font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
 
     /* 유형별 정산 막대 차트 */
@@ -598,7 +620,7 @@
         <div class="map-mini-budget" onclick="switchMobileTab('schedule')">
           <span id="mapMiniBudgetLabel">남은 예산</span>
           <strong id="mapMiniRemainText">¥555,000</strong>
-          <span class="krw-sub" id="mapMiniRemainKrw"></span>
+          <span class="fx-sub" id="mapMiniRemainFx"></span>
         </div>
         <button class="fab-add" onclick="openScheduleModal()" data-i18n="btnAdd">+ 일정 / 비용 추가</button>
       </div>
@@ -626,40 +648,50 @@
 
       <div class="budget-footer">
         <div class="budget-item">
-          <span class="lbl" id="budgetGoalLabel">전체 목표 예산</span>
+          <span class="lbl" id="budgetGoalLabel">여행 전체 예산</span>
           <strong id="targetBudgetText">¥555,000</strong>
-          <span class="krw-sub" id="targetBudgetKrw"></span>
+          <span class="fx-sub" id="targetBudgetFx"></span>
         </div>
         <div class="budget-item">
           <span class="lbl" data-i18n="budgetSpent">예상 지출</span>
           <strong id="spentBudgetText">¥0</strong>
-          <span class="krw-sub" id="spentBudgetKrw"></span>
+          <span class="fx-sub" id="spentBudgetFx"></span>
         </div>
         <div class="budget-item remain" id="remainBox">
           <span class="lbl" data-i18n="budgetRemain">남은 예산</span>
           <strong id="remainBudgetText">¥555,000</strong>
-          <span class="krw-sub" id="remainBudgetKrw"></span>
+          <span class="fx-sub" id="remainBudgetFx"></span>
         </div>
       </div>
     </section>
 
     <!-- 3. 설정 & 정산 요약 영역 -->
     <section class="settings-view" id="settingsView">
-      <!-- 2단계 고도화 ①: 기준 환율 설정 (원화 병기) -->
+      <!-- 표시 통화 선택 (원화(KRW) / 미국 달러(USD) / 중국 위안 / 엔화만 보기) 및 수동 환율 설정 -->
       <div class="settings-card">
         <h3>
-          <span data-i18n="rateCardTitle">💱 기준 환율 설정 (JP¥ → KRW 원화 병기)</span>
+          <span data-i18n="displayCurrencyTitle">💱 표시 통화</span>
         </h3>
-        <div class="rate-row">
-          <input type="number" id="inExchangeRate" step="0.1" min="0" placeholder="9.2">
-          <button type="button" class="rate-save-btn" onclick="saveExchangeRate()" data-i18n="btnApplyRate">환율 적용</button>
+        <div class="currency-pills">
+          <button type="button" class="curr-pill active" id="currPillKRW" onclick="selectDisplayCurrency('KRW')" data-i18n="currOptKrw">원화(KRW)</button>
+          <button type="button" class="curr-pill" id="currPillUSD" onclick="selectDisplayCurrency('USD')" data-i18n="currOptUsd">미국 달러(USD)</button>
+          <button type="button" class="curr-pill" id="currPillCNY" onclick="selectDisplayCurrency('CNY')" data-i18n="currOptCny">중국 위안</button>
+          <button type="button" class="curr-pill" id="currPillJPY" onclick="selectDisplayCurrency('JPY')" data-i18n="currOptJpy">엔화만 보기</button>
         </div>
-        <p style="font-size:11px; color:#64748B; margin-top:6px;" data-i18n="rateHint">
-          * 1엔당 원화 금액을 입력하세요 (예: 100엔 = 920원이면 9.2 입력, 0 입력 시 원화 숨김).
-        </p>
+        <div id="rateInputArea">
+          <div class="rate-equation-box">
+            <span class="rate-prefix" id="ratePrefixLabel">100엔 =</span>
+            <input type="number" id="inExchangeRate100" step="0.01" min="0" placeholder="900">
+            <span class="rate-suffix" id="rateSuffixLabel">원</span>
+            <button type="button" class="rate-save-btn" onclick="saveExchangeRate100()" data-i18n="btnApplyRate">적용</button>
+          </div>
+          <p id="rateHintText" style="font-size:11px; color:#64748B; margin-top:6px;">
+            * 100엔 기준 환율을 입력하면 일정 카드와 예산 요약에 함께 표시됩니다.
+          </p>
+        </div>
       </div>
 
-      <!-- 2단계 고도화 ②: 유형별 지출 정산 리포트 -->
+      <!-- 유형별 지출 정산 리포트 -->
       <div class="settings-card">
         <h3>
           <span data-i18n="categoryReportTitle">📊 여행 유형별 지출 정산</span>
@@ -668,10 +700,10 @@
         <div class="cat-chart-list" id="categoryChartList"></div>
       </div>
 
-      <!-- 백업 · 복원 및 Notion 연동 -->
+      <!-- 백업 · 복원 -->
       <div class="settings-card">
         <h3>
-          <span data-i18n="modalSettingsTitle">📦 백업 · 복원 및 Notion 연동</span>
+          <span data-i18n="modalSettingsTitle">📦 데이터 백업 및 복원</span>
         </h3>
         <div class="storage-meter">
           <div class="storage-meter-top">
@@ -693,14 +725,6 @@
           <button class="setting-btn primary" onclick="document.getElementById('restoreFileInput').click()">
             <span>🔄</span>
             <span data-i18n="btnImportFile">백업 가져오기</span>
-          </button>
-          <button class="setting-btn" onclick="downloadNotionCSV()">
-            <span>📥</span>
-            <span data-i18n="btnNotionCsv">Notion 일정 CSV 저장</span>
-          </button>
-          <button class="setting-btn" onclick="downloadNotionSampleCSV()">
-            <span>📋</span>
-            <span data-i18n="btnNotionSample">Notion 예시 CSV 받기</span>
           </button>
         </div>
         <input type="file" id="restoreFileInput" accept=".json,application/json" style="display:none" onchange="handleRestoreFileSelect(event)">
@@ -772,7 +796,7 @@
             <input type="text" id="inTime" placeholder="12:30">
           </div>
           <div class="form-group">
-            <label data-i18n="lblCost">예상 비용 (JP¥)</label>
+            <label data-i18n="lblCost">예상 비용 (엔)</label>
             <input type="number" id="inCost" value="0" min="0">
           </div>
         </div>
@@ -796,7 +820,7 @@
     </div>
   </div>
 
-  <!-- 2. 내 여행 목록 및 여행 생성/수정 모달 -->
+  <!-- 2. 내 여행 목록 및 여행 생성/수정 모달 (여행 전체 예산 입력) -->
   <div class="modal-overlay" id="tripModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -822,8 +846,8 @@
           </div>
         </div>
         <div class="form-group">
-          <label data-i18n="lblDailyBudget">하루 목표 예산 (JP¥)</label>
-          <input type="number" id="newTripBudget" value="15000" min="0" required>
+          <label data-i18n="lblTotalTripBudget">여행 전체 예산 (엔)</label>
+          <input type="number" id="newTripTotalBudget" value="555000" min="0" required>
         </div>
         <button type="submit" class="btn-submit" id="tripSubmitBtn" data-i18n="btnCreateTrip">새 여행 생성하기</button>
       </form>
@@ -888,21 +912,29 @@
   <script>
     const GOOGLE_MAPS_API_KEY = "AIzaSyALclczMF8Hg79RYxBAtIOPZhH7uGyxyJg";
     const APP_STORAGE_KEY = "tabilog_v1_state";
-    const SCHEMA_VERSION = 4;
+    const SCHEMA_VERSION = 6;
 
     const I18N = {
       ko: {
         navMap: "지도", navSchedule: "일정", navSettings: "설정",
         allDays: "전체 일정", btnAdd: "+ 일정 / 비용 추가", btnAddShort: "+ 일정 추가", btnToday: "오늘",
         localDeviceBadge: "📱 현재 기기의 브라우저에 저장됩니다",
-        totalGoalLabel: "전체 목표 예산", dayGoalLabel: "오늘 목표 예산",
+        totalGoalLabel: "여행 전체 예산",
+        dayGoalLabel: (d) => `${d}일차 목표 예산`,
         budgetSpent: "예상 지출", budgetRemain: "남은 예산",
-        rateCardTitle: "💱 기준 환율 설정 (JP¥ → KRW 원화 병기)",
-        btnApplyRate: "환율 적용",
-        rateHint: "* 1엔당 원화 금액을 입력하세요 (예: 100엔 = 920원이면 9.2 입력, 0 입력 시 원화 숨김).",
+        displayCurrencyTitle: "💱 표시 통화",
+        currOptKrw: "원화(KRW)", currOptUsd: "미국 달러(USD)", currOptCny: "중국 위안", currOptJpy: "엔화만 보기",
+        ratePrefix100: "100엔 =",
+        rateSuffixKRW: "원", rateSuffixUSD: "달러", rateSuffixCNY: "위안",
+        btnApplyRate: "적용",
+        rateHintKRW: "* 100엔당 원화를 입력하세요 (예: 100엔 = 900원이면 900 입력).",
+        rateHintUSD: "* 100엔당 미국 달러를 입력하세요 (예: 100엔 = 0.65달러면 0.65 입력).",
+        rateHintCNY: "* 100엔당 중국 위안을 입력하세요 (예: 100엔 = 4.70위안이면 4.70 입력).",
         categoryReportTitle: "📊 여행 유형별 지출 정산",
         reportEmpty: "아직 비용이 입력된 일정이 없습니다.",
-        krwApprox: (krw) => `약 ${Math.round(krw).toLocaleString()}원`,
+        fxApproxKRW: (v) => `약 ${Math.round(v).toLocaleString()}원`,
+        fxApproxUSD: (v) => `약 $${v.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
+        fxApproxCNY: (v) => `약 ¥${v.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}위안`,
         mapErrTitle: "지도를 불러오지 못했습니다",
         mapErrDesc: "지도 연결이 원활하지 않아도 하단 [일정] 탭에서 저장된 장소, 주소, 메모, 예산을 모두 확인하고 수정할 수 있습니다.",
         offlineFirstOpenTitle: "인터넷 연결 없이 앱을 열었습니다",
@@ -910,15 +942,14 @@
         modalAddTitle: "일정 및 비용 등록", modalEditTitle: "일정 및 비용 수정",
         lblTitle: "할 일 / 활동명", lblNoPlace: "장소 없는 비용으로 등록 (교통패스, 유심, 보험 등)",
         lblPlace: "장소명 및 핀 위치 확인", btnVerify: "위치 확인",
-        lblDay: "일차 (날짜)", lblType: "유형", lblTime: "방문 / 예약 시각", lblCost: "예상 비용 (JP¥)",
+        lblDay: "일차 (날짜)", lblType: "유형", lblTime: "방문 / 예약 시각", lblCost: "예상 비용 (엔)",
         lblBooked: "예약 / 결제 완료", bookedTag: "예약됨",
         lblPhoto: "추억 사진 1장 (선택)", lblNote: "메모 (비고 · URL 입력 시 자동 링크)", btnSave: "저장하기",
         modalTripTitle: "내 여행 목록", lblNewTripName: "새 여행 만들기 (여행명)", lblEditTripName: "여행 정보 수정 (여행명)",
-        lblStartDate: "출발일", lblEndDate: "종료일", lblDailyBudget: "하루 목표 예산 (JP¥)",
+        lblStartDate: "출발일", lblEndDate: "종료일", lblTotalTripBudget: "여행 전체 예산 (엔)",
         btnCreateTrip: "새 여행 생성하기", btnUpdateTrip: "여행 정보 수정 완료",
-        modalSettingsTitle: "📦 백업 · 복원 및 Notion 연동", storageUsageLabel: "기기 저장소 사용량",
+        modalSettingsTitle: "📦 데이터 백업 및 복원", storageUsageLabel: "기기 저장소 사용량",
         btnExportFile: "백업 내보내기", btnImportFile: "백업 가져오기",
-        btnNotionCsv: "Notion 일정 CSV 저장", btnNotionSample: "Notion 예시 CSV 받기",
         settingsDesc: "* 백업 파일을 가져오면 기존 여행을 지우지 않고 [새 여행으로 가져오기]로 안전하게 추가됩니다.",
         emptyMsg: "등록된 일정이 없습니다.<br>[지도] 탭에서 장소를 누르거나 [+ 일정 추가]로 계획을 세워보세요!",
         noPlaceTag: "장소 없음 (패스·기타)", editBtn: "수정", moveToDayBtn: "다른 날로 이동", delBtn: "삭제",
@@ -964,14 +995,22 @@
         navMap: "Map", navSchedule: "Plans", navSettings: "Settings",
         allDays: "All Days", btnAdd: "+ Add Plan / Cost", btnAddShort: "+ Add Plan", btnToday: "Today",
         localDeviceBadge: "📱 Saved in this device's browser",
-        totalGoalLabel: "Trip Target", dayGoalLabel: "Day Target",
+        totalGoalLabel: "Total Trip Budget",
+        dayGoalLabel: (d) => `Day ${d} Target Budget`,
         budgetSpent: "Est. Spent", budgetRemain: "Remaining",
-        rateCardTitle: "💱 Exchange Rate (JP¥ → KRW Display)",
-        btnApplyRate: "Apply Rate",
-        rateHint: "* Enter KRW per 1 JPY (e.g. 9.2 for ¥100 = ₩920, or 0 to hide KRW).",
+        displayCurrencyTitle: "💱 Display Currency",
+        currOptKrw: "KRW (₩)", currOptUsd: "USD ($)", currOptCny: "CNY (¥)", currOptJpy: "JPY Only",
+        ratePrefix100: "¥100 =",
+        rateSuffixKRW: "KRW", rateSuffixUSD: "USD", rateSuffixCNY: "CNY",
+        btnApplyRate: "Apply",
+        rateHintKRW: "* Enter KRW per ¥100 (e.g. enter 900 if ¥100 = ₩900).",
+        rateHintUSD: "* Enter USD per ¥100 (e.g. enter 0.65 if ¥100 = $0.65).",
+        rateHintCNY: "* Enter CNY per ¥100 (e.g. enter 4.70 if ¥100 = 4.70 CNY).",
         categoryReportTitle: "📊 Spending Breakdown by Category",
         reportEmpty: "No expenses recorded yet.",
-        krwApprox: (krw) => `≈ ₩${Math.round(krw).toLocaleString()}`,
+        fxApproxKRW: (v) => `≈ ₩${Math.round(v).toLocaleString()}`,
+        fxApproxUSD: (v) => `≈ $${v.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
+        fxApproxCNY: (v) => `≈ CN¥${v.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}`,
         mapErrTitle: "Map could not be loaded",
         mapErrDesc: "Even if the map fails to load, your saved schedules, addresses, notes, and budgets remain accessible in the [Plans] tab.",
         offlineFirstOpenTitle: "Opened without internet connection",
@@ -979,15 +1018,14 @@
         modalAddTitle: "Add Plan or Expense", modalEditTitle: "Edit Plan or Expense",
         lblTitle: "Activity / Task Title", lblNoPlace: "Expense without location (Rail Pass, SIM, Insurance)",
         lblPlace: "Place Name & Pin Verification", btnVerify: "Verify Pin",
-        lblDay: "Day (Date)", lblType: "Category", lblTime: "Time", lblCost: "Est. Cost (JP¥)",
+        lblDay: "Day (Date)", lblType: "Category", lblTime: "Time", lblCost: "Est. Cost (JPY)",
         lblBooked: "Booked / Paid", bookedTag: "Booked",
         lblPhoto: "Memory Photo (Optional)", lblNote: "Notes (URLs become clickable)", btnSave: "Save",
         modalTripTitle: "My Trips", lblNewTripName: "Create New Trip (Name)", lblEditTripName: "Edit Trip Details (Name)",
-        lblStartDate: "Start Date", lblEndDate: "End Date", lblDailyBudget: "Daily Target Budget (JP¥)",
+        lblStartDate: "Start Date", lblEndDate: "End Date", lblTotalTripBudget: "Total Trip Budget (JPY)",
         btnCreateTrip: "Create Trip", btnUpdateTrip: "Save Trip Changes",
-        modalSettingsTitle: "📦 Backup, Restore & Notion Export", storageUsageLabel: "Device Storage Usage",
+        modalSettingsTitle: "📦 Backup & Restore", storageUsageLabel: "Device Storage Usage",
         btnExportFile: "Export Backup", btnImportFile: "Import Backup",
-        btnNotionCsv: "Export Notion CSV", btnNotionSample: "Download Notion Sample CSV",
         settingsDesc: "* Importing a backup adds it as a [New Trip] without overwriting your existing trips.",
         emptyMsg: "No plans yet.<br>Tap a place in [Map] or click [+ Add Plan]!",
         noPlaceTag: "No location (Pass / Fee)", editBtn: "Edit", moveToDayBtn: "Move Day", delBtn: "Delete",
@@ -1033,14 +1071,22 @@
         navMap: "地図", navSchedule: "予定", navSettings: "設定",
         allDays: "全日程", btnAdd: "+ 予定・費用を追加", btnAddShort: "+ 予定追加", btnToday: "今日",
         localDeviceBadge: "📱 この端末のブラウザに保存されます",
-        totalGoalLabel: "旅行全体予算", dayGoalLabel: "本日の目標予算",
+        totalGoalLabel: "旅行全体予算",
+        dayGoalLabel: (d) => `${d}日目の目標予算`,
         budgetSpent: "予定支出", budgetRemain: "残り予算",
-        rateCardTitle: "💱 基準為替レート設定 (JP¥ → KRW 併記)",
-        btnApplyRate: "レート適用",
-        rateHint: "* 1円あたりのウォン金額を入力してください（例：100円=920ウォンなら9.2、0で非表示）。",
+        displayCurrencyTitle: "💱 表示通貨",
+        currOptKrw: "ウォン(KRW)", currOptUsd: "米ドル(USD)", currOptCny: "人民元(CNY)", currOptJpy: "円のみ表示",
+        ratePrefix100: "100円 =",
+        rateSuffixKRW: "ウォン", rateSuffixUSD: "ドル", rateSuffixCNY: "元",
+        btnApplyRate: "適用",
+        rateHintKRW: "* 100円あたりのウォンを入力してください（例：100円=900ウォンなら900）。",
+        rateHintUSD: "* 100円あたりの米ドルを入力してください（例：100円=0.65ドルなら0.65）。",
+        rateHintCNY: "* 100円あたりの人民元を入力してください（例：100円=4.70元なら4.70）。",
         categoryReportTitle: "📊 カテゴリー別支出精算",
         reportEmpty: "まだ費用が入力された予定がありません。",
-        krwApprox: (krw) => `約 ₩${Math.round(krw).toLocaleString()}`,
+        fxApproxKRW: (v) => `約 ${Math.round(v).toLocaleString()}ウォン`,
+        fxApproxUSD: (v) => `約 $${v.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
+        fxApproxCNY: (v) => `約 ${v.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}元`,
         mapErrTitle: "地図を読み込めませんでした",
         mapErrDesc: "地図が読み込めなくても、下部[予定]タブから保存済みの予定・住所・メモ・予算を確認・編集できます。",
         offlineFirstOpenTitle: "インターネット未接続で開きました",
@@ -1048,15 +1094,14 @@
         modalAddTitle: "予定・費用の登録", modalEditTitle: "予定・費用の編集",
         lblTitle: "やること・活動名", lblNoPlace: "場所なしの費用として登録（交通パス・SIM・保険など）",
         lblPlace: "場所名とピン位置確認", btnVerify: "位置確認",
-        lblDay: "日程（日付）", lblType: "カテゴリー", lblTime: "訪問・予約時間", lblCost: "予想費用 (JP¥)",
+        lblDay: "日程（日付）", lblType: "カテゴリー", lblTime: "訪問・予約時間", lblCost: "予想費用 (円)",
         lblBooked: "予約・決済済み", bookedTag: "予約済",
         lblPhoto: "思い出写真1枚（任意）", lblNote: "メモ（備考・URLは自動リンク）", btnSave: "保存する",
         modalTripTitle: "旅行一覧", lblNewTripName: "新しい旅行の作成（旅行名）", lblEditTripName: "旅行情報の編集（旅行名）",
-        lblStartDate: "出発日", lblEndDate: "終了日", lblDailyBudget: "1日の目標予算 (JP¥)",
+        lblStartDate: "出発日", lblEndDate: "終了日", lblTotalTripBudget: "旅行全体予算 (円)",
         btnCreateTrip: "新しい旅行を作成", btnUpdateTrip: "旅行情報を更新",
-        modalSettingsTitle: "📦 バックアップ・復元・Notion連携", storageUsageLabel: "端末ストレージ使用量",
+        modalSettingsTitle: "📦 バックアップと復元", storageUsageLabel: "端末ストレージ使用量",
         btnExportFile: "バックアップ出力", btnImportFile: "バックアップ取込",
-        btnNotionCsv: "Notion用CSV保存", btnNotionSample: "NotionサンプルCSV取得",
         settingsDesc: "* バックアップを取り込むと既存の旅行は残したまま[新しい旅行]として追加されます。",
         emptyMsg: "予定がありません。<br>[地図]タブで場所をタップするか[+ 予定追加]で作成しましょう！",
         noPlaceTag: "場所なし（パス・諸費用）", editBtn: "編集", moveToDayBtn: "別の日へ移動", delBtn: "削除",
@@ -1106,7 +1151,7 @@
         name: "일본 37일 종단 여행 (예시)",
         startDate: "2026-12-29",
         endDate: "2027-02-03",
-        dailyBudget: 15000,
+        totalBudget: 555000,
         items: [
           {
             id: 101, dayNum: 1, time: "09:30", title: "간사이 스루패스 / 라피트 패스 구매",
@@ -1135,6 +1180,46 @@
       };
     }
 
+    function getTripDaysCount(trip) {
+      if (!trip || !trip.startDate || !trip.endDate) return 37;
+      const s = new Date(trip.startDate + "T00:00:00");
+      const e = new Date(trip.endDate + "T00:00:00");
+      const diff = Math.round((e - s) / (1000 * 60 * 60 * 24)) + 1;
+      return Math.max(1, diff);
+    }
+
+    // 일차별 목표 예산 계산: 전체 예산을 일수로 균등 분배하고, 나누어떨어지지 않는 나머지는 마지막 날에 반영
+    function getDayTargetBudget(trip, dayNum) {
+      if (!trip) return 0;
+      const totalDays = getTripDaysCount(trip);
+      const totalBudget = Math.max(0, Math.round(Number(trip.totalBudget || 0)));
+      if (totalDays <= 1) return totalBudget;
+      const baseDaily = Math.floor(totalBudget / totalDays);
+      if (dayNum === totalDays) {
+        return totalBudget - baseDaily * (totalDays - 1);
+      }
+      return baseDaily;
+    }
+
+    function normalizeTrip(tr, idx = 0) {
+      const def = getDefaultTrip();
+      const startDate = tr.startDate || def.startDate;
+      const endDate = tr.endDate || def.endDate;
+      const days = getTripDaysCount({ startDate, endDate });
+      // 기존 여행 데이터 마이그레이션: totalBudget이 없고 dailyBudget만 있으면 dailyBudget * 여행 일수를 totalBudget으로 이전
+      const migratedTotalBudget = typeof tr.totalBudget === "number"
+        ? tr.totalBudget
+        : (typeof tr.dailyBudget === "number" ? Math.round(tr.dailyBudget * days) : 555000);
+      return {
+        id: tr.id || ("trip_" + idx),
+        name: tr.name || def.name,
+        startDate,
+        endDate,
+        totalBudget: migratedTotalBudget,
+        items: Array.isArray(tr.items) ? tr.items.map((it, i) => normalizeItem(it, i)) : []
+      };
+    }
+
     function normalizeItem(it, fallbackIdx = 0) {
       return {
         id: it.id || (Date.now() + fallbackIdx),
@@ -1159,37 +1244,63 @@
     function migrateState(rawParsed) {
       const def = getDefaultTrip();
       if (!rawParsed || typeof rawParsed !== "object") {
-        return { schemaVersion: SCHEMA_VERSION, lang: "ko", krwPerJpy: 9.2, initialized: true, activeTripId: def.id, trips: [def] };
+        return {
+          schemaVersion: SCHEMA_VERSION,
+          lang: "ko",
+          displayCurrency: "KRW",
+          krwPer100Jpy: 900,
+          usdPer100Jpy: 0.65,
+          cnyPer100Jpy: 4.70,
+          initialized: true,
+          activeTripId: def.id,
+          trips: [def]
+        };
       }
-      const rate = typeof rawParsed.krwPerJpy === "number" ? rawParsed.krwPerJpy : 9.2;
+      const migratedKrw100 = typeof rawParsed.krwPer100Jpy === "number"
+        ? rawParsed.krwPer100Jpy
+        : (typeof rawParsed.krwPerJpy === "number" ? Math.round(rawParsed.krwPerJpy * 100) : 900);
+      const migratedUsd100 = typeof rawParsed.usdPer100Jpy === "number" ? rawParsed.usdPer100Jpy : 0.65;
+      const migratedCny100 = typeof rawParsed.cnyPer100Jpy === "number" ? rawParsed.cnyPer100Jpy : 4.70;
+      const rawCurr = rawParsed.displayCurrency === "NONE" ? "JPY" : rawParsed.displayCurrency;
+      const dispCurr = ["KRW", "USD", "CNY", "JPY"].includes(rawCurr) ? rawCurr : "KRW";
+
       if (rawParsed.initialized && Array.isArray(rawParsed.trips) && rawParsed.trips.length === 0) {
         return {
           schemaVersion: SCHEMA_VERSION,
           lang: ["ko", "en", "ja"].includes(rawParsed.lang) ? rawParsed.lang : "ko",
-          krwPerJpy: rate,
+          displayCurrency: dispCurr,
+          krwPer100Jpy: migratedKrw100,
+          usdPer100Jpy: migratedUsd100,
+          cnyPer100Jpy: migratedCny100,
           initialized: true,
           activeTripId: "",
           trips: []
         };
       }
       if (!Array.isArray(rawParsed.trips) || rawParsed.trips.length === 0) {
-        return { schemaVersion: SCHEMA_VERSION, lang: "ko", krwPerJpy: rate, initialized: true, activeTripId: def.id, trips: [def] };
+        return {
+          schemaVersion: SCHEMA_VERSION,
+          lang: "ko",
+          displayCurrency: dispCurr,
+          krwPer100Jpy: migratedKrw100,
+          usdPer100Jpy: migratedUsd100,
+          cnyPer100Jpy: migratedCny100,
+          initialized: true,
+          activeTripId: def.id,
+          trips: [def]
+        };
       }
-      const migratedTrips = rawParsed.trips.map((tr, idx) => ({
-        id: tr.id || ("trip_" + idx),
-        name: tr.name || def.name,
-        startDate: tr.startDate || def.startDate,
-        endDate: tr.endDate || def.endDate,
-        dailyBudget: Number(tr.dailyBudget ?? 15000),
-        items: Array.isArray(tr.items) ? tr.items.map((it, i) => normalizeItem(it, i)) : []
-      }));
+      const migratedTrips = rawParsed.trips.map((tr, idx) => normalizeTrip(tr, idx));
       const activeId = migratedTrips.some(t => t.id === rawParsed.activeTripId)
         ? rawParsed.activeTripId
         : migratedTrips[0].id;
       return {
         schemaVersion: SCHEMA_VERSION,
         lang: ["ko", "en", "ja"].includes(rawParsed.lang) ? rawParsed.lang : "ko",
-        krwPerJpy: rate,
+        displayCurrency: dispCurr,
+        krwPer100Jpy: migratedKrw100,
+        usdPer100Jpy: migratedUsd100,
+        cnyPer100Jpy: migratedCny100,
         initialized: true,
         activeTripId: activeId,
         trips: migratedTrips
@@ -1207,7 +1318,7 @@
     }
 
     let appState = loadInitialState();
-    let activeMobileTab = "map"; // 'map' | 'schedule' | 'settings'
+    let activeMobileTab = "map";
     let currentDayNum = 0;
     let selectedId = null;
     let verifiedLocation = null;
@@ -1264,19 +1375,73 @@
 
       if (tabName === "settings") {
         updateStorageMeter();
+        syncCurrencySettingsUI();
         renderCategoryReport();
-        const rateInput = document.getElementById("inExchangeRate");
-        if (rateInput) rateInput.value = String(appState.krwPerJpy ?? 9.2);
       } else if (tabName === "map" && mapAvailable && map && window.google) {
         setTimeout(() => google.maps.event.trigger(map, "resize"), 50);
       }
     }
 
-    function saveExchangeRate() {
+    function syncCurrencySettingsUI() {
+      const lang = appState.lang || "ko";
+      const t = I18N[lang];
+      const curr = appState.displayCurrency || "KRW";
+
+      ["KRW", "USD", "CNY", "JPY"].forEach(code => {
+        const pill = document.getElementById("currPill" + code);
+        if (pill) pill.classList.toggle("active", curr === code);
+      });
+
+      const area = document.getElementById("rateInputArea");
+      const prefixEl = document.getElementById("ratePrefixLabel");
+      const input = document.getElementById("inExchangeRate100");
+      const suffixEl = document.getElementById("rateSuffixLabel");
+      const hint = document.getElementById("rateHintText");
+      if (!area || !input || !hint) return;
+
+      if (curr === "JPY") {
+        area.style.display = "none";
+      } else {
+        area.style.display = "block";
+        if (prefixEl) prefixEl.textContent = t.ratePrefix100;
+        if (curr === "KRW") {
+          input.value = String(appState.krwPer100Jpy ?? 900);
+          input.placeholder = "900";
+          if (suffixEl) suffixEl.textContent = t.rateSuffixKRW;
+          hint.textContent = t.rateHintKRW;
+        } else if (curr === "USD") {
+          input.value = String(appState.usdPer100Jpy ?? 0.65);
+          input.placeholder = "0.65";
+          if (suffixEl) suffixEl.textContent = t.rateSuffixUSD;
+          hint.textContent = t.rateHintUSD;
+        } else if (curr === "CNY") {
+          input.value = String(appState.cnyPer100Jpy ?? 4.70);
+          input.placeholder = "4.70";
+          if (suffixEl) suffixEl.textContent = t.rateSuffixCNY;
+          hint.textContent = t.rateHintCNY;
+        }
+      }
+    }
+
+    function selectDisplayCurrency(code) {
+      const res = commitState((st) => { st.displayCurrency = code; });
+      if (res.ok) {
+        syncCurrencySettingsUI();
+        renderUI();
+        renderCategoryReport();
+      }
+    }
+
+    function saveExchangeRate100() {
       const t = I18N[appState.lang || "ko"];
-      const val = Number(document.getElementById("inExchangeRate").value);
+      const curr = appState.displayCurrency || "KRW";
+      const val = Number(document.getElementById("inExchangeRate100").value);
       const safeRate = isNaN(val) || val < 0 ? 0 : val;
-      const res = commitState((st) => { st.krwPerJpy = safeRate; });
+      const res = commitState((st) => {
+        if (curr === "USD") st.usdPer100Jpy = safeRate;
+        else if (curr === "CNY") st.cnyPer100Jpy = safeRate;
+        else st.krwPer100Jpy = safeRate;
+      });
       if (res.ok) {
         renderUI();
         renderCategoryReport();
@@ -1284,11 +1449,26 @@
       }
     }
 
-    function formatKrwHint(jpyAmount, lang) {
-      const rate = Number(appState.krwPerJpy || 0);
-      if (rate <= 0) return "";
-      const krw = jpyAmount * rate;
-      return I18N[lang].krwApprox(krw);
+    // 100엔 기준 환산 문자열 반환 (원화 / 미국 달러 / 중국 위안 / 엔화만 보기)
+    function formatConvertedCurrency(jpyAmount, lang) {
+      const curr = appState.displayCurrency || "KRW";
+      if (curr === "JPY") return "";
+      if (curr === "USD") {
+        const rate100 = Number(appState.usdPer100Jpy || 0);
+        if (rate100 <= 0) return "";
+        const usd = (jpyAmount / 100) * rate100;
+        return I18N[lang].fxApproxUSD(usd);
+      }
+      if (curr === "CNY") {
+        const rate100 = Number(appState.cnyPer100Jpy || 0);
+        if (rate100 <= 0) return "";
+        const cny = (jpyAmount / 100) * rate100;
+        return I18N[lang].fxApproxCNY(cny);
+      }
+      const rate100 = Number(appState.krwPer100Jpy || 0);
+      if (rate100 <= 0) return "";
+      const krw = (jpyAmount / 100) * rate100;
+      return I18N[lang].fxApproxKRW(krw);
     }
 
     function formatNoteWithLinks(noteText, lang) {
@@ -1302,7 +1482,6 @@
       });
     }
 
-    // 유형별 지출 정산 리포트 렌더링
     function renderCategoryReport() {
       const lang = appState.lang || "ko";
       const t = I18N[lang];
@@ -1326,8 +1505,8 @@
         totalsByType[k] = (totalsByType[k] || 0) + c;
       });
 
-      const krwTotal = formatKrwHint(grandTotal, lang);
-      if (badge) badge.textContent = `¥${grandTotal.toLocaleString()}${krwTotal ? ` (${krwTotal})` : ""}`;
+      const fxTotal = formatConvertedCurrency(grandTotal, lang);
+      if (badge) badge.textContent = `¥${grandTotal.toLocaleString()}${fxTotal ? ` · ${fxTotal}` : ""}`;
 
       if (grandTotal === 0) {
         container.innerHTML = `<p style="font-size:12px; color:#64748B;">${t.reportEmpty}</p>`;
@@ -1341,12 +1520,12 @@
       container.innerHTML = sortedEntries.map(([typeKey, amt]) => {
         const pct = Math.round((amt / grandTotal) * 100);
         const label = t.types[typeKey] || typeKey;
-        const krwStr = formatKrwHint(amt, lang);
+        const fxStr = formatConvertedCurrency(amt, lang);
         return `
           <div class="cat-row">
             <div class="cat-row-top">
               <span>${label} (${pct}%)</span>
-              <span>¥${amt.toLocaleString()} <span class="cat-row-sub">${krwStr}</span></span>
+              <span>¥${amt.toLocaleString()}${fxStr ? ` <span class="cat-row-sub">· ${fxStr}</span>` : ""}</span>
             </div>
             <div class="cat-bar-bg">
               <div class="cat-bar-fill" style="width:${pct}%"></div>
@@ -1354,14 +1533,6 @@
           </div>
         `;
       }).join("");
-    }
-
-    function getTripDaysCount(trip) {
-      if (!trip || !trip.startDate || !trip.endDate) return 37;
-      const s = new Date(trip.startDate + "T00:00:00");
-      const e = new Date(trip.endDate + "T00:00:00");
-      const diff = Math.round((e - s) / (1000 * 60 * 60 * 24)) + 1;
-      return Math.max(1, diff);
     }
 
     function getFormattedDateForDay(trip, dayNum, lang) {
@@ -1446,7 +1617,10 @@
       const res = commitState((st) => { st.lang = lang; });
       if (res.ok) {
         renderUI();
-        if (activeMobileTab === "settings") renderCategoryReport();
+        if (activeMobileTab === "settings") {
+          syncCurrencySettingsUI();
+          renderCategoryReport();
+        }
       }
     }
 
@@ -1637,7 +1811,7 @@
 
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const key = el.getAttribute("data-i18n");
-        if (t[key]) el.textContent = t[key];
+        if (typeof t[key] === "string") el.textContent = t[key];
       });
 
       if (!trip) {
@@ -1782,7 +1956,10 @@
         const thumbHtml = item.photo ? `<img src="${item.photo}" class="card-thumb">` : "";
         const bookedBadgeHtml = item.booked ? `<span class="booked-badge">${t.bookedTag}</span>` : "";
         const subPlace = hasPin ? item.place : t.noPlaceTag;
-        const krwCostStr = itemCost > 0 ? formatKrwHint(itemCost, lang) : "";
+        const fxCostStr = itemCost > 0 ? formatConvertedCurrency(itemCost, lang) : "";
+        const costDisplayHtml = fxCostStr
+          ? `¥${itemCost.toLocaleString()} <span class="card-cost-inline-fx">· ${fxCostStr}</span>`
+          : `¥${itemCost.toLocaleString()}`;
         const noteHtml = item.note ? `<div class="card-note-line">📝 ${formatNoteWithLinks(item.note, lang)}</div>` : "";
 
         const dragHandleHtml = (!isSelectMode && currentDayNum !== 0)
@@ -1813,8 +1990,7 @@
             </div>
             <div class="card-actions" onclick="event.stopPropagation()">
               <div class="card-cost-wrap">
-                <div class="card-cost">¥${itemCost.toLocaleString()}</div>
-                ${krwCostStr ? `<div class="card-cost-krw">${krwCostStr}</div>` : ""}
+                <div class="card-cost">${costDisplayHtml}</div>
               </div>
               <div class="mini-btns">
                 ${currentDayNum !== 0 ? `<button class="mini-btn" onclick="moveSchedule(${item.id}, -1)">↑</button><button class="mini-btn" onclick="moveSchedule(${item.id}, 1)">↓</button>` : ""}
@@ -1847,23 +2023,31 @@
         }
       }
 
-      const targetBudget = currentDayNum === 0 ? trip.dailyBudget * totalDays : trip.dailyBudget;
+      // 선택된 탭에 맞춰 예산 제목 및 금액 계산
+      const targetBudget = currentDayNum === 0
+        ? Math.max(0, Math.round(Number(trip.totalBudget || 0)))
+        : getDayTargetBudget(trip, currentDayNum);
       const remain = targetBudget - totalSpent;
-      document.getElementById("budgetGoalLabel").textContent = currentDayNum === 0 ? t.totalGoalLabel : t.dayGoalLabel;
+
+      document.getElementById("budgetGoalLabel").textContent = currentDayNum === 0
+        ? t.totalGoalLabel
+        : t.dayGoalLabel(currentDayNum);
       document.getElementById("targetBudgetText").textContent = `¥${targetBudget.toLocaleString()}`;
       document.getElementById("spentBudgetText").textContent = `¥${totalSpent.toLocaleString()}`;
       document.getElementById("remainBudgetText").textContent = `¥${remain.toLocaleString()}`;
       document.getElementById("remainBox").className = remain < 0 ? "budget-item over" : "budget-item remain";
 
-      document.getElementById("targetBudgetKrw").textContent = formatKrwHint(targetBudget, lang);
-      document.getElementById("spentBudgetKrw").textContent = formatKrwHint(totalSpent, lang);
-      document.getElementById("remainBudgetKrw").textContent = formatKrwHint(remain, lang);
+      document.getElementById("targetBudgetFx").textContent = formatConvertedCurrency(targetBudget, lang);
+      document.getElementById("spentBudgetFx").textContent = formatConvertedCurrency(totalSpent, lang);
+      document.getElementById("remainBudgetFx").textContent = formatConvertedCurrency(remain, lang);
 
       // 지도 탭 플로팅 미니 예산 카드 동기화
-      document.getElementById("mapMiniBudgetLabel").textContent = t.budgetRemain;
+      document.getElementById("mapMiniBudgetLabel").textContent = currentDayNum === 0
+        ? `${t.allDays} · ${t.budgetRemain}`
+        : `${t.dayLabel(currentDayNum, "")} · ${t.budgetRemain}`;
       document.getElementById("mapMiniRemainText").textContent = `¥${remain.toLocaleString()}`;
       document.getElementById("mapMiniRemainText").style.color = remain < 0 ? "var(--danger)" : "var(--green-deep)";
-      document.getElementById("mapMiniRemainKrw").textContent = formatKrwHint(remain, lang);
+      document.getElementById("mapMiniRemainFx").textContent = formatConvertedCurrency(remain, lang);
 
       if (activeMobileTab === "settings") {
         renderCategoryReport();
@@ -2505,7 +2689,7 @@
       document.getElementById("editTripId").value = "";
       document.getElementById("tripFormTitleLabel").textContent = t.lblNewTripName;
       document.getElementById("tripSubmitBtn").textContent = t.btnCreateTrip;
-      document.getElementById("newTripBudget").value = "15000";
+      document.getElementById("newTripTotalBudget").value = "300000";
 
       const container = document.getElementById("tripListContainer");
       container.innerHTML = appState.trips.map(tr => {
@@ -2516,7 +2700,7 @@
           <div class="trip-item ${isAct ? 'active' : ''}" onclick="switchTrip('${tr.id}')">
             <div class="trip-item-info">
               <div class="trip-item-title">${isAct ? '✓ ' : ''}${tr.name}</div>
-              <div class="trip-item-sub">${tr.startDate} ~ ${tr.endDate} (${days}일 · ${tr.items.length}건 · ¥${spent.toLocaleString()})</div>
+              <div class="trip-item-sub">${tr.startDate} ~ ${tr.endDate} (${days}일 · ${tr.items.length}건 · ¥${spent.toLocaleString()} / ¥${Number(tr.totalBudget || 0).toLocaleString()})</div>
             </div>
             <div class="trip-more-wrap" onclick="event.stopPropagation()">
               <button type="button" class="trip-more-btn" onclick="toggleTripMenu(event, '${tr.id}')">⋯</button>
@@ -2547,13 +2731,10 @@
     function switchTrip(tripId) {
       const res = commitState((st) => { st.activeTripId = tripId; });
       if (!res.ok) return;
-      const tr = getActiveTrip();
-      const todayDay = detectJapanTodayDayNum(tr);
-      currentDayNum = todayDay;
+      currentDayNum = 0;
       selectedId = null;
       closeModal("tripModal");
       renderUI();
-      if (todayDay > 0) showToast(I18N[appState.lang || "ko"].todayAutoToast(todayDay));
     }
 
     function editTrip(tripId) {
@@ -2567,7 +2748,7 @@
       document.getElementById("newTripName").value = tr.name;
       document.getElementById("newTripStart").value = tr.startDate;
       document.getElementById("newTripEnd").value = tr.endDate;
-      document.getElementById("newTripBudget").value = tr.dailyBudget;
+      document.getElementById("newTripTotalBudget").value = tr.totalBudget;
     }
 
     function promptDeleteTrip(tripId) {
@@ -2630,7 +2811,7 @@
       const name = document.getElementById("newTripName").value.trim();
       const startDate = document.getElementById("newTripStart").value;
       const endDate = document.getElementById("newTripEnd").value;
-      const dailyBudget = Number(document.getElementById("newTripBudget").value || 15000);
+      const totalBudget = Math.max(0, Math.round(Number(document.getElementById("newTripTotalBudget").value || 0)));
 
       if (new Date(endDate) < new Date(startDate)) {
         alert(t.msgDateErr);
@@ -2648,7 +2829,7 @@
             tr.name = name;
             tr.startDate = startDate;
             tr.endDate = endDate;
-            tr.dailyBudget = dailyBudget;
+            tr.totalBudget = totalBudget;
             if (moveOutItemsToDay !== null) {
               const moved = [];
               tr.items = tr.items.filter(it => {
@@ -2703,14 +2884,14 @@
         const res = commitState((st) => {
           const newTrip = {
             id: "trip_" + Date.now(),
-            name, startDate, endDate, dailyBudget, items: []
+            name, startDate, endDate, totalBudget, items: []
           };
           st.initialized = true;
           st.trips.push(newTrip);
           st.activeTripId = newTrip.id;
         });
         if (res.ok) {
-          currentDayNum = 1;
+          currentDayNum = 0;
           closeModal("tripModal");
           renderUI();
           showToast(t.msgSaved);
@@ -2746,24 +2927,20 @@
           const parsed = JSON.parse(ev.target.result);
 
           if (parsed && parsed.app === "TABILOG" && parsed.trip && Array.isArray(parsed.trip.items)) {
-            const importedTrip = {
-              id: "imported_" + Date.now(),
-              name: parsed.trip.name || "가져온 여행",
-              startDate: parsed.trip.startDate || "2026-12-29",
-              endDate: parsed.trip.endDate || "2027-01-04",
-              dailyBudget: Number(parsed.trip.dailyBudget ?? 15000),
-              items: parsed.trip.items.map((it, i) => normalizeItem(it, i))
-            };
+            const normalizedImported = normalizeTrip({
+              ...parsed.trip,
+              id: "imported_" + Date.now()
+            });
             const res = commitState((st) => {
               st.initialized = true;
-              st.trips.push(importedTrip);
-              st.activeTripId = importedTrip.id;
+              st.trips.push(normalizedImported);
+              st.activeTripId = normalizedImported.id;
             });
             if (res.ok) {
               currentDayNum = 0;
               switchMobileTab("schedule");
               renderUI();
-              showToast(t.msgImportedAsNew(importedTrip.name));
+              showToast(t.msgImportedAsNew(normalizedImported.name));
             }
             return;
           }
@@ -2788,7 +2965,7 @@
                   <div class="form-group"><label>${t.lblStartDate}</label><input type="date" id="legStart" value="${defaultStart}"></div>
                   <div class="form-group"><label>${t.lblEndDate}</label><input type="date" id="legEnd" value="${defaultEnd}"></div>
                 </div>
-                <div class="form-group"><label>${t.lblDailyBudget}</label><input type="number" id="legBudget" value="15000" min="0"></div>
+                <div class="form-group"><label>${t.lblTotalTripBudget}</label><input type="number" id="legTotalBudget" value="300000" min="0"></div>
               `,
               buttons: [
                 { label: t.btnCancel, cls: "btn-secondary", onClick: () => closeModal("customDialogModal") },
@@ -2800,7 +2977,7 @@
                     const lName = document.getElementById("legName").value.trim() || "가져온 일본 여행";
                     const lStart = document.getElementById("legStart").value || defaultStart;
                     const lEnd = document.getElementById("legEnd").value || defaultEnd;
-                    const lBudget = Number(document.getElementById("legBudget").value || 15000);
+                    const lTotalBudget = Math.max(0, Math.round(Number(document.getElementById("legTotalBudget").value || 0)));
                     if (new Date(lEnd) < new Date(lStart)) {
                       alert(t.msgDateErr);
                       return;
@@ -2810,7 +2987,7 @@
                       name: lName,
                       startDate: lStart,
                       endDate: lEnd,
-                      dailyBudget: lBudget,
+                      totalBudget: lTotalBudget,
                       items: parsed.map((it, i) => normalizeItem(it, i))
                     };
                     const res = commitState((st) => {
@@ -2840,41 +3017,6 @@
       reader.readAsText(file);
     }
 
-    function getNotionDayStr(dayNum) {
-      return (dayNum <= 12 || dayNum === 14 || dayNum === 15) ? `${dayNum}일차` : `${dayNum}일`;
-    }
-
-    function downloadNotionCSV() {
-      const trip = getActiveTrip();
-      if (!trip) return;
-      const sorted = [...trip.items].sort((a, b) => Number(a.dayNum) - Number(b.dayNum));
-      const header = "활동,날짜,시간,장소,유형,상태,예상 비용,예약됨,비고";
-      const rows = sorted.map(s => {
-        const dayStr = getNotionDayStr(Number(s.dayNum));
-        const placeVal = s.noPlace ? "교통패스/기타" : (s.place || "");
-        const noteVal = [s.address, s.note].filter(Boolean).join(" | ");
-        return `"${(s.title||"").replace(/"/g, '""')}","${dayStr}","${(s.time||"").replace(/"/g, '""')}","${placeVal.replace(/"/g, '""')}","${s.type}","${s.booked ? "예약 완료" : "계획 중"}",${s.cost || 0},"${s.booked ? "Yes" : "No"}","${noteVal.replace(/"/g, '""')}"`;
-      });
-      triggerCsvDownload([header, ...rows].join("\n"), "tabilog_notion_export.csv");
-    }
-
-    function downloadNotionSampleCSV() {
-      const sample = [
-        "활동,날짜,시간,장소,유형,상태,예상 비용,예약됨,비고",
-        '"간사이 라피트 패스","1일차","09:30","교통패스/기타","교통","예약 완료",2600,"Yes","난바역 교환"',
-        '"구로몬시장 해산물 점심","1일차","12:30","구로몬시장","식사","계획 중",2800,"No","참치 덮밥"'
-      ].join("\n");
-      triggerCsvDownload(sample, "tabilog_notion_sample.csv");
-    }
-
-    function triggerCsvDownload(csvBody, filename) {
-      const blob = new Blob(["\uFEFF" + csvBody], { type: "text/csv;charset=utf-8;" });
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(blob);
-      link.download = filename;
-      link.click();
-    }
-
     function showToast(msg, allowUndo = false) {
       const el = document.getElementById("toast");
       const msgEl = document.getElementById("toastMsg");
@@ -2890,8 +3032,7 @@
       }, allowUndo ? 5000 : 3000);
     }
 
-    const initialTodayDay = detectJapanTodayDayNum(getActiveTrip());
-    if (initialTodayDay > 0) currentDayNum = initialTodayDay;
+    currentDayNum = 0;
     switchMobileTab("map");
     renderUI();
   </script>
