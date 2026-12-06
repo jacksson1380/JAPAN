@@ -93,7 +93,6 @@
     }
     .trip-switcher-title { font-size: 13px; font-weight: 800; color: var(--text-main) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .trip-switcher-caret { font-size: 10px; color: var(--text-sub) !important; flex-shrink: 0; }
-    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .icon-btn {
       width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--border);
       background: #FFFFFF !important; color: var(--text-main) !important;
@@ -121,6 +120,7 @@
     body[data-active-tab="explore"] #viewExplore { display: flex; }
     body[data-active-tab="map"] #viewMap { display: flex; }
     body[data-active-tab="schedule"] #viewSchedule { display: flex; }
+    body[data-active-tab="chat"] #viewChat { display: flex; }
     body[data-active-tab="qa"] #viewQa { display: flex; }
     body[data-active-tab="my"] #viewMy { display: flex; }
 
@@ -139,137 +139,85 @@
     .pill-btn.primary { border-color: var(--green-deep); background: var(--green-deep) !important; color: #FFFFFF !important; }
     .pill-btn.soft { border-color: var(--green-border); background: var(--green-tint) !important; color: var(--green-deep) !important; }
 
-    .schedule-planner-drawer {
+    /* 일정 상단 드럼통 퀵 셀렉터 */
+    .drum-bar-wrap {
       background: #FFFFFF !important;
       border-bottom: 1px solid var(--border);
-      padding: 9px 12px;
+      padding: 8px 12px;
       flex-shrink: 0;
     }
-    .planner-carousel {
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
-      padding-bottom: 2px;
-    }
-    .planner-carousel::-webkit-scrollbar { display: none; }
-    .planner-slide {
-      flex: 0 0 92%;
-      max-width: 440px;
-      scroll-snap-align: start;
-      background: var(--bg-surface) !important;
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 10px 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-    .planner-slide-head {
+    .drum-bar-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
+      margin-bottom: 6px;
     }
-    .planner-step-badge {
+    .drum-bar-title {
       font-size: 11.5px;
       font-weight: 900;
       color: var(--text-main) !important;
     }
-    .planner-sub-hint {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--text-sub) !important;
-    }
-    .days-pill-row {
-      display: flex;
-      gap: 5px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .days-pill-row::-webkit-scrollbar { display: none; }
-    .day-count-chip {
-      flex-shrink: 0;
-      padding: 6px 11px;
-      border-radius: 999px;
+    .drum-machine-box {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr auto;
+      gap: 8px;
+      align-items: center;
+      background: linear-gradient(180deg, #F1F5F9 0%, #FFFFFF 50%, #F1F5F9 100%) !important;
       border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px 8px;
+    }
+    .drum-reel-wrap {
+      position: relative;
+      height: 68px;
+      overflow: hidden;
+      border-radius: 9px;
       background: #FFFFFF !important;
-      color: var(--text-sub) !important;
-      font-size: 11.5px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .day-count-chip.selected {
-      background: var(--green-deep) !important;
-      border-color: var(--green-deep);
-      color: #FFFFFF !important;
-    }
-    .region-slide-row {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .region-slide-row::-webkit-scrollbar { display: none; }
-    .region-chip {
-      flex-shrink: 0;
-      padding: 6px 11px;
-      border-radius: 999px;
       border: 1px solid var(--border);
-      background: #FFFFFF !important;
-      color: var(--text-main) !important;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
     }
-    .region-chip.selected {
-      background: var(--green-tint) !important;
-      border-color: var(--green-deep);
-      color: var(--green-deep) !important;
-      font-weight: 800;
-    }
-    .city-row {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .city-row::-webkit-scrollbar { display: none; }
-    .city-chip {
-      flex-shrink: 0;
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #FFFFFF !important;
-      color: var(--text-sub) !important;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .city-chip.selected {
-      background: var(--green-deep) !important;
-      color: #FFFFFF !important;
-      border-color: var(--green-deep);
-    }
-    .map-preview-banner {
+    .drum-reel-highlight {
       position: absolute;
-      top: 62px;
-      left: 10px;
-      right: 10px;
-      z-index: 23;
-      background: #FFFFFF !important;
-      border: 1.5px solid var(--green-deep);
-      border-radius: 14px;
-      padding: 10px 12px;
-      box-shadow: var(--shadow-md);
-      display: none;
-      flex-direction: column;
-      gap: 7px;
+      left: 4px;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 26px;
+      border-radius: 7px;
+      background: var(--green-tint);
+      border: 1px solid var(--green-border);
+      pointer-events: none;
+      z-index: 1;
     }
-    .map-preview-banner.show { display: flex; }
+    .drum-reel {
+      position: relative;
+      z-index: 2;
+      height: 68px;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      padding: 21px 0;
+      scrollbar-width: none;
+    }
+    .drum-reel::-webkit-scrollbar { display: none; }
+    .drum-slot {
+      height: 26px;
+      min-height: 26px;
+      scroll-snap-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-sub) !important;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.12s, color 0.12s;
+    }
+    .drum-slot.active {
+      color: var(--green-deep) !important;
+      font-weight: 900;
+      transform: scale(1.04);
+    }
     .spot-cat-pill {
       display: inline-block;
       font-size: 10px;
@@ -281,16 +229,16 @@
       border: 1px solid var(--green-border);
     }
 
-    .composer-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-    .composer-row select.form-input { width: auto; min-width: 90px; }
+    /* 게시판 & 컴팩트 카드 */
     .feed-card {
-      background: #FFFFFF !important; border: 1px solid var(--border); border-radius: 14px;
-      padding: 12px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow-sm);
+      background: #FFFFFF !important; border: 1px solid var(--border); border-radius: 12px;
+      padding: 9px 11px; display: flex; flex-direction: column; gap: 5px; box-shadow: var(--shadow-sm);
+      cursor: pointer;
     }
     .feed-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .board-tag-gray {
-      font-size: 11px;
-      font-weight: 600;
+      font-size: 10.5px;
+      font-weight: 700;
       color: var(--text-sub) !important;
       letter-spacing: -0.1px;
     }
@@ -322,13 +270,13 @@
     .like-heart-btn {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 5px 10px;
+      gap: 4px;
+      padding: 3px 8px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: #FFFFFF !important;
       color: var(--text-main) !important;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -338,12 +286,48 @@
       color: #DC2626 !important;
     }
     .like-heart-btn .heart-glyph {
-      font-size: 13px;
+      font-size: 12px;
       line-height: 1;
       color: #94A3B8;
     }
     .like-heart-btn.liked .heart-glyph {
       color: #DC2626;
+    }
+    .compact-post-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .compact-post-main {
+      min-width: 0;
+      flex: 1;
+    }
+    .feed-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-main) !important;
+      line-height: 1.35;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .feed-meta { font-size: 11px; color: var(--text-sub) !important; }
+    .feed-thumb-sm {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .compact-post-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 4px;
+      border-top: 1px solid #F1F5F9;
     }
     .trip-preview-day {
       border: 1px solid var(--border);
@@ -375,28 +359,23 @@
       color: var(--text-sub) !important;
       padding: 3px 0;
     }
-    .feed-title { font-size: 14px; font-weight: 800; color: var(--text-main) !important; line-height: 1.35; }
-    .feed-meta { font-size: 11px; color: var(--text-sub) !important; }
-    .feed-body-row { display: flex; gap: 10px; align-items: flex-start; }
-    .feed-photo { width: 84px; height: 84px; border-radius: 10px; object-fit: cover; border: 1px solid var(--border); flex-shrink: 0; cursor: zoom-in; }
-    .feed-actions { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-top: 6px; border-top: 1px solid #F1F5F9; flex-wrap: wrap; }
-    .empty-state { text-align: center; padding: 28px 14px; color: var(--text-sub) !important; font-size: 12.5px; line-height: 1.5; }
+    .empty-state { text-align: center; padding: 24px 14px; color: var(--text-sub) !important; font-size: 12.5px; line-height: 1.5; }
 
     .board-hub-card {
       background: #FFFFFF !important;
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 14px;
+      padding: 13px 14px;
       box-shadow: var(--shadow-sm);
     }
     .board-hub-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .board-hub-head h3 {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 900;
       color: var(--text-main) !important;
       letter-spacing: -0.2px;
@@ -414,8 +393,8 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 8px 4px;
-      border-radius: 9px;
+      padding: 7px 4px;
+      border-radius: 8px;
       cursor: pointer;
       transition: background 0.15s;
     }
@@ -423,14 +402,14 @@
       background: var(--bg-surface) !important;
     }
     .board-cat-name {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
       color: var(--text-main) !important;
-      min-width: 82px;
+      min-width: 78px;
       flex-shrink: 0;
     }
     .board-cat-latest {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 500;
       color: var(--text-sub) !important;
       white-space: nowrap;
@@ -440,12 +419,12 @@
       min-width: 0;
     }
     .board-new-dot {
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       border-radius: 50%;
       background: #EF4444;
       color: #FFFFFF !important;
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 900;
       display: inline-flex;
       align-items: center;
@@ -463,30 +442,184 @@
       font-weight: 900;
       color: var(--text-main) !important;
     }
-    .chat-box {
+
+    /* 내 채팅 (에브리타임 레퍼런스 스타일) */
+    .chat-list-header {
+      padding: 12px 14px 8px 14px;
+      background: #FFFFFF !important;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .chat-list-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--text-main) !important;
+      margin-bottom: 10px;
+      letter-spacing: -0.3px;
+    }
+    .chat-filter-pills {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .chat-filter-pills::-webkit-scrollbar { display: none; }
+    .chat-pill-filter {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #F1F5F9 !important;
+      color: var(--text-main) !important;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chat-pill-filter.active {
+      background: #0F172A !important;
+      border-color: #0F172A;
+      color: #FFFFFF !important;
+    }
+    .unread-red-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #EF4444;
+      color: #FFFFFF !important;
+      font-size: 10px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .chat-room-list {
+      flex: 1;
+      overflow-y: auto;
+      background: #FFFFFF !important;
+    }
+    .chat-room-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 13px 14px;
+      border-bottom: 1px solid #F1F5F9;
+      cursor: pointer;
+      background: #FFFFFF !important;
+    }
+    .chat-room-row:hover {
+      background: var(--bg-surface) !important;
+    }
+    .chat-avatar-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+      background: #E2E8F0;
+      color: #64748B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .chat-room-mid {
+      flex: 1;
+      min-width: 0;
+    }
+    .chat-room-name {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--text-main) !important;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .chat-room-preview {
+      font-size: 12px;
+      color: var(--text-sub) !important;
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .chat-room-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .chat-room-date {
+      font-size: 11px;
+      font-weight: 600;
+      color: #94A3B8 !important;
+    }
+
+    /* 실시간 채팅방 내부 화면 */
+    .chat-thread-view {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      flex-direction: column;
+      background: #FFFFFF !important;
+    }
+    .chat-thread-view.open { display: flex; }
+    .chat-thread-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      background: #FFFFFF !important;
+      flex-shrink: 0;
+    }
+    .chat-thread-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      background: var(--bg-surface) !important;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 250px;
-      overflow-y: auto;
-      padding: 8px;
-      background: var(--bg-surface) !important;
-      border: 1px solid var(--border);
-      border-radius: 12px;
     }
     .chat-msg {
-      padding: 8px 10px;
-      border-radius: 10px;
+      padding: 9px 11px;
+      border-radius: 12px;
       background: #FFFFFF !important;
       border: 1px solid var(--border);
-      font-size: 12px;
-      max-width: 85%;
+      font-size: 12.5px;
+      max-width: 82%;
+      align-self: flex-start;
     }
     .chat-msg.mine {
       background: var(--green-tint) !important;
       border-color: var(--green-border);
       align-self: flex-end;
     }
+    .chat-shared-trip-card {
+      margin-top: 5px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #FFFFFF !important;
+      border: 1px solid var(--green-border);
+    }
+    .chat-composer-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-top: 1px solid var(--border);
+      background: #FFFFFF !important;
+      flex-shrink: 0;
+    }
+
+    /* 지도 탭 (상단 검색란만 고정) */
     .map-pane { flex: 1; position: relative; min-height: 240px; background: #F1F5F9; display: flex; flex-direction: column; overflow: hidden; }
     #map { width: 100%; height: 100%; flex: 1; }
     .map-floating-search {
@@ -634,7 +767,7 @@
 
     .pack-add-grid {
       display: grid;
-      grid-template-columns: 112px 1fr;
+      grid-template-columns: 122px 1fr;
       gap: 6px;
       margin-top: 10px;
     }
@@ -746,7 +879,7 @@
     .main-nav {
       background: #FFFFFF !important;
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       flex-shrink: 0;
       z-index: 40;
     }
@@ -755,12 +888,28 @@
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       gap: 2px; cursor: pointer; color: var(--text-sub) !important; position: relative;
     }
-    .nav-btn .ico { font-size: 16px; line-height: 1; }
+    .nav-btn .ico { font-size: 15px; line-height: 1; position: relative; }
     .nav-btn .txt { font-size: 10px; font-weight: 800; white-space: nowrap; }
     .nav-btn.active { color: var(--green-deep) !important; }
     .nav-btn.active::before {
-      content: ""; position: absolute; top: 0; width: 28px; height: 2.5px;
+      content: ""; position: absolute; top: 0; width: 24px; height: 2.5px;
       background: var(--green-deep); border-radius: 0 0 3px 3px;
+    }
+    .nav-unread-dot {
+      position: absolute;
+      top: -4px;
+      right: -11px;
+      min-width: 15px;
+      height: 15px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #EF4444;
+      color: #FFFFFF !important;
+      font-size: 9px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .modal-overlay {
@@ -910,9 +1059,6 @@
           <span class="trip-switcher-caret">▼</span>
         </div>
       </div>
-      <div class="header-actions">
-        <button type="button" class="pill-btn soft" onclick="openChatModal()">💬 채팅</button>
-      </div>
     </header>
     <nav class="day-tabs-bar" id="dayTabsBar"></nav>
     <main class="main-workspace">
@@ -926,14 +1072,12 @@
             <div id="homeFavoriteBoardsList"></div>
           </div>
 
-          <div class="card-box">
-            <div class="card-head">
-              <h3>빠른 시작 · 맞춤 코스 만들기</h3>
-              <button type="button" class="pill-btn primary" onclick="switchMainTab('schedule')">일정 탭에서 조합하기</button>
+          <div class="board-hub-card">
+            <div class="board-hub-head">
+              <h3>실시간 인기글</h3>
+              <button type="button" class="board-hub-more" onclick="switchMainTab('qa')">게시판 ›</button>
             </div>
-            <p class="feed-meta" style="line-height:1.5;">
-              일정 탭 상단의 가로 슬라이드에서 <strong>여행 일수</strong>와 <strong>방문할 지역(복수 선택)</strong>을 고르면 전 지역 관광지·맛집·숙소·교통 데이터를 자동 조합해 지도에서 먼저 확인할 수 있습니다.
-            </p>
+            <div id="homeHotPostsList" style="display:flex; flex-direction:column; gap:7px;"></div>
           </div>
         </div>
       </section>
@@ -946,17 +1090,6 @@
               <button type="button" class="pill-btn primary" style="border-radius:999px;" onclick="searchJapanMapPlaces()" data-i18n="btnSearch">검색</button>
             </div>
             <div class="map-search-results" id="mapSearchResults"></div>
-          </div>
-
-          <div class="map-preview-banner" id="mapRoutePreviewBanner">
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
-              <strong id="mapPreviewBannerTitle" style="font-size:12.5px; color:var(--text-main);">추천 코스 지도 미리보기</strong>
-              <button type="button" class="pill-btn" onclick="cancelComposedMapPreview()">닫기</button>
-            </div>
-            <div id="mapPreviewBannerDesc" style="font-size:11px; color:var(--text-sub); line-height:1.4;"></div>
-            <div style="display:flex; gap:6px;">
-              <button type="button" class="pill-btn primary" style="flex:1; padding:8px;" onclick="confirmCreateFromMapPreview()">이대로 일정 생성하기</button>
-            </div>
           </div>
 
           <div id="map"></div>
@@ -990,43 +1123,28 @@
         </div>
 
         <div class="subtab-panel" id="subPanelItinerary">
-          <div class="schedule-planner-drawer">
-            <div class="planner-carousel" id="plannerCarousel">
-              <div class="planner-slide">
-                <div class="planner-slide-head">
-                  <span class="planner-step-badge">1단계 · 여행 일수 선택</span>
-                  <span class="planner-sub-hint">옆으로 넘겨 지역 선택 →</span>
-                </div>
-                <div class="days-pill-row" id="composeDaysChips"></div>
+          <div class="drum-bar-wrap">
+            <div class="drum-bar-top">
+              <span class="drum-bar-title">드럼통 빠른 선택 (일차 · 지역)</span>
+              <span id="drumSelectionBadge" style="font-size:11px; font-weight:800; color:var(--green-deep);">1일차 · 오사카</span>
+            </div>
+            <div class="drum-machine-box">
+              <div class="drum-reel-wrap">
+                <div class="drum-reel-highlight"></div>
+                <div class="drum-reel" id="drumDayReel"></div>
               </div>
-
-              <div class="planner-slide">
-                <div class="planner-slide-head">
-                  <span class="planner-step-badge">2단계 · 방문할 지역 선택 (복수 가능)</span>
-                  <button type="button" class="pill-btn" style="padding:3px 7px; font-size:10px;" onclick="clearRegionSelection()">초기화</button>
-                </div>
-                <div class="region-slide-row" id="regionChipsContainer"></div>
-                <div class="city-row" id="cityChipsContainer"></div>
+              <div class="drum-reel-wrap">
+                <div class="drum-reel-highlight"></div>
+                <div class="drum-reel" id="drumCityReel"></div>
               </div>
-
-              <div class="planner-slide">
-                <div class="planner-slide-head">
-                  <span class="planner-step-badge">3단계 · 4대 데이터 자동 조합 & 지도 확인</span>
-                  <span class="planner-sub-hint" id="selectedSummaryBadge">3일 · 오사카·교토</span>
-                </div>
-                <div style="display:flex; gap:6px; align-items:center;">
-                  <button type="button" class="pill-btn primary" style="flex:1; padding:8px 10px;" onclick="previewComposedRouteOnMap()">지도에서 코스 미리보기</button>
-                  <button type="button" class="pill-btn soft" style="padding:8px 10px;" onclick="openSpotCatalogModal()">지역 데이터 보기</button>
-                </div>
-              </div>
+              <button type="button" class="pill-btn primary" style="height:68px; padding:0 11px; border-radius:10px; line-height:1.35;" onclick="openDrumCitySpotModal()">장소<br>담기</button>
             </div>
           </div>
 
           <div class="collab-bar">
-            <div style="display:flex; gap:4px; flex-wrap:wrap;">
+            <div style="display:flex; gap:5px; flex-wrap:wrap;">
               <button type="button" class="pill-btn primary" onclick="openScheduleModal()" data-i18n="btnAddShort">+ 일정 추가</button>
               <button type="button" class="pill-btn" onclick="openTripModal()">🗂️ 여행 관리</button>
-              <button type="button" class="pill-btn soft" onclick="copyCurrentTripShareLink()">🔗 링크 공유</button>
             </div>
             <button type="button" class="pill-btn" onclick="openSwapDaysModal()" data-i18n="btnSwapDays">일차 맞바꾸기</button>
           </div>
@@ -1088,12 +1206,15 @@
                 <div class="progress-fill" id="packingProgressBar"></div>
               </div>
               <div class="pack-add-grid">
-                <select id="inPackCategory" class="form-input">
-                  <option value="docs">필수 서류·패스</option>
-                  <option value="tech">전자기기·유심</option>
-                  <option value="clothes">의류·신발</option>
-                  <option value="misc">세면도구·상비약</option>
-                </select>
+                <input type="text" id="inPackCategoryInput" list="packCategorySuggestions" placeholder="카테고리 직접 입력" value="필수 서류·패스">
+                <datalist id="packCategorySuggestions">
+                  <option value="필수 서류·패스"></option>
+                  <option value="전자기기·유심"></option>
+                  <option value="의류·신발"></option>
+                  <option value="세면도구·상비약"></option>
+                  <option value="쇼핑·면세품"></option>
+                  <option value="기타·자유항목"></option>
+                </datalist>
                 <input type="text" id="inPackName" placeholder="준비물 항목명 입력" onkeydown="if(event.key==='Enter'){event.preventDefault(); addPackingItem();}">
               </div>
               <div class="pack-add-subrow">
@@ -1105,8 +1226,44 @@
           </div>
         </div>
       </section>
+
+      <section class="tab-view" id="viewChat">
+        <div id="chatListScreen" style="display:flex; flex-direction:column; flex:1; min-height:0;">
+          <div class="chat-list-header">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+              <h2 class="chat-list-title" style="margin-bottom:0;">내 채팅</h2>
+              <button type="button" class="pill-btn soft" onclick="openNewDirectChatModal()">+ 새 쪽지</button>
+            </div>
+            <div class="chat-filter-pills" id="chatFilterPillsBar"></div>
+          </div>
+          <div class="chat-room-list" id="chatRoomListContainer"></div>
+        </div>
+
+        <div class="chat-thread-view" id="chatThreadScreen">
+          <div class="chat-thread-header">
+            <div style="display:flex; align-items:center; gap:8px; min-width:0; flex:1;">
+              <button type="button" class="pill-btn" onclick="closeChatThread()">‹ 목록</button>
+              <div style="min-width:0; flex:1;">
+                <div id="chatThreadTitle" style="font-size:13.5px; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">채팅방</div>
+                <div id="chatThreadSub" style="font-size:10.5px; color:var(--text-sub); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">실시간 1:1 대화</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:4px; flex-shrink:0;">
+              <button type="button" class="pill-btn soft" onclick="openShareTripToChatModal()">일정 공유</button>
+              <button type="button" class="pill-btn" style="color:var(--danger) !important;" onclick="leaveOrBlockChatRoom()">차단·나가기</button>
+            </div>
+          </div>
+          <div class="chat-thread-messages" id="chatThreadMessages"></div>
+          <div class="chat-composer-bar">
+            <label for="inChatPhotoFile" class="icon-btn" style="margin:0; flex-shrink:0;" title="사진 첨부">📷</label>
+            <input type="file" id="inChatPhotoFile" accept="image/*" style="display:none;" onchange="handleSendChatPhoto(event)">
+            <input type="text" id="inChatMessage" placeholder="메시지를 입력하세요..." onkeydown="if(event.key==='Enter'){event.preventDefault(); sendChatMessage();}">
+            <button type="button" class="pill-btn primary" onclick="sendChatMessage()">전송</button>
+          </div>
+        </div>
+      </section>
       <section class="tab-view" id="viewQa">
-        <div class="scroll-container">
+        <div class="scroll-container" id="qaScrollContainer">
           <div class="card-box" style="padding:11px 12px;">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
               <h3 style="font-size:14.5px; font-weight:900;" data-i18n="qaBoardTitle">게시판</h3>
@@ -1129,13 +1286,13 @@
             <div id="boardCategorySummaryList"></div>
           </div>
 
-          <div class="board-hot-head">
+          <div class="board-hot-head" id="boardPostsAnchor">
             <h3 id="boardCurrentListTitle">최신 · 인기글</h3>
             <div style="display:flex; gap:5px; align-items:center;">
               <select id="boardFeedModeSelect" class="form-input" style="width:auto; padding:4px 8px; font-size:11.5px;" onchange="renderQaBoard()">
                 <option value="all">전체 · 최신순</option>
                 <option value="hot">인기글 (HOT)</option>
-                <option value="recommended">추천 일정·루트</option>
+                <option value="recommended">회원 추천 일정</option>
               </select>
               <select id="qaRegionFilter" class="form-input" style="width:auto; padding:4px 8px; font-size:11.5px;" onchange="renderQaBoard()">
                 <option value="ALL">전체 지역</option>
@@ -1148,7 +1305,7 @@
               </select>
             </div>
           </div>
-          <div id="qaListContainer" style="display:flex; flex-direction:column; gap:8px;"></div>
+          <div id="qaListContainer" style="display:flex; flex-direction:column; gap:7px;"></div>
         </div>
       </section>
 
@@ -1273,6 +1430,10 @@
         <span class="ico">📋</span>
         <span class="txt" data-i18n="navSchedule">일정</span>
       </button>
+      <button type="button" class="nav-btn" id="navChat" onclick="switchMainTab('chat')">
+        <span class="ico">💭<span class="nav-unread-dot" id="navChatUnreadBadge" style="display:none;">0</span></span>
+        <span class="txt" data-i18n="navChat">채팅</span>
+      </button>
       <button type="button" class="nav-btn" id="navQa" onclick="switchMainTab('qa')">
         <span class="ico">💬</span>
         <span class="txt" data-i18n="navQa">게시판</span>
@@ -1291,11 +1452,16 @@
         <button type="button" class="btn-close" onclick="closeModal('authModal')">✕</button>
       </div>
       <p style="font-size:12px; color:var(--text-sub); line-height:1.5; margin-bottom:12px;">
-        Supabase Auth로 로그인하면 게시글·댓글·계정당 좋아요 토글·1:1 및 그룹 채팅·사진 스토리지가 클라우드에 실시간 동기화됩니다.
+        Supabase Auth로 로그인하면 게시글·댓글·좋아요·1:1 채팅·일정 추천 공유·사진 스토리지가 클라우드에 실시간 동기화됩니다.
       </p>
-      <button type="button" class="auth-provider-btn" style="border-color:#BFDBFE; color:#1D4ED8 !important;" onclick="signInWithGoogleSupabase()">
-        <span>G</span>
-        <span>Google 소셜 로그인</span>
+      <button type="button" class="auth-provider-btn" style="border-color:#CBD5E1; color:#0F172A !important;" onclick="signInWithGoogleSupabase()">
+        <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>
+        <span>Google 계정으로 로그인</span>
         <span class="recent-login-badge" id="recentBadgeGoogle" style="display:none;">최근 로그인</span>
       </button>
       <form onsubmit="handleEmailSupabaseAuth(event)">
@@ -1470,28 +1636,6 @@
     </div>
   </div>
 
-  <div class="modal-overlay" id="chatModal">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2>💬 실시간 채팅 (1:1 · 그룹)</h2>
-        <button type="button" class="btn-close" onclick="closeModal('chatModal')">✕</button>
-      </div>
-      <div class="form-row" style="margin-bottom:8px;">
-        <select id="chatRoomSelect" class="form-input" onchange="switchChatRoom(this.value)"></select>
-        <button type="button" class="pill-btn soft" onclick="createChatRoom()">+ 새 방 만들기</button>
-      </div>
-      <div class="form-group">
-        <label>1:1 상대 이메일(또는 닉네임) 입력 시 1:1 방 생성, 비우면 그룹 방 생성</label>
-        <input type="text" id="inChatPeerInput" placeholder="예: friend@example.com (선택)">
-      </div>
-      <div class="chat-box" id="chatMessagesContainer"></div>
-      <div style="display:flex; gap:6px; margin-top:8px;">
-        <input type="text" id="inChatMessage" placeholder="메시지를 입력하세요..." onkeydown="if(event.key==='Enter'){event.preventDefault(); sendChatMessage();}">
-        <button type="button" class="pill-btn primary" onclick="sendChatMessage()">전송</button>
-      </div>
-    </div>
-  </div>
-
   <div class="modal-overlay" id="qaModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -1657,7 +1801,7 @@
 
     const I18N = {
       ko: {
-        navExplore: "홈", navMap: "지도", navSchedule: "일정", navQa: "게시판", navMy: "MY",
+        navExplore: "홈", navMap: "지도", navSchedule: "일정", navChat: "채팅", navQa: "게시판", navMy: "MY",
         subItinerary: "📍 일정", subLedger: "💴 가계부", subPacking: "🧳 준비물",
         qaBoardTitle: "게시판", btnAskQuestion: "+ 글쓰기",
         btnSearch: "검색", btnAdd: "+ 일정 추가", btnAddShort: "+ 일정 추가",
@@ -1694,7 +1838,7 @@
         types: { "식사": "식사", "관광": "관광", "쇼핑": "쇼핑", "이동": "이동", "숙박": "숙박", "여행": "기타/여행" }
       },
       en: {
-        navExplore: "Home", navMap: "Map", navSchedule: "Plan", navQa: "Board", navMy: "MY",
+        navExplore: "Home", navMap: "Map", navSchedule: "Plan", navChat: "Chat", navQa: "Board", navMy: "MY",
         subItinerary: "📍 Plan", subLedger: "💴 Budget", subPacking: "🧳 Packing",
         qaBoardTitle: "Travel Board", btnAskQuestion: "+ New Post",
         btnSearch: "Search", btnAdd: "+ Add Plan", btnAddShort: "+ Add",
@@ -1731,7 +1875,7 @@
         types: { "식사": "Food", "관광": "Sightseeing", "쇼핑": "Shopping", "이동": "Transit", "숙박": "Stay", "여행": "Other" }
       },
       ja: {
-        navExplore: "ホーム", navMap: "地図", navSchedule: "日程", navQa: "掲示板", navMy: "MY",
+        navExplore: "ホーム", navMap: "地図", navSchedule: "日程", navChat: "チャット", navQa: "掲示板", navMy: "MY",
         subItinerary: "📍 日程", subLedger: "💴 家計簿", subPacking: "🧳 持ち物",
         qaBoardTitle: "旅行掲示板", btnAskQuestion: "+ 投稿する",
         btnSearch: "検索", btnAdd: "+ 日程追加", btnAddShort: "+ 追加",
@@ -1769,16 +1913,15 @@
       }
     };
 
-    const REGIONS_DATA = [
-      { id: "간사이", label: "간사이 (오사카·교토·고베·나라)", cities: ["오사카", "교토", "고베", "나라"] },
-      { id: "간토", label: "간토 (도쿄·요코하마·가마쿠라)", cities: ["도쿄", "요코하마", "가마쿠라"] },
-      { id: "규슈/오키나와", label: "규슈·오키나와 (후쿠오카·유후인·나하)", cities: ["후쿠오카", "유후인", "나하"] },
-      { id: "홋카이도/도호쿠", label: "홋카이도·도호쿠 (삿포로·오타루·센다이)", cities: ["삿포로", "오타루", "센다이"] },
-      { id: "주부", label: "주부 (나고야·다카야마·가나자와)", cities: ["나고야", "다카야마", "가나자와"] },
-      { id: "주고쿠/시코쿠", label: "주고쿠·시코쿠 (히로시마·다카마쓰)", cities: ["히로시마", "다카마쓰"] }
+    const ALL_JAPAN_CITIES = [
+      "오사카", "교토", "고베", "나라",
+      "도쿄", "요코하마", "가마쿠라",
+      "후쿠오카", "유후인", "나하",
+      "삿포로", "오타루", "센다이",
+      "나고야", "다카야마", "가나자와",
+      "히로시마", "다카마쓰"
     ];
 
-    /* 전 지역 18개 도시 4대 카테고리(관광지·맛집·숙소·교통) DB */
     const JAPAN_SPOT_DB = {
       "오사카": [
         { name: "도톤보리 글리코상 & 리버워크", category: "관광지", lat: 34.6687, lng: 135.5013, desc: "오사카 대표 야경과 운하 산책 명소", duration: "1시간 30분", cost: 0 },
@@ -1909,14 +2052,7 @@
       { id: "일정·추천", label: "일정·추천" }
     ];
 
-    const FAVORITE_BOARD_IDS = ["질문", "패스·교통", "숙소", "지역", "동행", "양도"];
-
-    const PACKING_CATEGORIES = [
-      { id: "docs", label: "필수 서류·패스" },
-      { id: "tech", label: "전자기기·유심" },
-      { id: "clothes", label: "의류·신발" },
-      { id: "misc", label: "세면도구·상비약" }
-    ];
+    const DEFAULT_PACKING_CATS = ["필수 서류·패스", "전자기기·유심", "의류·신발", "세면도구·상비약"];
 
     function normalizeBoardCategoryName(rawCat) {
       const val = (rawCat || "").trim();
@@ -1927,6 +2063,17 @@
       };
       const mapped = map[val] || val;
       return BOARD_CATEGORIES.some(c => c.id === mapped) ? mapped : "자유게시판";
+    }
+
+    function normalizePackingCategoryName(rawCat) {
+      const val = (rawCat || "").trim();
+      const legacyMap = {
+        "docs": "필수 서류·패스",
+        "tech": "전자기기·유심",
+        "clothes": "의류·신발",
+        "misc": "세면도구·상비약"
+      };
+      return legacyMap[val] || val || "필수 서류·패스";
     }
 
     function createSeedState() {
@@ -1956,36 +2103,18 @@
           }
         ],
         packing: [
-          { id: "p1", cat: "docs", name: "여권 및 비짓재팬웹 QR", memo: "1인 1부", checked: false },
-          { id: "p2", cat: "tech", name: "일본 eSIM / 포켓와이파이 & 보조배터리", memo: "10,000mAh 이상", checked: false },
-          { id: "p3", cat: "clothes", name: "편한 운동화 및 레이어드 외투", memo: "방수·보온", checked: false },
-          { id: "p4", cat: "misc", name: "동전지갑 · 상비약 · 세면도구", memo: "소분 용기", checked: false }
-        ],
-        sharedTrips: [
-          {
-            id: "feed_osaka_3d",
-            title: "오사카·교토 핵심 3일 추천 루트",
-            author: "타비로그 에디터",
-            region: "간사이",
-            city: "오사카",
-            days: 3,
-            likes: 24,
-            likedBy: [],
-            saves: 12,
-            isPublic: true,
-            photo: "",
-            items: [
-              { id: 901, dayNum: 1, endDayNum: 1, dayNums: [1], time: "12:00", title: "도톤보리 점심", place: "도톤보리", address: "Osaka", lat: 34.6687, lng: 135.5013, noPlace: false, type: "식사", cost: 3500, note: "난바 도보 5분" },
-              { id: 902, dayNum: 2, endDayNum: 2, dayNums: [2], time: "10:30", title: "기요미즈데라", place: "기요미즈데라", address: "Kyoto", lat: 34.9949, lng: 135.7850, noPlace: false, type: "관광", cost: 2000, note: "오전 추천" }
-            ]
-          }
+          { id: "p1", cat: "필수 서류·패스", name: "여권 및 비짓재팬웹 QR", memo: "1인 1부", checked: false },
+          { id: "p2", cat: "전자기기·유심", name: "일본 eSIM / 포켓와이파이 & 보조배터리", memo: "10,000mAh 이상", checked: false },
+          { id: "p3", cat: "의류·신발", name: "편한 운동화 및 레이어드 외투", memo: "방수·보온", checked: false },
+          { id: "p4", cat: "세면도구·상비약", name: "동전지갑 · 상비약 · 세면도구", memo: "소분 용기", checked: false }
         ],
         qaPosts: [
           {
             id: "qa_1", category: "일정·추천", region: "간사이", city: "오사카", prefix: "일정·추천",
             title: "연말 오사카·교토 일정 공유해요 (난바·기요미즈데라)",
-            body: "도톤보리와 교토 동선을 묶어 만든 2일 일정입니다. 사전 보기에서 일차별 동선을 확인해 보세요.",
-            author: "사쿠라", createdAt: now - 3600 * 1000, isNew: true, likes: 3, likedBy: [], photo: "",
+            body: "직접 다녀온 도톤보리와 교토 동선을 묶어 공유합니다. 사전 보기에서 일차별 동선을 확인해 보세요.",
+            author: "사쿠라", authorId: "seed_user_sakura", isVerifiedAuthor: true,
+            createdAt: now - 3600 * 1000, isNew: true, likes: 3, likedBy: [], photo: "",
             attachedTrip: {
               name: "오사카·교토 2일 공유 일정",
               days: 2,
@@ -2001,18 +2130,46 @@
             id: "qa_2", category: "질문", region: "간사이", city: "오사카", prefix: "질문",
             title: "오사카 3박 4일 초보 일정 동선 질문드려요",
             body: "첫째 날 공항 도착 후 난바 숙소 체크인하고 바로 도톤보리 가도 괜찮을까요?",
-            author: "여행자", createdAt: now - 7200 * 1000, isNew: true, likes: 2, likedBy: [], photo: "",
+            author: "여행자", authorId: "seed_user_2", isVerifiedAuthor: true,
+            createdAt: now - 7200 * 1000, isNew: true, likes: 2, likedBy: [], photo: "",
             attachedTrip: null,
             comments: [{ id: "c_2", author: "켄지", text: "비행기 지연만 없으면 무난합니다." }]
           },
-          { id: "qa_3", category: "패스·교통", region: "간사이", city: "오사카", prefix: "패스·교통", title: "간사이 쓰루패스 vs ICOCA 중 뭐가 나을까요?", body: "오사카 시내 위주에 교토 1일 다녀오는데 비교해 보고 싶어요.", author: "유이", createdAt: now - 10800 * 1000, isNew: true, likes: 2, likedBy: [], photo: "", attachedTrip: null, comments: [] },
-          { id: "qa_4", category: "숙소", region: "간토", city: "도쿄", prefix: "숙소", title: "신주쿠·우에노 중 공항 리무진/스카이라이너 편한 곳", body: "캐리어 이동이 편한 역세권 비즈니스 호텔 추천 부탁드려요.", author: "사토", createdAt: now - 14400 * 1000, isNew: false, likes: 1, likedBy: [], photo: "", attachedTrip: null, comments: [] },
-          { id: "qa_5", category: "지역", region: "규슈/오키나와", city: "후쿠오카", prefix: "지역", title: "후쿠오카 2박 3일 텐진·하카타·오호리공원 지역 가이드", body: "도보와 지하철만으로 알차게 돌아본 지역 포인트 정리했습니다.", author: "미나", createdAt: now - 18000 * 1000, isNew: false, likes: 1, likedBy: [], photo: "", attachedTrip: null, comments: [] },
-          { id: "qa_6", category: "동행", region: "규슈/오키나와", city: "후쿠오카", prefix: "동행", title: "후쿠오카 야타이 저녁 같이 드실 분 구해요", body: "12월 30일 저녁 나카스 야타이 희망합니다.", author: "민준", createdAt: now - 21600 * 1000, isNew: false, likes: 1, likedBy: [], photo: "", attachedTrip: null, comments: [] },
-          { id: "qa_7", category: "양도", region: "간사이", city: "오사카", prefix: "양도", title: "오사카 난카이 라피트 교환권 양도합니다", body: "일정 변경으로 사용 못 하게 된 바우처 양도 글입니다.", author: "소연", createdAt: now - 25000 * 1000, isNew: false, likes: 2, likedBy: [], photo: "", attachedTrip: null, comments: [] }
+          { id: "qa_3", category: "패스·교통", region: "간사이", city: "오사카", prefix: "패스·교통", title: "간사이 쓰루패스 vs ICOCA 중 뭐가 나을까요?", body: "오사카 시내 위주에 교토 1일 다녀오는데 비교해 보고 싶어요.", author: "유이", authorId: "seed_user_3", isVerifiedAuthor: true, createdAt: now - 10800 * 1000, isNew: true, likes: 2, likedBy: [], photo: "", attachedTrip: null, comments: [] },
+          { id: "qa_4", category: "숙소", region: "간토", city: "도쿄", prefix: "숙소", title: "신주쿠·우에노 중 공항 리무진/스카이라이너 편한 곳", body: "캐리어 이동이 편한 역세권 비즈니스 호텔 추천 부탁드려요.", author: "사토", authorId: "seed_user_4", isVerifiedAuthor: true, createdAt: now - 14400 * 1000, isNew: false, likes: 1, likedBy: [], photo: "", attachedTrip: null, comments: [] },
+          { id: "qa_5", category: "지역", region: "규슈/오키나와", city: "후쿠오카", prefix: "지역", title: "후쿠오카 2박 3일 텐진·하카타·오호리공원 지역 가이드", body: "도보와 지하철만으로 알차게 돌아본 지역 포인트 정리했습니다.", author: "미나", authorId: "seed_user_5", isVerifiedAuthor: true, createdAt: now - 18000 * 1000, isNew: false, likes: 1, likedBy: [], photo: "", attachedTrip: null, comments: [] },
+          { id: "qa_6", category: "동행", region: "규슈/오키나와", city: "후쿠오카", prefix: "동행", title: "후쿠오카 야타이 저녁 같이 드실 분 구해요", body: "12월 30일 저녁 나카스 야타이 희망합니다.", author: "민준", authorId: "seed_user_6", isVerifiedAuthor: true, createdAt: now - 21600 * 1000, isNew: false, likes: 1, likedBy: [], photo: "", attachedTrip: null, comments: [] },
+          { id: "qa_7", category: "양도", region: "간사이", city: "오사카", prefix: "양도", title: "오사카 난카이 라피트 교환권 양도합니다", body: "일정 변경으로 사용 못 하게 된 바우처 양도 글입니다.", author: "소연", authorId: "seed_user_7", isVerifiedAuthor: true, createdAt: now - 25000 * 1000, isNew: false, likes: 2, likedBy: [], photo: "", attachedTrip: null, comments: [] },
+          { id: "qa_8", category: "자유게시판", region: "간토", city: "도쿄", prefix: "자유게시판", title: "도쿄 편의점 야식 조합 공유해 봐요", body: "세븐일레븐 푸딩이랑 계란샌드위치 조합 추천합니다.", author: "하루", authorId: "seed_user_8", isVerifiedAuthor: true, createdAt: now - 28000 * 1000, isNew: false, likes: 1, likedBy: [], photo: "", attachedTrip: null, comments: [] },
+          { id: "qa_9", category: "후기·꿀팁", region: "홋카이도/도호쿠", city: "삿포로", prefix: "후기·꿀팁", title: "겨울 삿포로·오타루 방한 부츠 및 보조배터리 팁", body: "추운 날씨에는 배터리 소모가 빨라 핫팩과 함께 보관하는 게 좋습니다.", author: "지훈", authorId: "seed_user_9", isVerifiedAuthor: true, createdAt: now - 31000 * 1000, isNew: false, likes: 2, likedBy: [], photo: "", attachedTrip: null, comments: [] }
         ],
         chatRooms: [
-          { id: "room_lobby", title: "일본 여행 그룹 라운지", isGroup: true, messages: [] }
+          {
+            id: "room_sample_companion",
+            title: "후쿠오카 야타이 저녁 같이 드실 분 구해요",
+            peerName: "민준",
+            channel: "동행·양도",
+            postId: "qa_6",
+            unreadCount: 1,
+            updatedAt: now - 1200 * 1000,
+            blocked: false,
+            messages: [
+              { id: "m_101", roomId: "room_sample_companion", sender: "민준", senderId: "seed_user_6", text: "안녕하세요! 게시글 보고 연락드렸어요. 12월 30일 7시쯤 괜찮으실까요?", photo: "", sharedTrip: null, createdAt: now - 1200 * 1000 }
+            ]
+          },
+          {
+            id: "room_sample_dm",
+            title: "사쿠라 (오사카·교토 동선 문의)",
+            peerName: "사쿠라",
+            channel: "일반 쪽지",
+            postId: "qa_1",
+            unreadCount: 1,
+            updatedAt: now - 3600 * 1000,
+            blocked: false,
+            messages: [
+              { id: "m_102", roomId: "room_sample_dm", sender: "사쿠라", senderId: "seed_user_sakura", text: "공유한 일정 참고해서 즐거운 여행 되세요!", photo: "", sharedTrip: null, createdAt: now - 3600 * 1000 }
+            ]
+          }
         ]
       };
     }
@@ -2098,23 +2255,31 @@
               ...p,
               category: cat,
               prefix: cat,
+              isVerifiedAuthor: p.isVerifiedAuthor !== false,
               likedBy: Array.isArray(p.likedBy) ? p.likedBy : [],
               attachedTrip: p.attachedTrip || null
             };
           })
         : seed.qaPosts;
-      const sharedTrips = Array.isArray(raw.sharedTrips) && raw.sharedTrips.length > 0
-        ? raw.sharedTrips.map(st => ({ ...st, likedBy: Array.isArray(st.likedBy) ? st.likedBy : [] }))
-        : seed.sharedTrips;
+
       const chatRooms = Array.isArray(raw.chatRooms) && raw.chatRooms.length > 0
-        ? raw.chatRooms
+        ? raw.chatRooms.map(r => ({
+            id: r.id || ("room_" + Math.random().toString(36).slice(2, 8)),
+            title: r.title || "1:1 대화",
+            peerName: r.peerName || r.title || "상대방",
+            channel: ["동행·양도", "일반 쪽지"].includes(r.channel) ? r.channel : "일반 쪽지",
+            postId: r.postId || "",
+            unreadCount: Math.max(0, Number(r.unreadCount) || 0),
+            updatedAt: Number(r.updatedAt) || Date.now(),
+            blocked: Boolean(r.blocked),
+            messages: Array.isArray(r.messages) ? r.messages : []
+          }))
         : seed.chatRooms;
 
-      const validPackCats = new Set(PACKING_CATEGORIES.map(c => c.id));
       const packing = Array.isArray(raw.packing) && raw.packing.length > 0
         ? raw.packing.map(p => ({
             id: p.id || ("p_" + Math.random().toString(36).slice(2, 7)),
-            cat: validPackCats.has(p.cat) ? p.cat : "misc",
+            cat: normalizePackingCategoryName(p.cat),
             name: p.name || "",
             memo: p.memo || "",
             checked: Boolean(p.checked)
@@ -2132,7 +2297,6 @@
         activeTripId,
         trips,
         packing,
-        sharedTrips,
         qaPosts,
         chatRooms
       };
@@ -2185,12 +2349,11 @@
     let selectedId = null;
     let verifiedLocation = null;
     let compressedPhotoData = "";
-    let selectedRegions = new Set();
-    let selectedCities = new Set(["오사카", "교토"]);
-    let selectedComposeDays = 3;
-    let mapPreviewRouteDraft = null;
+    let drumSelectedDay = 1;
+    let drumSelectedCity = "오사카";
     let activeBoardCategory = "ALL";
-    let activeChatRoomId = appState.chatRooms[0]?.id || "room_lobby";
+    let activeChatFilter = "ALL";
+    let openChatRoomId = "";
     let toastTimer = null;
     let dragSrcItemId = null;
 
@@ -2225,7 +2388,6 @@
       if (!tripId) return;
       const res = commitState((st) => { st.activeTripId = tripId; });
       if (res.ok) {
-        mapPreviewRouteDraft = null;
         currentDayNum = 0;
         selectedId = null;
         mapDragged = false;
@@ -2284,6 +2446,144 @@
       window.addEventListener("touchend", onPointerUp);
     }
 
+    /* 일정 상단 드럼통 휠 피커 */
+    function renderDrumQuickReels() {
+      const trip = getActiveTrip();
+      const totalDays = trip ? getTripDaysCount(trip) : 7;
+      if (drumSelectedDay > totalDays) drumSelectedDay = 1;
+
+      const dayItems = Array.from({ length: totalDays }, (_, i) => i + 1);
+      const dayReel = document.getElementById("drumDayReel");
+      const cityReel = document.getElementById("drumCityReel");
+      const badge = document.getElementById("drumSelectionBadge");
+
+      if (dayReel) {
+        dayReel.innerHTML = dayItems.map(d =>
+          `<div class="drum-slot ${d === drumSelectedDay ? "active" : ""}" data-val="${d}">${d}일차</div>`
+        ).join("");
+        const slotH = 26;
+        dayReel.scrollTop = Math.max(0, dayItems.indexOf(drumSelectedDay)) * slotH;
+        dayReel.querySelectorAll(".drum-slot").forEach((el, idx) => {
+          el.onclick = () => {
+            drumSelectedDay = dayItems[idx];
+            currentDayNum = drumSelectedDay;
+            dayReel.scrollTo({ top: idx * slotH, behavior: "smooth" });
+            renderAllViews();
+          };
+        });
+        let t1 = null;
+        dayReel.onscroll = () => {
+          clearTimeout(t1);
+          t1 = setTimeout(() => {
+            const idx = Math.max(0, Math.min(dayItems.length - 1, Math.round(dayReel.scrollTop / slotH)));
+            dayReel.scrollTo({ top: idx * slotH, behavior: "smooth" });
+            if (dayItems[idx] !== drumSelectedDay) {
+              drumSelectedDay = dayItems[idx];
+              currentDayNum = drumSelectedDay;
+              renderAllViews();
+            }
+          }, 90);
+        };
+      }
+
+      if (cityReel) {
+        cityReel.innerHTML = ALL_JAPAN_CITIES.map(c =>
+          `<div class="drum-slot ${c === drumSelectedCity ? "active" : ""}" data-val="${c}">${c}</div>`
+        ).join("");
+        const slotH = 26;
+        cityReel.scrollTop = Math.max(0, ALL_JAPAN_CITIES.indexOf(drumSelectedCity)) * slotH;
+        cityReel.querySelectorAll(".drum-slot").forEach((el, idx) => {
+          el.onclick = () => {
+            drumSelectedCity = ALL_JAPAN_CITIES[idx];
+            cityReel.scrollTo({ top: idx * slotH, behavior: "smooth" });
+            renderDrumQuickReels();
+          };
+        });
+        let t2 = null;
+        cityReel.onscroll = () => {
+          clearTimeout(t2);
+          t2 = setTimeout(() => {
+            const idx = Math.max(0, Math.min(ALL_JAPAN_CITIES.length - 1, Math.round(cityReel.scrollTop / slotH)));
+            cityReel.scrollTo({ top: idx * slotH, behavior: "smooth" });
+            if (ALL_JAPAN_CITIES[idx] !== drumSelectedCity) {
+              drumSelectedCity = ALL_JAPAN_CITIES[idx];
+              renderDrumQuickReels();
+            }
+          }, 90);
+        };
+      }
+
+      if (badge) {
+        badge.textContent = `${drumSelectedDay}일차 · ${drumSelectedCity}`;
+      }
+    }
+
+    function openDrumCitySpotModal() {
+      const city = drumSelectedCity || "오사카";
+      const day = drumSelectedDay || 1;
+      const spots = JAPAN_SPOT_DB[city] || [];
+      document.getElementById("cityDetailTitle").textContent = `${day}일차에 담기 · ${city} 장소 목록`;
+      document.getElementById("cityDetailBody").innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:7px;">
+          ${spots.map(sp => {
+            const escCity = city.replace(/'/g, "\\'");
+            const escName = sp.name.replace(/'/g, "\\'");
+            return `
+              <div style="border:1px solid var(--border); border-radius:10px; padding:9px 10px; background:var(--bg-surface);">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                  <span class="spot-cat-pill">${sp.category}</span>
+                  <span class="feed-meta">소요 ${sp.duration}</span>
+                </div>
+                <div style="font-weight:800; margin-top:4px;">${sp.name}</div>
+                <div class="feed-meta" style="margin-top:2px;">${sp.desc}</div>
+                <div style="margin-top:6px; display:flex; justify-content:space-between; align-items:center;">
+                  <span class="feed-meta">예상 ¥${Number(sp.cost || 0).toLocaleString()}</span>
+                  <button type="button" class="pill-btn primary" onclick="quickAddDrumSpot('${escCity}', '${escName}', ${day}); closeModal('cityDetailModal');">+ ${day}일차에 추가</button>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+      openModal("cityDetailModal");
+    }
+
+    function mapSpotCatToScheduleType(cat) {
+      if (cat === "맛집") return "식사";
+      if (cat === "숙소") return "숙박";
+      if (cat === "교통") return "이동";
+      return "관광";
+    }
+
+    function quickAddDrumSpot(city, spotName, targetDay) {
+      const trip = getActiveTrip();
+      if (!trip) return;
+      const spot = (JAPAN_SPOT_DB[city] || []).find(s => s.name === spotName);
+      if (!spot) return;
+      const d = Math.max(1, Number(targetDay) || 1);
+      const res = commitState((st) => {
+        const tr = st.trips.find(x => x.id === trip.id);
+        tr.items.push(normalizeItem({
+          id: Date.now(),
+          dayNum: d,
+          title: spot.name,
+          place: spot.name,
+          address: `${city}, Japan`,
+          lat: spot.lat,
+          lng: spot.lng,
+          type: mapSpotCatToScheduleType(spot.category),
+          cost: Number(spot.cost || 0),
+          note: `[${spot.category}] ${spot.desc} (${spot.duration})`
+        }));
+      });
+      if (res.ok) {
+        currentDayNum = d;
+        renderAllViews();
+        showToast(`✅ ${d}일차에 '${spot.name}'을 추가했습니다.`);
+      }
+    }
+
+    /* 12시간제 휠 시각 피커 */
     let wheelState = { ampm: "오후", hour12: 1, minute: 30 };
 
     function parseTimeToWheel(val) {
@@ -2602,6 +2902,8 @@
                 title: p.title,
                 body: p.body,
                 author: p.author_name || "여행자",
+                authorId: p.user_id ? `sb:${p.user_id}` : "",
+                isVerifiedAuthor: Boolean(p.user_id),
                 createdAt: new Date(p.created_at).getTime() || Date.now(),
                 isNew: (Date.now() - (new Date(p.created_at).getTime() || Date.now())) < 86400000,
                 likes: postLikes.length,
@@ -2617,17 +2919,40 @@
         const { data: msgs } = await sb.from("chat_messages").select("*").order("created_at", { ascending: true });
         if (Array.isArray(msgs)) {
           commitState((st) => {
-            const lobby = st.chatRooms.find(r => r.id === "room_lobby") || { id: "room_lobby", title: "일본 여행 그룹 라운지", isGroup: true, messages: [] };
-            lobby.messages = msgs.map(m => ({
-              id: m.id,
-              roomId: m.room_id || "room_lobby",
-              sender: m.sender_name || "여행자",
-              senderId: m.sender_id,
-              text: m.content,
-              createdAt: new Date(m.created_at).getTime() || Date.now()
-            }));
-            if (!st.chatRooms.some(r => r.id === "room_lobby")) st.chatRooms.unshift(lobby);
-            else st.chatRooms = st.chatRooms.map(r => r.id === "room_lobby" ? lobby : r);
+            msgs.forEach(m => {
+              const rId = m.room_id || "room_sample_dm";
+              let room = st.chatRooms.find(r => r.id === rId);
+              if (!room) {
+                room = {
+                  id: rId,
+                  title: m.room_title || m.sender_name || "실시간 1:1 대화",
+                  peerName: m.sender_name || "상대방",
+                  channel: m.channel || "일반 쪽지",
+                  postId: m.post_id || "",
+                  unreadCount: 0,
+                  updatedAt: Date.now(),
+                  blocked: false,
+                  messages: []
+                };
+                st.chatRooms.unshift(room);
+              }
+              if (!room.messages.some(x => x.id === m.id)) {
+                room.messages.push({
+                  id: m.id,
+                  roomId: rId,
+                  sender: m.sender_name || "여행자",
+                  senderId: m.sender_id ? `sb:${m.sender_id}` : "",
+                  text: m.content || "",
+                  photo: m.photo_url || "",
+                  sharedTrip: m.shared_trip || null,
+                  createdAt: new Date(m.created_at).getTime() || Date.now()
+                });
+                room.updatedAt = new Date(m.created_at).getTime() || Date.now();
+                if (openChatRoomId !== rId && supabaseUser && m.sender_id !== supabaseUser.id) {
+                  room.unreadCount = (room.unreadCount || 0) + 1;
+                }
+              }
+            });
           });
         }
         renderAllViews();
@@ -2664,7 +2989,7 @@
 
     function switchMainTab(tab) {
       document.body.setAttribute("data-active-tab", tab);
-      ["explore", "map", "schedule", "qa", "my"].forEach(k => {
+      ["explore", "map", "schedule", "chat", "qa", "my"].forEach(k => {
         const btn = document.getElementById("nav" + k.charAt(0).toUpperCase() + k.slice(1));
         if (btn) btn.classList.toggle("active", k === tab);
       });
@@ -2717,6 +3042,7 @@
 
     function selectDay(dayNum) {
       currentDayNum = dayNum;
+      if (dayNum > 0) drumSelectedDay = dayNum;
       selectedId = null;
       renderAllViews();
     }
@@ -2773,212 +3099,7 @@
       document.getElementById("photoLightbox").classList.remove("open");
     }
 
-    /* 일정 탭 슬라이드형 1단계(일수) -> 2단계(복수 지역) -> 지도 미리보기 -> 일정 생성 */
-    function renderScheduleSlidePlanner() {
-      const daysWrap = document.getElementById("composeDaysChips");
-      if (daysWrap) {
-        const dayOptions = [1, 2, 3, 4, 5, 6, 7];
-        daysWrap.innerHTML = dayOptions.map(d => {
-          const sel = selectedComposeDays === d ? "selected" : "";
-          const label = d === 1 ? "당일(1일)" : `${d - 1}박 ${d}일`;
-          return `<button type="button" class="day-count-chip ${sel}" onclick="selectComposeDays(${d})">${label}</button>`;
-        }).join("");
-      }
-
-      const rWrap = document.getElementById("regionChipsContainer");
-      const cWrap = document.getElementById("cityChipsContainer");
-      if (rWrap) {
-        rWrap.innerHTML = REGIONS_DATA.map(r => {
-          const active = selectedRegions.has(r.id) ? "selected" : "";
-          return `<button type="button" class="region-chip ${active}" onclick="toggleRegion('${r.id}')">${r.label}</button>`;
-        }).join("");
-      }
-
-      const activeRegions = selectedRegions.size > 0
-        ? REGIONS_DATA.filter(r => selectedRegions.has(r.id))
-        : REGIONS_DATA;
-      const cities = activeRegions.flatMap(r => r.cities);
-      if (cWrap) {
-        cWrap.innerHTML = cities.map(c => {
-          const sel = selectedCities.has(c) ? "selected" : "";
-          return `<button type="button" class="city-chip ${sel}" onclick="toggleCitySelection('${c}')">${c}</button>`;
-        }).join("");
-      }
-
-      const sumEl = document.getElementById("selectedSummaryBadge");
-      if (sumEl) {
-        const chosen = selectedCities.size > 0 ? Array.from(selectedCities).join("·") : "오사카·교토";
-        sumEl.textContent = `${selectedComposeDays}일 · ${chosen}`;
-      }
-    }
-
-    function selectComposeDays(days) {
-      selectedComposeDays = Math.max(1, Number(days) || 3);
-      renderScheduleSlidePlanner();
-      const carousel = document.getElementById("plannerCarousel");
-      if (carousel && carousel.children[1]) {
-        carousel.scrollTo({ left: carousel.children[1].offsetLeft, behavior: "smooth" });
-      }
-    }
-
-    function toggleRegion(rId) {
-      if (selectedRegions.has(rId)) selectedRegions.delete(rId);
-      else selectedRegions.add(rId);
-      renderScheduleSlidePlanner();
-    }
-
-    function toggleCitySelection(city) {
-      if (selectedCities.has(city)) selectedCities.delete(city);
-      else selectedCities.add(city);
-      renderScheduleSlidePlanner();
-    }
-
-    function clearRegionSelection() {
-      selectedRegions.clear();
-      selectedCities.clear();
-      renderScheduleSlidePlanner();
-    }
-
-    function mapSpotCatToScheduleType(cat) {
-      if (cat === "맛집") return "식사";
-      if (cat === "숙소") return "숙박";
-      if (cat === "교통") return "이동";
-      return "관광";
-    }
-
-    function openSpotCatalogModal() {
-      const targetCities = selectedCities.size > 0 ? Array.from(selectedCities) : ["오사카", "교토"];
-      document.getElementById("cityDetailTitle").textContent = `${targetCities.join(" · ")} 4대 여행 데이터`;
-      document.getElementById("cityDetailBody").innerHTML = targetCities.map(city => {
-        const spots = JAPAN_SPOT_DB[city] || [];
-        return `
-          <div style="margin-bottom:12px;">
-            <div style="font-size:13px; font-weight:900; color:var(--text-main); margin-bottom:6px;">${city}</div>
-            <div style="display:flex; flex-direction:column; gap:6px;">
-              ${spots.map(sp => {
-                const escCity = city.replace(/'/g, "\\'");
-                const escName = sp.name.replace(/'/g, "\\'");
-                return `
-                  <div style="border:1px solid var(--border); border-radius:10px; padding:8px 10px; background:var(--bg-surface);">
-                    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-                      <span class="spot-cat-pill">${sp.category}</span>
-                      <span class="feed-meta">추천 소요: ${sp.duration}</span>
-                    </div>
-                    <div style="font-weight:800; margin-top:4px;">${sp.name}</div>
-                    <div class="feed-meta" style="margin-top:2px;">${sp.desc}</div>
-                    <div style="margin-top:6px; display:flex; justify-content:space-between; align-items:center;">
-                      <span class="feed-meta">예상 ¥${Number(sp.cost || 0).toLocaleString()}</span>
-                      <button type="button" class="pill-btn soft" onclick="quickAddCatalogSpot('${escCity}', '${escName}'); closeModal('cityDetailModal');">+ 내 일정에 추가</button>
-                    </div>
-                  </div>
-                `;
-              }).join("")}
-            </div>
-          </div>
-        `;
-      }).join("");
-      openModal("cityDetailModal");
-    }
-
-    function quickAddCatalogSpot(city, spotName) {
-      const trip = getActiveTrip();
-      if (!trip) return;
-      const spot = (JAPAN_SPOT_DB[city] || []).find(s => s.name === spotName);
-      if (!spot) return;
-      const targetDay = currentDayNum > 0 ? currentDayNum : 1;
-      const res = commitState((st) => {
-        const tr = st.trips.find(x => x.id === trip.id);
-        tr.items.push(normalizeItem({
-          id: Date.now(),
-          dayNum: targetDay,
-          title: spot.name,
-          place: spot.name,
-          address: `${city}, Japan`,
-          lat: spot.lat,
-          lng: spot.lng,
-          type: mapSpotCatToScheduleType(spot.category),
-          cost: Number(spot.cost || 0),
-          note: `[${spot.category}] ${spot.desc} (소요 ${spot.duration})`
-        }));
-      });
-      if (res.ok) {
-        renderAllViews();
-        showToast(`✅ ${targetDay}일차에 '${spot.name}'을 추가했습니다.`);
-      }
-    }
-
-    function buildMultiRegionComposedDraft() {
-      const days = Math.max(1, Number(selectedComposeDays || 3));
-      const targetCities = selectedCities.size > 0 ? Array.from(selectedCities) : ["오사카", "교토"];
-      const timeSlots = ["09:30", "12:00", "14:30", "18:00", "20:30"];
-      const items = [];
-
-      for (let d = 1; d <= days; d++) {
-        const city = targetCities[(d - 1) % targetCities.length];
-        const citySpots = JAPAN_SPOT_DB[city] || JAPAN_SPOT_DB["오사카"];
-        const transit = citySpots.find(s => s.category === "교통");
-        const sights = citySpots.filter(s => s.category === "관광지");
-        const food = citySpots.find(s => s.category === "맛집");
-        const stay = citySpots.find(s => s.category === "숙소");
-
-        const dayCandidates = [];
-        if (d === 1 && transit) dayCandidates.push(transit);
-        if (sights[0]) dayCandidates.push(sights[0]);
-        if (food) dayCandidates.push(food);
-        if (sights[1]) dayCandidates.push(sights[1]);
-        if (stay) dayCandidates.push(stay);
-
-        dayCandidates.forEach((sp, idx) => {
-          items.push(normalizeItem({
-            id: Date.now() + d * 100 + idx,
-            dayNum: d,
-            endDayNum: d,
-            dayNums: [d],
-            time: timeSlots[idx % timeSlots.length],
-            title: `[${city}] ${sp.name}`,
-            place: sp.name,
-            address: `${city}, Japan`,
-            lat: sp.lat,
-            lng: sp.lng,
-            noPlace: false,
-            type: mapSpotCatToScheduleType(sp.category),
-            cost: Number(sp.cost || 0),
-            note: `${sp.category} · ${sp.desc} (${sp.duration})`
-          }));
-        });
-      }
-
-      const sumCost = items.reduce((acc, x) => acc + Number(x.cost || 0), 0);
-      return {
-        name: `${targetCities.join("·")} ${days}일 맞춤 코스`,
-        days,
-        cities: targetCities,
-        totalBudget: Math.max(sumCost * 2, days * 45000),
-        items
-      };
-    }
-
-    function previewComposedRouteOnMap() {
-      mapPreviewRouteDraft = buildMultiRegionComposedDraft();
-      currentDayNum = 0;
-      selectedId = null;
-      mapDragged = false;
-      switchMainTab("map");
-      showToast("지도에서 일차별 핀과 이동 경로선을 확인한 뒤 [이대로 일정 생성하기]를 눌러주세요.");
-    }
-
-    function cancelComposedMapPreview() {
-      mapPreviewRouteDraft = null;
-      renderAllViews();
-    }
-
-    function confirmCreateFromMapPreview() {
-      if (!mapPreviewRouteDraft) return;
-      const draft = mapPreviewRouteDraft;
-      mapPreviewRouteDraft = null;
-      commitTripDraftToMyTrips(draft);
-    }
-
+    /* 첨부 일정 사전 보기 모달 -> 내 일정에 담기 */
     function openTripPreviewModal(tripData) {
       if (!tripData) return;
       const titleEl = document.getElementById("tripPreviewModalTitle");
@@ -2989,7 +3110,7 @@
       const items = Array.isArray(tripData.items) ? tripData.items : [];
       const dayCount = Math.max(1, Number(tripData.days) || Math.max(...items.map(i => Number(i.dayNum || 1)), 1));
 
-      titleEl.textContent = `일정 사전 보기 · ${tripData.name || "추천 여행 일정"}`;
+      titleEl.textContent = `일정 사전 보기 · ${tripData.name || "공유 여행 일정"}`;
       metaEl.textContent = `총 ${dayCount}일 일정 · 동선 항목 ${items.length}개`;
 
       const groupedByDay = Array.from({ length: dayCount }, (_, idx) => {
@@ -3049,7 +3170,7 @@
       const res = commitState((st) => {
         const newTrip = normalizeTrip({
           id: "trip_" + Date.now(),
-          name: att.name || "추천 여행 일정",
+          name: att.name || "공유받은 여행 일정",
           startDate: startIso,
           endDate: endIso,
           totalBudget: Number(att.totalBudget || 200000),
@@ -3061,7 +3182,7 @@
       if (res.ok) {
         currentDayNum = 0;
         switchMainTab("schedule");
-        showToast("✅ 내 일정표에 생성되었습니다. 순서 변경·추가·삭제가 가능합니다.");
+        showToast("✅ 내 일정에 담았습니다.");
       }
     }
 
@@ -3076,113 +3197,351 @@
       });
     }
 
-    function openPreviewForSharedTrip(feedId) {
-      const src = (appState.sharedTrips || []).find(x => x.id === feedId);
-      if (!src) return;
-      commitState((st) => {
-        const target = st.sharedTrips.find(x => x.id === feedId);
-        if (target) target.saves = (target.saves || 0) + 1;
-      });
-      openTripPreviewModal({
-        name: src.title,
-        days: src.days || 2,
-        totalBudget: 200000,
-        items: src.items || []
-      });
+    /* 실시간 채팅 탭 & 게시글 연동 1:1 대화방 */
+    function formatChatMmDd(ts) {
+      const d = new Date(ts || Date.now());
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      return `${mm}/${dd}`;
     }
 
-    function copyCurrentTripShareLink() {
-      const trip = getActiveTrip();
-      if (!trip) return;
-      const shareUrl = `${window.location.origin}${window.location.pathname}?trip=${encodeURIComponent(trip.id)}`;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(shareUrl).then(() => showToast("🔗 여행 공유 링크가 복사되었습니다."));
-      } else {
-        showToast("🔗 공유 링크: " + shareUrl);
+    function getUnreadStats() {
+      const rooms = (appState.chatRooms || []).filter(r => !r.blocked);
+      const total = rooms.reduce((s, r) => s + (Number(r.unreadCount) || 0), 0);
+      const comp = rooms.filter(r => r.channel === "동행·양도").reduce((s, r) => s + (Number(r.unreadCount) || 0), 0);
+      const dm = rooms.filter(r => r.channel !== "동행·양도").reduce((s, r) => s + (Number(r.unreadCount) || 0), 0);
+      return { total, comp, dm };
+    }
+
+    function renderChatTab() {
+      const stats = getUnreadStats();
+      const navDot = document.getElementById("navChatUnreadBadge");
+      if (navDot) {
+        if (stats.total > 0) {
+          navDot.style.display = "inline-flex";
+          navDot.textContent = String(stats.total);
+        } else {
+          navDot.style.display = "none";
+        }
       }
+
+      const pillsBar = document.getElementById("chatFilterPillsBar");
+      if (pillsBar) {
+        const filters = [
+          { id: "ALL", label: "전체", count: stats.total },
+          { id: "동행·양도", label: "동행·양도", count: stats.comp },
+          { id: "일반 쪽지", label: "일반 쪽지", count: stats.dm }
+        ];
+        pillsBar.innerHTML = filters.map(f => {
+          const active = activeChatFilter === f.id ? "active" : "";
+          const badge = f.count > 0 ? `<span class="unread-red-badge">${f.count}</span>` : "";
+          return `<button type="button" class="chat-pill-filter ${active}" onclick="selectChatFilter('${f.id}')">${f.label}${badge}</button>`;
+        }).join("");
+      }
+
+      const listEl = document.getElementById("chatRoomListContainer");
+      if (listEl) {
+        const visibleRooms = (appState.chatRooms || [])
+          .filter(r => !r.blocked)
+          .filter(r => activeChatFilter === "ALL" || r.channel === activeChatFilter)
+          .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+        if (visibleRooms.length === 0) {
+          listEl.innerHTML = `<div class="empty-state">진행 중인 채팅이 없습니다.<br>게시판 글에서 [채팅하기]를 누르거나 [+ 새 쪽지]로 대화를 시작해 보세요.</div>`;
+        } else {
+          listEl.innerHTML = visibleRooms.map(r => {
+            const lastMsg = r.messages && r.messages.length > 0 ? r.messages[r.messages.length - 1] : null;
+            const preview = lastMsg
+              ? (lastMsg.sharedTrip ? `[일정 공유] ${lastMsg.sharedTrip.name}` : (lastMsg.photo ? "📷 사진을 보냈습니다." : lastMsg.text))
+              : "대화를 시작해 보세요.";
+            const dateStr = formatChatMmDd(lastMsg ? lastMsg.createdAt : r.updatedAt);
+            const unreadHtml = (r.unreadCount || 0) > 0 ? `<span class="unread-red-badge">${r.unreadCount}</span>` : "";
+            const initial = (r.peerName || r.title || "채").slice(0, 1);
+
+            return `
+              <div class="chat-room-row" onclick="openChatRoom('${r.id}')">
+                <div class="chat-avatar-circle">${initial}</div>
+                <div class="chat-room-mid">
+                  <div class="chat-room-name">${r.title}</div>
+                  <div class="chat-room-preview">${preview}</div>
+                </div>
+                <div class="chat-room-right">
+                  <span class="chat-room-date">${dateStr}</span>
+                  ${unreadHtml}
+                </div>
+              </div>
+            `;
+          }).join("");
+        }
+      }
+
+      const listScreen = document.getElementById("chatListScreen");
+      const threadScreen = document.getElementById("chatThreadScreen");
+      if (openChatRoomId) {
+        const room = (appState.chatRooms || []).find(r => r.id === openChatRoomId && !r.blocked);
+        if (room) {
+          listScreen.style.display = "none";
+          threadScreen.classList.add("open");
+          document.getElementById("chatThreadTitle").textContent = room.title;
+          document.getElementById("chatThreadSub").textContent = `${room.channel} · 상대: ${room.peerName}`;
+          renderChatThreadMessages(room);
+          return;
+        }
+        openChatRoomId = "";
+      }
+      listScreen.style.display = "flex";
+      threadScreen.classList.remove("open");
     }
 
-    function openChatModal() {
-      const sel = document.getElementById("chatRoomSelect");
-      sel.innerHTML = (appState.chatRooms || []).map(r => `<option value="${r.id}">${r.isGroup ? "👥 " : "💌 "}${r.title}</option>`).join("");
-      sel.value = activeChatRoomId || "room_lobby";
-      renderChatMessages();
-      openModal("chatModal");
+    function selectChatFilter(filterId) {
+      activeChatFilter = filterId;
+      renderChatTab();
     }
 
-    function switchChatRoom(roomId) {
-      activeChatRoomId = roomId;
-      renderChatMessages();
-    }
-
-    function createChatRoom() {
-      const peer = (document.getElementById("inChatPeerInput")?.value || "").trim();
-      const newRoom = {
-        id: peer ? `dm_${Date.now()}` : `grp_${Date.now()}`,
-        title: peer ? `1:1 · ${peer}` : `그룹 채팅방 ${(appState.chatRooms || []).length + 1}`,
-        isGroup: !peer,
-        peer,
-        messages: []
-      };
+    function openChatRoom(roomId) {
+      openChatRoomId = roomId;
       commitState((st) => {
-        st.chatRooms.push(newRoom);
+        const r = st.chatRooms.find(x => x.id === roomId);
+        if (r) r.unreadCount = 0;
       });
-      activeChatRoomId = newRoom.id;
-      document.getElementById("inChatPeerInput").value = "";
-      openChatModal();
+      renderChatTab();
     }
 
-    function renderChatMessages() {
-      const box = document.getElementById("chatMessagesContainer");
+    function closeChatThread() {
+      openChatRoomId = "";
+      renderChatTab();
+    }
+
+    function startChatFromPost(qaId) {
+      const post = (appState.qaPosts || []).find(x => x.id === qaId);
+      if (!post) return;
+      const cat = normalizeBoardCategoryName(post.category || post.prefix);
+      const channel = (cat === "동행" || cat === "양도") ? "동행·양도" : "일반 쪽지";
+      const roomId = `post_chat_${post.id}`;
+
+      commitState((st) => {
+        let room = st.chatRooms.find(r => r.id === roomId);
+        if (!room) {
+          room = {
+            id: roomId,
+            title: post.title,
+            peerName: post.author || "작성자",
+            channel,
+            postId: post.id,
+            unreadCount: 0,
+            updatedAt: Date.now(),
+            blocked: false,
+            messages: []
+          };
+          st.chatRooms.unshift(room);
+        } else {
+          room.blocked = false;
+          room.unreadCount = 0;
+          room.updatedAt = Date.now();
+        }
+      });
+
+      openChatRoomId = roomId;
+      switchMainTab("chat");
+    }
+
+    function openNewDirectChatModal() {
+      document.getElementById("qaModalTitle").textContent = "새 1:1 쪽지 시작";
+      document.getElementById("qaModalContent").innerHTML = `
+        <form onsubmit="handleCreateDirectChat(event)">
+          <div class="form-group">
+            <label>대화 구분</label>
+            <select id="inNewChatChannel" class="form-input">
+              <option value="일반 쪽지">일반 쪽지</option>
+              <option value="동행·양도">동행·양도</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>상대방 닉네임 또는 제목</label>
+            <input type="text" id="inNewChatPeer" required placeholder="예: 오사카 동행 구하는 여행자">
+          </div>
+          <button type="submit" class="btn-submit">채팅방 열기</button>
+        </form>
+      `;
+      openModal("qaModal");
+    }
+
+    function handleCreateDirectChat(e) {
+      e.preventDefault();
+      const channel = document.getElementById("inNewChatChannel").value || "일반 쪽지";
+      const peer = document.getElementById("inNewChatPeer").value.trim();
+      if (!peer) return;
+      const roomId = `dm_${Date.now()}`;
+      commitState((st) => {
+        st.chatRooms.unshift({
+          id: roomId,
+          title: peer,
+          peerName: peer,
+          channel,
+          postId: "",
+          unreadCount: 0,
+          updatedAt: Date.now(),
+          blocked: false,
+          messages: []
+        });
+      });
+      closeModal("qaModal");
+      openChatRoomId = roomId;
+      renderChatTab();
+    }
+
+    function renderChatThreadMessages(room) {
+      const box = document.getElementById("chatThreadMessages");
       if (!box) return;
-      const room = (appState.chatRooms || []).find(r => r.id === activeChatRoomId) || appState.chatRooms[0];
-      const msgs = (room?.messages || []).filter(m => !m.roomId || m.roomId === room.id);
+      const msgs = room.messages || [];
       if (msgs.length === 0) {
-        box.innerHTML = `<div class="empty-state">아직 메시지가 없습니다. 첫 메시지를 보내보세요!</div>`;
+        box.innerHTML = `<div class="empty-state">첫 메시지를 보내 실시간 대화를 시작해 보세요.</div>`;
         return;
       }
+      const myActor = getCurrentLikeActorId();
       box.innerHTML = msgs.map(m => {
-        const mine = supabaseUser ? m.senderId === supabaseUser.id : m.sender === (appState.authUser.nickname || "여행자");
+        const mine = m.senderId === myActor || m.sender === (appState.authUser.nickname || "여행자");
+        const photoHtml = m.photo
+          ? `<img src="${m.photo}" style="max-width:190px; max-height:160px; border-radius:8px; margin-top:4px; display:block; cursor:zoom-in;" onclick="openLightbox('${m.photo}')">`
+          : "";
+        let tripCardHtml = "";
+        if (m.sharedTrip) {
+          const tripJson = encodeURIComponent(JSON.stringify(m.sharedTrip));
+          tripCardHtml = `
+            <div class="chat-shared-trip-card">
+              <div style="font-size:12px; font-weight:900; color:var(--text-main);">${m.sharedTrip.name}</div>
+              <div class="feed-meta">${m.sharedTrip.days}일 일정 · 항목 ${(m.sharedTrip.items || []).length}개</div>
+              <button type="button" class="pill-btn soft" style="margin-top:6px; width:100%;" onclick="openEncodedTripPreview('${tripJson}')">일정 사전 보기</button>
+            </div>
+          `;
+        }
         return `
           <div class="chat-msg ${mine ? "mine" : ""}">
             <div style="font-size:10.5px; font-weight:800; color:var(--text-sub);">${m.sender}</div>
-            <div style="margin-top:2px; line-height:1.4;">${m.text}</div>
+            ${m.text ? `<div style="margin-top:2px; line-height:1.45; white-space:pre-line;">${m.text}</div>` : ""}
+            ${photoHtml}
+            ${tripCardHtml}
           </div>
         `;
       }).join("");
       box.scrollTop = box.scrollHeight;
     }
 
+    function openEncodedTripPreview(encoded) {
+      try {
+        const obj = JSON.parse(decodeURIComponent(encoded));
+        openTripPreviewModal(obj);
+      } catch (e) {}
+    }
+
+    async function pushChatPayload({ text = "", photo = "", sharedTrip = null }) {
+      const room = (appState.chatRooms || []).find(r => r.id === openChatRoomId);
+      if (!room) return;
+      const sender = supabaseUser?.email?.split("@")[0] || appState.authUser.nickname || "여행자";
+      const myActor = getCurrentLikeActorId();
+      const sb = getSupabaseClient();
+
+      if (sb && supabaseUser) {
+        await sb.from("chat_messages").insert({
+          room_id: room.id,
+          room_title: room.title,
+          channel: room.channel,
+          post_id: room.postId || null,
+          user_id: supabaseUser.id,
+          sender_id: supabaseUser.id,
+          sender_name: sender,
+          content: text,
+          photo_url: photo || null,
+          shared_trip: sharedTrip
+        });
+      }
+
+      commitState((st) => {
+        const target = st.chatRooms.find(r => r.id === room.id);
+        if (!target) return;
+        target.messages.push({
+          id: "m_" + Date.now(),
+          roomId: target.id,
+          sender,
+          senderId: myActor,
+          text,
+          photo,
+          sharedTrip,
+          createdAt: Date.now()
+        });
+        target.updatedAt = Date.now();
+      });
+      renderChatTab();
+    }
+
     async function sendChatMessage() {
       const inp = document.getElementById("inChatMessage");
       const text = (inp?.value || "").trim();
       if (!text) return;
-      const sender = supabaseUser?.email?.split("@")[0] || appState.authUser.nickname || "여행자";
-      const sb = getSupabaseClient();
-
-      if (sb && supabaseUser) {
-        const { error } = await sb.from("chat_messages").insert({
-          room_id: activeChatRoomId || "room_lobby",
-          user_id: supabaseUser.id,
-          sender_id: supabaseUser.id,
-          sender_name: sender,
-          content: text
-        });
-        if (error) return;
-        inp.value = "";
-        await syncSupabaseCloudState();
-        renderChatMessages();
-        return;
-      }
-
-      commitState((st) => {
-        const room = st.chatRooms.find(r => r.id === activeChatRoomId) || st.chatRooms[0];
-        room.messages.push({ id: "m_" + Date.now(), roomId: room.id, sender, senderId: "local", text, createdAt: Date.now() });
-      });
       inp.value = "";
-      renderChatMessages();
+      await pushChatPayload({ text });
     }
 
+    async function handleSendChatPhoto(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const photoUrl = await uploadCompressedImage(file, "chat");
+        await pushChatPayload({ photo: photoUrl });
+        showToast("✅ 압축된 사진을 전송했습니다.");
+      } catch (err) {}
+      e.target.value = "";
+    }
+
+    function openShareTripToChatModal() {
+      const trips = appState.trips || [];
+      if (trips.length === 0) return;
+      document.getElementById("qaModalTitle").textContent = "채팅방에 내 여행 일정 공유";
+      document.getElementById("qaModalContent").innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          ${trips.map(t => `
+            <div class="trip-item" style="margin-bottom:0;" onclick="sendSelectedTripToChat('${t.id}')">
+              <div>
+                <div class="trip-item-title">${t.name}</div>
+                <div class="trip-item-sub">${t.startDate} ~ ${t.endDate} (${getTripDaysCount(t)}일)</div>
+              </div>
+              <button type="button" class="pill-btn primary">공유</button>
+            </div>
+          `).join("")}
+        </div>
+      `;
+      openModal("qaModal");
+    }
+
+    async function sendSelectedTripToChat(tripId) {
+      const tr = (appState.trips || []).find(t => t.id === tripId);
+      if (!tr) return;
+      closeModal("qaModal");
+      await pushChatPayload({
+        sharedTrip: {
+          name: tr.name,
+          days: getTripDaysCount(tr),
+          totalBudget: tr.totalBudget,
+          items: tr.items || []
+        }
+      });
+    }
+
+    function leaveOrBlockChatRoom() {
+      const room = (appState.chatRooms || []).find(r => r.id === openChatRoomId);
+      if (!room) return;
+      openConfirmDialog("채팅방 차단 및 나가기", `'${room.title}' 대화를 차단하고 목록에서 나가시겠습니까?`, () => {
+        commitState((st) => {
+          const target = st.chatRooms.find(r => r.id === room.id);
+          if (target) target.blocked = true;
+        });
+        openChatRoomId = "";
+        renderChatTab();
+        showToast("채팅방을 나갔습니다.");
+      });
+    }
+
+    /* 홈 즐겨찾는 게시판 (전체 게시판 포함) & 컴팩트 인기글 바로가기 */
     function renderHomeFavoriteBoards() {
       const wrap = document.getElementById("homeFavoriteBoardsList");
       if (!wrap) return;
@@ -3190,31 +3549,68 @@
       const dayMs = 24 * 60 * 60 * 1000;
       const now = Date.now();
 
-      wrap.innerHTML = FAVORITE_BOARD_IDS.map(catId => {
-        const catObj = BOARD_CATEGORIES.find(c => c.id === catId) || { id: catId, label: catId };
-        const matched = posts.filter(p => normalizeBoardCategoryName(p.category || p.prefix) === catId);
+      wrap.innerHTML = BOARD_CATEGORIES.map(catObj => {
+        const matched = posts.filter(p => normalizeBoardCategoryName(p.category || p.prefix) === catObj.id);
         const latest = matched[0];
         const hasNew = latest && (latest.isNew || (latest.createdAt && now - latest.createdAt < dayMs));
         const summary = latest ? latest.title : "아직 등록된 글이 없습니다.";
 
         return `
-          <div class="board-cat-row" onclick="jumpToBoardCategory('${catId}')">
+          <div class="board-cat-row" onclick="jumpToBoardCategory('${catObj.id}')">
             <span class="board-cat-name">${catObj.label}</span>
             <span class="board-cat-latest">${summary}</span>
             ${hasNew ? '<span class="board-new-dot">N</span>' : ''}
           </div>
         `;
       }).join("");
+
+      const homeHotEl = document.getElementById("homeHotPostsList");
+      if (homeHotEl) {
+        const actorId = getCurrentLikeActorId();
+        const hotList = [...posts]
+          .sort((a, b) => ((b.likes || 0) + (b.comments?.length || 0)) - ((a.likes || 0) + (a.comments?.length || 0)))
+          .slice(0, 4);
+
+        homeHotEl.innerHTML = hotList.map(p => {
+          const cat = normalizeBoardCategoryName(p.category || p.prefix);
+          const isLiked = Array.isArray(p.likedBy) && p.likedBy.includes(actorId);
+          return `
+            <div class="feed-card" style="padding:8px 10px;" onclick="openPostDirectlyFromHome('${p.id}')">
+              <div class="compact-post-row">
+                <div class="compact-post-main">
+                  <div class="board-tag-gray">${cat} · ${p.region || "일본"}</div>
+                  <div class="feed-title" style="margin-top:2px;">${p.title}</div>
+                </div>
+                <span class="like-heart-btn ${isLiked ? 'liked' : ''}" style="pointer-events:none;">
+                  <span class="heart-glyph">${isLiked ? "♥" : "♡"}</span>
+                  <span>${p.likes || 0}</span>
+                </span>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    function openPostDirectlyFromHome(qaId) {
+      switchMainTab("qa");
+      setTimeout(() => openQaDetailModal(qaId), 40);
     }
 
     function jumpToBoardCategory(catId) {
       activeBoardCategory = catId;
       switchMainTab("qa");
+      setTimeout(() => {
+        const anchor = document.getElementById("boardPostsAnchor");
+        if (anchor) anchor.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
     }
 
     function selectBoardCategory(catId) {
       activeBoardCategory = catId;
       renderQaBoard();
+      const anchor = document.getElementById("boardPostsAnchor");
+      if (anchor) anchor.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     function renderBoardCategoryStrip() {
@@ -3234,75 +3630,21 @@
       const dayMs = 24 * 60 * 60 * 1000;
       const now = Date.now();
 
-      wrap.innerHTML = FAVORITE_BOARD_IDS.map(catId => {
-        const catObj = BOARD_CATEGORIES.find(c => c.id === catId) || { id: catId, label: catId };
-        const catPosts = posts.filter(p => normalizeBoardCategoryName(p.category || p.prefix) === catId);
+      wrap.innerHTML = BOARD_CATEGORIES.map(catObj => {
+        const catPosts = posts.filter(p => normalizeBoardCategoryName(p.category || p.prefix) === catObj.id);
         const latest = catPosts[0];
         const hasNew = latest && (latest.isNew || (latest.createdAt && now - latest.createdAt < dayMs));
         const previewText = latest ? latest.title : "아직 등록된 글이 없습니다.";
-        const isSelected = activeBoardCategory === catId;
+        const isSelected = activeBoardCategory === catObj.id;
 
         return `
-          <div class="board-cat-row" style="${isSelected ? 'background:var(--green-tint) !important;' : ''}" onclick="selectBoardCategory('${catId}')">
+          <div class="board-cat-row" style="${isSelected ? 'background:var(--green-tint) !important;' : ''}" onclick="selectBoardCategory('${catObj.id}')">
             <span class="board-cat-name" style="${isSelected ? 'color:var(--green-deep) !important;' : ''}">${catObj.label}</span>
             <span class="board-cat-latest">${previewText}</span>
             ${hasNew ? '<span class="board-new-dot">N</span>' : ''}
           </div>
         `;
       }).join("");
-    }
-
-    function getUnifiedBoardEntries() {
-      const qaEntries = (appState.qaPosts || []).map(p => {
-        const cat = normalizeBoardCategoryName(p.category || p.prefix);
-        const likeCnt = Number(p.likes || 0);
-        const commentCnt = Array.isArray(p.comments) ? p.comments.length : 0;
-        const hasTrip = Boolean(p.attachedTrip && Array.isArray(p.attachedTrip.items) && p.attachedTrip.items.length > 0);
-        return {
-          id: p.id,
-          sourceType: "qa",
-          category: cat,
-          region: p.region || "간사이",
-          city: p.city || "",
-          title: p.title,
-          author: p.author || "여행자",
-          createdAt: Number(p.createdAt || 0),
-          isNew: Boolean(p.isNew),
-          likes: likeCnt,
-          likedBy: Array.isArray(p.likedBy) ? p.likedBy : [],
-          score: likeCnt + commentCnt,
-          commentCount: commentCnt,
-          photo: p.photo || "",
-          hasAttachedTrip: hasTrip,
-          attachedTripName: p.attachedTrip?.name || ""
-        };
-      });
-
-      const sharedEntries = (appState.sharedTrips || [])
-        .filter(st => st.isPublic !== false)
-        .map(st => {
-          const likeCnt = Number(st.likes || 0);
-          return {
-            id: st.id,
-            sourceType: "shared",
-            category: "일정·추천",
-            region: st.region || "간사이",
-            city: st.city || "",
-            title: st.title,
-            author: st.author || "여행자",
-            createdAt: 0,
-            isNew: false,
-            likes: likeCnt,
-            likedBy: Array.isArray(st.likedBy) ? st.likedBy : [],
-            score: likeCnt * 2,
-            commentCount: 0,
-            photo: st.photo || "",
-            hasAttachedTrip: true,
-            attachedTripName: st.title
-          };
-        });
-
-      return [...qaEntries, ...sharedEntries];
     }
 
     function renderQaBoard() {
@@ -3318,16 +3660,39 @@
       const titleEl = document.getElementById("boardCurrentListTitle");
       if (titleEl) {
         if (mode === "hot") titleEl.textContent = "인기글 (HOT)";
-        else if (mode === "recommended") titleEl.textContent = "추천 일정·루트";
-        else if (activeBoardCategory !== "ALL") titleEl.textContent = `${activeBoardCategory} 최신글`;
+        else if (mode === "recommended") titleEl.textContent = "회원 직접 공유 추천 일정";
+        else if (activeBoardCategory !== "ALL") titleEl.textContent = `${activeBoardCategory} 게시글`;
         else titleEl.textContent = "최신 · 인기글";
       }
 
-      let list = getUnifiedBoardEntries().filter(item => {
+      /* 추천은 로그인한 회원이 직접 작성·공유한 글만 허용 */
+      let list = (appState.qaPosts || []).map(p => {
+        const cat = normalizeBoardCategoryName(p.category || p.prefix);
+        const likeCnt = Number(p.likes || 0);
+        const commentCnt = Array.isArray(p.comments) ? p.comments.length : 0;
+        const hasTrip = Boolean(p.attachedTrip && Array.isArray(p.attachedTrip.items) && p.attachedTrip.items.length > 0);
+        const isHumanVerified = p.isVerifiedAuthor !== false && Boolean(p.authorId || p.author);
+        return {
+          id: p.id,
+          category: cat,
+          region: p.region || "간사이",
+          title: p.title,
+          author: p.author || "여행자",
+          createdAt: Number(p.createdAt || 0),
+          likes: likeCnt,
+          likedBy: Array.isArray(p.likedBy) ? p.likedBy : [],
+          score: likeCnt + commentCnt,
+          commentCount: commentCnt,
+          photo: p.photo || "",
+          hasAttachedTrip: hasTrip,
+          isHumanVerified
+        };
+      }).filter(item => {
+        if (item.category === "일정·추천" && !item.isHumanVerified) return false;
         const matchCat = activeBoardCategory === "ALL" || item.category === activeBoardCategory;
         const matchReg = regFilter === "ALL" || item.region === regFilter;
         const matchKw = !qText || item.title.toLowerCase().includes(qText) || item.category.toLowerCase().includes(qText) || item.region.toLowerCase().includes(qText);
-        const matchMode = mode !== "recommended" || item.hasAttachedTrip || item.category === "일정·추천";
+        const matchMode = mode !== "recommended" || (item.hasAttachedTrip && item.isHumanVerified);
         return matchCat && matchReg && matchKw && matchMode;
       });
 
@@ -3346,40 +3711,31 @@
         const isLiked = item.likedBy.includes(actorId);
         const heartSymbol = isLiked ? "♥" : "♡";
         const photoHtml = item.photo
-          ? `<img src="${item.photo}" class="feed-photo" onclick="event.stopPropagation(); openLightbox('${item.photo}')">`
+          ? `<img src="${item.photo}" class="feed-thumb-sm" onclick="event.stopPropagation(); openLightbox('${item.photo}')">`
+          : "";
+        const previewBtnHtml = item.hasAttachedTrip
+          ? `<button type="button" class="pill-btn soft" style="padding:3px 8px; font-size:10.5px;" onclick="event.stopPropagation(); openPreviewForQaPost('${item.id}')">일정 사전 보기</button>`
           : "";
 
-        let previewBtnHtml = "";
-        if (item.sourceType === "qa" && item.hasAttachedTrip) {
-          previewBtnHtml = `<button type="button" class="pill-btn soft" onclick="event.stopPropagation(); openPreviewForQaPost('${item.id}')">일정 사전 보기</button>`;
-        } else if (item.sourceType === "shared") {
-          previewBtnHtml = `<button type="button" class="pill-btn soft" onclick="event.stopPropagation(); openPreviewForSharedTrip('${item.id}')">일정 사전 보기</button>`;
-        }
-
-        const detailAction = item.sourceType === "qa"
-          ? `openQaDetailModal('${item.id}')`
-          : `openPreviewForSharedTrip('${item.id}')`;
-
         return `
-          <div class="feed-card" onclick="${detailAction}">
-            <div class="feed-top">
-              <span class="board-tag-gray">${item.category} · ${item.region}</span>
-              <span class="board-tag-gray">${item.author} · 댓글 ${item.commentCount}</span>
-            </div>
-            <div class="feed-body-row">
-              ${photoHtml}
-              <div style="flex:1; min-width:0;">
+          <div class="feed-card" onclick="openQaDetailModal('${item.id}')">
+            <div class="compact-post-row">
+              <div class="compact-post-main">
+                <div class="feed-top" style="margin-bottom:2px;">
+                  <span class="board-tag-gray">${item.category} · ${item.region}</span>
+                  <span class="board-tag-gray">${item.author} · 댓글 ${item.commentCount}</span>
+                </div>
                 <div class="feed-title">${item.title}</div>
               </div>
+              ${photoHtml}
             </div>
-            <div class="feed-actions">
-              <button type="button" class="like-heart-btn ${isLiked ? 'liked' : ''}" onclick="event.stopPropagation(); toggleLikeEntry('${item.sourceType}', '${item.id}')">
+            <div class="compact-post-foot">
+              <button type="button" class="like-heart-btn ${isLiked ? 'liked' : ''}" onclick="event.stopPropagation(); toggleLikeEntry('${item.id}')">
                 <span class="heart-glyph">${heartSymbol}</span>
                 <span>${item.likes}</span>
               </button>
-              <div style="display:flex; gap:6px; align-items:center;">
+              <div style="display:flex; gap:5px; align-items:center;">
                 ${previewBtnHtml}
-                ${item.sourceType === "qa" ? `<button type="button" class="pill-btn" onclick="event.stopPropagation(); openQaDetailModal('${item.id}')">보기</button>` : ""}
               </div>
             </div>
           </div>
@@ -3387,11 +3743,11 @@
       }).join("");
     }
 
-    async function toggleLikeEntry(sourceType, id) {
+    async function toggleLikeEntry(id) {
       const actorId = getCurrentLikeActorId();
       const sb = getSupabaseClient();
 
-      if (sb && supabaseUser && sourceType === "qa") {
+      if (sb && supabaseUser) {
         const { data: existing } = await sb.from("post_likes").select("id").eq("post_id", id).eq("user_id", supabaseUser.id).maybeSingle();
         if (existing) {
           await sb.from("post_likes").delete().eq("id", existing.id);
@@ -3403,8 +3759,7 @@
       }
 
       const res = commitState((st) => {
-        const list = sourceType === "shared" ? st.sharedTrips : st.qaPosts;
-        const found = (list || []).find(x => x.id === id);
+        const found = (st.qaPosts || []).find(x => x.id === id);
         if (!found) return;
         if (!Array.isArray(found.likedBy)) found.likedBy = [];
         const idx = found.likedBy.indexOf(actorId);
@@ -3421,13 +3776,27 @@
 
     function openQaModal() {
       draftPostPhotoUrl = "";
+      const isLoggedIn = Boolean(supabaseUser || appState.authUser?.isLoggedIn);
       const defaultCat = activeBoardCategory !== "ALL" ? activeBoardCategory : "질문";
-      const catOpts = BOARD_CATEGORIES.map(c =>
+      const availableCats = BOARD_CATEGORIES.filter(c => c.id !== "일정·추천" || isLoggedIn);
+      const catOpts = availableCats.map(c =>
         `<option value="${c.id}" ${c.id === defaultCat ? "selected" : ""}>${c.label}</option>`
       ).join("");
       const tripOpts = [`<option value="">일정 첨부 안 함 (일반 글)</option>`].concat(
         (appState.trips || []).map(t => `<option value="${t.id}">${t.name} (${getTripDaysCount(t)}일)</option>`)
       ).join("");
+
+      const attachBlockHtml = isLoggedIn
+        ? `<div class="form-group">
+            <label>내 여행 일정 첨부 (로그인 회원 전용 · 공유 추천 가능)</label>
+            <select id="inQaAttachTrip" class="form-input">${tripOpts}</select>
+           </div>`
+        : `<div class="form-group">
+            <label>내 여행 일정 첨부 및 추천 공유</label>
+            <div style="font-size:11.5px; color:var(--text-sub); background:var(--bg-surface); border:1px solid var(--border); border-radius:10px; padding:8px 10px;">
+              로그인한 회원만 직접 만든 일정을 첨부하여 [일정·추천]에 공유할 수 있습니다.
+            </div>
+           </div>`;
 
       document.getElementById("qaModalTitle").textContent = "새 게시글 작성";
       document.getElementById("qaModalContent").innerHTML = `
@@ -3457,10 +3826,7 @@
             <label>내용</label>
             <textarea id="inQaBody" class="form-input" required placeholder="질문, 패스·교통, 숙소, 지역, 동행, 양도 내용을 작성하세요"></textarea>
           </div>
-          <div class="form-group">
-            <label>내 여행 일정 첨부 (선택)</label>
-            <select id="inQaAttachTrip" class="form-input">${tripOpts}</select>
-          </div>
+          ${attachBlockHtml}
           <div class="form-group">
             <label>사진 첨부 (자동 압축 · 최대 1200px · 300KB 이하)</label>
             <input type="file" id="inQaPhoto" accept="image/*" onchange="handleQaPhotoCompress(event)">
@@ -3488,11 +3854,14 @@
 
     async function handleCreateQa(e) {
       e.preventDefault();
-      const category = normalizeBoardCategoryName(document.getElementById("inQaCategory").value);
+      const isLoggedIn = Boolean(supabaseUser || appState.authUser?.isLoggedIn);
+      let category = normalizeBoardCategoryName(document.getElementById("inQaCategory").value);
+      if (category === "일정·추천" && !isLoggedIn) category = "자유게시판";
+
       const region = document.getElementById("inQaRegion").value;
       const title = document.getElementById("inQaTitle").value.trim();
       const body = document.getElementById("inQaBody").value.trim();
-      const attachTripId = document.getElementById("inQaAttachTrip")?.value || "";
+      const attachTripId = isLoggedIn ? (document.getElementById("inQaAttachTrip")?.value || "") : "";
       const srcTrip = attachTripId ? (appState.trips || []).find(t => t.id === attachTripId) : null;
       const attachedTrip = srcTrip ? {
         name: srcTrip.name,
@@ -3501,6 +3870,7 @@
         items: srcTrip.items || []
       } : null;
       const authorName = supabaseUser?.email?.split("@")[0] || appState.authUser.nickname || "여행자";
+      const authorId = getCurrentLikeActorId();
 
       const sb = getSupabaseClient();
       if (sb && supabaseUser) {
@@ -3530,6 +3900,8 @@
         title,
         body,
         author: authorName,
+        authorId,
+        isVerifiedAuthor: isLoggedIn,
         createdAt: Date.now(),
         isNew: true,
         likes: 0,
@@ -3558,13 +3930,18 @@
           ).join("");
       const photoHtml = post.photo ? `<img src="${post.photo}" style="width:100%; max-height:170px; object-fit:cover; border-radius:10px; margin-bottom:8px;">` : "";
       const attachBtnHtml = post.attachedTrip
-        ? `<div style="margin-bottom:10px;"><button type="button" class="pill-btn soft" onclick="closeModal('qaModal'); openPreviewForQaPost('${post.id}')">일정 사전 보기</button></div>`
+        ? `<button type="button" class="pill-btn soft" onclick="closeModal('qaModal'); openPreviewForQaPost('${post.id}')">일정 사전 보기</button>`
         : "";
+      const chatBtnHtml = `<button type="button" class="pill-btn primary" onclick="closeModal('qaModal'); startChatFromPost('${post.id}')">채팅하기</button>`;
+
       document.getElementById("qaModalContent").innerHTML = `
         <div class="feed-meta" style="margin-bottom:8px;">작성자: ${post.author || "여행자"} · ${post.region}</div>
         ${photoHtml}
         <p style="font-size:12.5px; line-height:1.55; margin-bottom:10px; white-space:pre-line;">${post.body}</p>
-        ${attachBtnHtml}
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+          ${chatBtnHtml}
+          ${attachBtnHtml}
+        </div>
         <div style="border-top:1px solid var(--border); padding-top:10px; margin-bottom:10px;">${commentsHtml}</div>
         <div style="display:flex; gap:6px;">
           <input type="text" id="inQaComment" placeholder="댓글을 입력하세요" onkeydown="if(event.key==='Enter'){event.preventDefault(); addQaComment('${post.id}');}">
@@ -3604,6 +3981,7 @@
       }
     }
 
+    /* 가계부 & 준비물(자유 카테고리 입력 지원) */
     function renderLedgerAndPacking() {
       const trip = getActiveTrip();
       const totalBudget = trip ? Math.max(0, Math.round(Number(trip.totalBudget || 0))) : 0;
@@ -3654,9 +4032,21 @@
       document.getElementById("packingRateBadge").textContent = `${rate}% (${doneCnt}/${packList.length})`;
       document.getElementById("packingProgressBar").style.width = `${rate}%`;
 
-      const validCatIds = new Set(PACKING_CATEGORIES.map(c => c.id));
-      document.getElementById("packingListContainer").innerHTML = PACKING_CATEGORIES.map(cat => {
-        const catItems = packList.filter(p => (validCatIds.has(p.cat) ? p.cat : "misc") === cat.id);
+      const dynamicCats = [];
+      DEFAULT_PACKING_CATS.forEach(c => { if (!dynamicCats.includes(c)) dynamicCats.push(c); });
+      packList.forEach(p => {
+        const c = normalizePackingCategoryName(p.cat);
+        if (!dynamicCats.includes(c)) dynamicCats.push(c);
+      });
+
+      const dl = document.getElementById("packCategorySuggestions");
+      if (dl) {
+        dl.innerHTML = dynamicCats.map(c => `<option value="${c}"></option>`).join("");
+      }
+
+      document.getElementById("packingListContainer").innerHTML = dynamicCats.map(catLabel => {
+        const catItems = packList.filter(p => normalizePackingCategoryName(p.cat) === catLabel);
+        if (catItems.length === 0 && !DEFAULT_PACKING_CATS.includes(catLabel)) return "";
         const catDone = catItems.filter(p => p.checked).length;
         const rowsHtml = catItems.length === 0
           ? `<div style="font-size:11.5px; color:var(--text-sub); padding:6px 4px;">이 카테고리에 등록된 준비물이 없습니다.</div>`
@@ -3675,7 +4065,7 @@
         return `
           <div class="pack-cat-card">
             <div class="pack-cat-head">
-              <span class="pack-cat-title">${cat.label}</span>
+              <span class="pack-cat-title">${catLabel}</span>
               <span class="pack-cat-count">${catDone}/${catItems.length}</span>
             </div>
             <div style="display:flex; flex-direction:column; gap:6px;">${rowsHtml}</div>
@@ -3687,7 +4077,8 @@
     function addPackingItem() {
       const name = (document.getElementById("inPackName")?.value || "").trim();
       const memo = (document.getElementById("inPackMemo")?.value || "").trim();
-      const cat = document.getElementById("inPackCategory")?.value || "misc";
+      const rawCat = (document.getElementById("inPackCategoryInput")?.value || "").trim();
+      const cat = normalizePackingCategoryName(rawCat);
       if (!name) return;
       const res = commitState((st) => {
         st.packing.push({ id: "p_" + Date.now(), cat, name, memo, checked: false });
@@ -3766,20 +4157,6 @@
       const dict = I18N[lang] || I18N.ko;
       const bar = document.getElementById("dayTabsBar");
       const mapChips = document.getElementById("mapDayChips");
-
-      if (mapPreviewRouteDraft) {
-        const previewDays = Math.max(1, Number(mapPreviewRouteDraft.days || 1));
-        if (mapChips) {
-          const chipAll = `<button type="button" class="day-tab ${currentDayNum === 0 ? "active" : ""}" style="padding:4px 9px; font-size:11px;" onclick="selectDay(0)">전체 코스</button>`;
-          const chipDays = Array.from({ length: previewDays }, (_, idx) => {
-            const d = idx + 1;
-            const active = currentDayNum === d ? "active" : "";
-            return `<button type="button" class="day-tab ${active}" style="padding:4px 9px; font-size:11px;" onclick="selectDay(${d})">${d}일차</button>`;
-          }).join("");
-          mapChips.innerHTML = chipAll + chipDays;
-        }
-        return;
-      }
 
       if (!trip) {
         bar.innerHTML = "";
@@ -3877,7 +4254,7 @@
       const lang = appState.lang || "ko";
       const dict = I18N[lang] || I18N.ko;
 
-      if (!mapPreviewRouteDraft && trip && currentDayNum > getTripDaysCount(trip)) currentDayNum = 0;
+      if (trip && currentDayNum > getTripDaysCount(trip)) currentDayNum = 0;
 
       document.getElementById("headerTripTitle").textContent = trip ? trip.name : "여행을 선택해 주세요";
       const syncBadge = document.getElementById("boardSyncBadge");
@@ -3896,21 +4273,10 @@
         }
       }
 
-      const previewBanner = document.getElementById("mapRoutePreviewBanner");
-      if (previewBanner) {
-        if (mapPreviewRouteDraft) {
-          previewBanner.classList.add("show");
-          document.getElementById("mapPreviewBannerTitle").textContent = `지도 미리보기 · ${mapPreviewRouteDraft.name}`;
-          document.getElementById("mapPreviewBannerDesc").textContent =
-            `${mapPreviewRouteDraft.cities.join(" → ")} · 총 ${mapPreviewRouteDraft.items.length}개 스팟(관광·맛집·숙소·교통) 경로가 표시됩니다.`;
-        } else {
-          previewBanner.classList.remove("show");
-        }
-      }
-
       renderDayTabs();
       renderHomeFavoriteBoards();
-      renderScheduleSlidePlanner();
+      renderDrumQuickReels();
+      renderChatTab();
       renderQaBoard();
       renderMyProfileTab();
 
@@ -3961,7 +4327,7 @@
         document.getElementById("spentBudgetFx").textContent = "";
         document.getElementById("remainBudgetText").textContent = "¥0";
         document.getElementById("remainBudgetFx").textContent = "";
-        renderMapMarkers(mapPreviewRouteDraft ? mapPreviewRouteDraft.items : []);
+        renderMapMarkers([]);
         renderLedgerAndPacking();
         updateStorageText();
         return;
@@ -3972,7 +4338,7 @@
         : trip.items.filter(it => itemCoversDay(it, currentDayNum));
 
       if (visibleItems.length === 0) {
-        listEl.innerHTML = `<div class="empty-state">등록된 일정이 없습니다.<br>위 슬라이드에서 일수·지역을 조합하거나 [+ 일정 추가] 버튼을 눌러보세요.</div>`;
+        listEl.innerHTML = `<div class="empty-state">등록된 일정이 없습니다.<br>위 드럼통에서 일차·지역을 고르거나 [+ 일정 추가] 버튼을 눌러보세요.</div>`;
       } else {
         let pinCounter = 0;
         listEl.innerHTML = visibleItems.map(item => {
@@ -4029,19 +4395,15 @@
         attachTouchDragHandlers();
       }
 
-      const mapSourceItems = mapPreviewRouteDraft
-        ? (currentDayNum === 0 ? mapPreviewRouteDraft.items : mapPreviewRouteDraft.items.filter(it => itemCoversDay(it, currentDayNum)))
-        : visibleItems;
-
-      mapListEl.innerHTML = mapSourceItems.length === 0
+      mapListEl.innerHTML = visibleItems.length === 0
         ? `<div class="empty-state" style="padding:14px 8px;">선택한 일차에 일정이 없습니다.</div>`
-        : mapSourceItems.map((it, idx) => `
-            <div class="schedule-card ${it.id === selectedId ? "selected" : ""}" style="padding:7px 9px;" onclick="${mapPreviewRouteDraft ? '' : `onScheduleCardClick(${it.id})`}">
+        : visibleItems.map((it, idx) => `
+            <div class="schedule-card ${it.id === selectedId ? "selected" : ""}" style="padding:7px 9px;" onclick="onScheduleCardClick(${it.id})">
               <div class="card-left">
                 <div class="order-badge" style="width:19px;height:19px;font-size:10px;">${idx + 1}</div>
                 <div class="card-info">
                   <div class="card-title" style="font-size:12px;">${it.time ? `[${it.time}] ` : ""}${it.title}</div>
-                  <div class="card-sub" style="font-size:10.5px;">${it.dayNum}일차 · ${it.place || "경비 항목"}</div>
+                  <div class="card-sub" style="font-size:10.5px;">${formatItemDayRangeLabel(it, trip, lang)} · ${it.place || "경비 항목"}</div>
                 </div>
               </div>
               <div class="card-cost" style="font-size:11.5px;">¥${Number(it.cost || 0).toLocaleString()}</div>
@@ -4068,7 +4430,7 @@
       remainBox.classList.toggle("remain", remain >= 0);
       remainBox.classList.toggle("over", remain < 0);
 
-      renderMapMarkers(mapSourceItems);
+      renderMapMarkers(visibleItems);
       renderLedgerAndPacking();
       updateStorageText();
     }
@@ -4618,14 +4980,11 @@
     function buildInfoWindowHtml(item) {
       const safeTitle = (item.title || "").replace(/"/g, "&quot;");
       const safePlace = (item.place || "").replace(/"/g, "&quot;");
-      const editBtn = mapPreviewRouteDraft
-        ? ""
-        : `<button type="button" class="iw-btn" onclick="openEditScheduleModal(${item.id})">일정 수정</button>`;
       return `
         <div class="iw-box">
           <div class="iw-title">${safeTitle}</div>
           <div class="iw-desc">${safePlace} · ¥${Number(item.cost || 0).toLocaleString()}</div>
-          ${editBtn}
+          <button type="button" class="iw-btn" onclick="openEditScheduleModal(${item.id})">일정 수정</button>
         </div>
       `;
     }
@@ -4793,7 +5152,7 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
     }
 
     window.addEventListener("DOMContentLoaded", async () => {
