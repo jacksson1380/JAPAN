@@ -162,12 +162,94 @@
       padding: 12px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow-sm);
     }
     .feed-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .feed-badge {
-      display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 6px;
-      font-size: 10.5px; font-weight: 800; background: var(--green-tint); color: var(--green-deep); border: 1px solid var(--green-border);
+    .board-tag-gray {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-sub) !important;
+      letter-spacing: -0.1px;
     }
-    .feed-badge.qa { background: #EFF6FF; color: #1D4ED8; border-color: #BFDBFE; }
-    .feed-title { font-size: 14px; font-weight: 800; color: var(--text-main) !important; }
+    .board-cat-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .board-cat-strip::-webkit-scrollbar { display: none; }
+    .board-chip {
+      flex-shrink: 0;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface) !important;
+      color: var(--text-sub) !important;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .board-chip.active {
+      background: var(--green-tint) !important;
+      border-color: var(--green-deep);
+      color: var(--green-deep) !important;
+      font-weight: 800;
+    }
+    .like-heart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FFFFFF !important;
+      color: var(--text-main) !important;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .like-heart-btn.liked {
+      border-color: #FECACA;
+      background: #FEF2F2 !important;
+      color: #DC2626 !important;
+    }
+    .like-heart-btn .heart-glyph {
+      font-size: 13px;
+      line-height: 1;
+      color: #94A3B8;
+    }
+    .like-heart-btn.liked .heart-glyph {
+      color: #DC2626;
+    }
+    .trip-preview-day {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: var(--bg-surface) !important;
+      margin-bottom: 8px;
+    }
+    .trip-preview-day-title {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: var(--green-deep) !important;
+      margin-bottom: 6px;
+    }
+    .trip-preview-step {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF !important;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 9px;
+      font-size: 12px;
+    }
+    .trip-preview-arrow {
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-sub) !important;
+      padding: 3px 0;
+    }
+    .feed-title { font-size: 14px; font-weight: 800; color: var(--text-main) !important; line-height: 1.35; }
     .feed-meta { font-size: 11px; color: var(--text-sub) !important; }
     .feed-body-row { display: flex; gap: 10px; align-items: flex-start; }
     .feed-photo { width: 84px; height: 84px; border-radius: 10px; object-fit: cover; border: 1px solid var(--border); flex-shrink: 0; cursor: zoom-in; }
@@ -710,6 +792,14 @@
     <main class="main-workspace">
       <section class="tab-view" id="viewExplore">
         <div class="scroll-container" id="exploreScroll">
+          <div class="board-hub-card">
+            <div class="board-hub-head">
+              <h3>즐겨찾는 게시판</h3>
+              <button type="button" class="board-hub-more" onclick="switchMainTab('qa')">더 보기 ›</button>
+            </div>
+            <div id="homeFavoriteBoardsList"></div>
+          </div>
+
           <div class="card-box">
             <div class="card-head">
               <h3 data-i18n="regionSelectTitle">지역 선택</h3>
@@ -737,13 +827,6 @@
               <button type="button" class="pill-btn primary" onclick="adoptComposedRouteToTrip()" data-i18n="btnSaveRouteToTrip">일정에 담기</button>
             </div>
             <div id="composedRoutePreview" style="margin-top:10px; font-size:12px;"></div>
-          </div>
-
-          <div class="card-box">
-            <div class="card-head">
-              <h3 data-i18n="unifiedFeedTitle">✨ 추천 피드</h3>
-            </div>
-            <div id="unifiedFeedList" style="display:flex; flex-direction:column; gap:10px;"></div>
           </div>
         </div>
       </section>
@@ -873,41 +956,48 @@
 
       <section class="tab-view" id="viewQa">
         <div class="scroll-container">
-          <div class="card-box" style="padding:10px 12px;">
+          <div class="card-box" style="padding:11px 12px;">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
-              <h3 style="font-size:14px; font-weight:900;" data-i18n="qaBoardTitle">💬 여행 게시판</h3>
+              <h3 style="font-size:14.5px; font-weight:900;" data-i18n="qaBoardTitle">게시판</h3>
               <div style="display:flex; gap:5px; align-items:center;">
                 <span id="boardSyncBadge" style="font-size:10px; font-weight:800; color:var(--green-deep); background:var(--green-tint); border:1px solid var(--green-border); padding:2px 7px; border-radius:999px;">● Supabase 실시간 연동</span>
                 <button type="button" class="pill-btn primary" onclick="openQaModal()" data-i18n="btnAskQuestion">+ 글쓰기</button>
               </div>
             </div>
-            <div style="display:flex; gap:6px;">
-              <input type="text" id="qaSearchInput" placeholder="게시판 글·지역 검색 (예: 난바, 패스, 동행)" onkeydown="if(event.key==='Enter'){event.preventDefault(); renderQaBoard();}">
+            <div style="display:flex; gap:6px; margin-bottom:8px;">
+              <input type="text" id="qaSearchInput" placeholder="게시판 글·지역 검색 (예: 난바, 패스, 동행, 숙소)" onkeydown="if(event.key==='Enter'){event.preventDefault(); renderQaBoard();}">
               <button type="button" class="pill-btn primary" onclick="renderQaBoard()" data-i18n="btnSearch">검색</button>
             </div>
+            <div class="board-cat-strip" id="boardCategoryFilterStrip"></div>
           </div>
 
           <div class="board-hub-card">
             <div class="board-hub-head">
               <h3>즐겨찾는 게시판</h3>
-              <button type="button" class="board-hub-more" onclick="selectBoardCategory('ALL')">전체 보기 ›</button>
             </div>
             <div id="boardCategorySummaryList"></div>
           </div>
 
           <div class="board-hot-head">
-            <h3 id="boardCurrentListTitle">🔥 실시간 최신 · 인기글</h3>
-            <select id="qaRegionFilter" class="form-input" style="width:auto; padding:4px 8px; font-size:11.5px;" onchange="renderQaBoard()">
-              <option value="ALL">전체 지역</option>
-              <option value="간사이">간사이</option>
-              <option value="간토">간토</option>
-              <option value="규슈/오키나와">규슈/오키나와</option>
-              <option value="홋카이도/도호쿠">홋카이도/도호쿠</option>
-              <option value="주부">주부</option>
-              <option value="주고쿠/시코쿠">주고쿠/시코쿠</option>
-            </select>
+            <h3 id="boardCurrentListTitle">최신 · 인기글</h3>
+            <div style="display:flex; gap:5px; align-items:center;">
+              <select id="boardFeedModeSelect" class="form-input" style="width:auto; padding:4px 8px; font-size:11.5px;" onchange="renderQaBoard()">
+                <option value="all">전체 · 최신순</option>
+                <option value="hot">인기글 (HOT)</option>
+                <option value="recommended">추천 일정·루트</option>
+              </select>
+              <select id="qaRegionFilter" class="form-input" style="width:auto; padding:4px 8px; font-size:11.5px;" onchange="renderQaBoard()">
+                <option value="ALL">전체 지역</option>
+                <option value="간사이">간사이</option>
+                <option value="간토">간토</option>
+                <option value="규슈/오키나와">규슈/오키나와</option>
+                <option value="홋카이도/도호쿠">홋카이도/도호쿠</option>
+                <option value="주부">주부</option>
+                <option value="주고쿠/시코쿠">주고쿠/시코쿠</option>
+              </select>
+            </div>
           </div>
-          <div id="qaListContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
+          <div id="qaListContainer" style="display:flex; flex-direction:column; gap:8px;"></div>
         </div>
       </section>
 
@@ -940,7 +1030,7 @@
               <div class="val" id="myStatTripCount">1개</div>
             </div>
             <div class="my-stat-box" onclick="switchMainTab('qa')">
-              <div class="lbl">💬 게시판 · 추천 활동</div>
+              <div class="lbl">게시판 활동</div>
               <div class="val" id="myStatPostCount">5건</div>
             </div>
           </div>
@@ -1021,8 +1111,8 @@
 
     <nav class="main-nav" id="mainNav">
       <button type="button" class="nav-btn active" id="navExplore" onclick="switchMainTab('explore')">
-        <span class="ico">✨</span>
-        <span class="txt" data-i18n="navExplore">추천</span>
+        <span class="ico">🏠</span>
+        <span class="txt" data-i18n="navExplore">홈</span>
       </button>
       <button type="button" class="nav-btn" id="navMap" onclick="switchMainTab('map')">
         <span class="ico">🗺️</span>
@@ -1050,7 +1140,7 @@
         <button type="button" class="btn-close" onclick="closeModal('authModal')">✕</button>
       </div>
       <p style="font-size:12px; color:var(--text-sub); line-height:1.5; margin-bottom:12px;">
-        Supabase Auth로 로그인하면 게시글·댓글·계정당 1회 좋아요·1:1 및 그룹 채팅·사진 스토리지가 클라우드에 실시간 동기화됩니다.
+        Supabase Auth로 로그인하면 게시글·댓글·계정당 좋아요 토글·1:1 및 그룹 채팅·사진 스토리지가 클라우드에 실시간 동기화됩니다.
       </p>
       <button type="button" class="auth-provider-btn" style="border-color:#BFDBFE; color:#1D4ED8 !important;" onclick="signInWithGoogleSupabase()">
         <span>G</span>
@@ -1074,6 +1164,21 @@
       <div class="dialog-btn-row" style="justify-content:space-between;">
         <button type="button" class="btn-secondary" id="btnLogoutInModal" style="display:none;" onclick="signOutSupabaseAuth()">로그아웃</button>
         <button type="button" class="btn-secondary" style="margin-left:auto;" onclick="closeModal('authModal')">비회원으로 계속하기</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="tripPreviewModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="tripPreviewModalTitle">일정 사전 보기</h2>
+        <button type="button" class="btn-close" onclick="closeModal('tripPreviewModal')">✕</button>
+      </div>
+      <div id="tripPreviewMeta" class="feed-meta" style="margin-bottom:10px;"></div>
+      <div id="tripPreviewBody" style="max-height:52dvh; overflow-y:auto;"></div>
+      <div class="dialog-btn-row">
+        <button type="button" class="btn-secondary" onclick="closeModal('tripPreviewModal')">닫기</button>
+        <button type="button" class="btn-submit" id="btnCommitPreviewTrip" style="margin-top:0; width:auto;">내 일정에 담기</button>
       </div>
     </div>
   </div>
@@ -1401,13 +1506,12 @@
 
     const I18N = {
       ko: {
-        navExplore: "추천", navMap: "지도", navSchedule: "일정", navQa: "게시판", navMy: "MY",
+        navExplore: "홈", navMap: "지도", navSchedule: "일정", navQa: "게시판", navMy: "MY",
         subItinerary: "📍 일정", subLedger: "💴 가계부", subPacking: "🧳 준비물",
         regionSelectTitle: "지역 선택", btnClearFilter: "초기화",
         routeComposerTitle: "🧭 일수 맞춤 추천 일정 조합", lblDaysCount: "일수",
         btnBuildRoute: "루트 조합", btnSaveRouteToTrip: "일정에 담기",
-        unifiedFeedTitle: "✨ 추천 피드",
-        qaBoardTitle: "💬 여행 게시판", btnAskQuestion: "+ 글쓰기",
+        qaBoardTitle: "게시판", btnAskQuestion: "+ 글쓰기",
         btnSearch: "검색", btnAdd: "+ 일정 추가", btnAddShort: "+ 일정 추가",
         btnToday: "오늘", btnSwapDays: "일차 맞바꾸기",
         allDays: "전체", dayLabel: (d, dateStr) => `${d}일차 (${dateStr})`,
@@ -1442,13 +1546,12 @@
         types: { "식사": "식사", "관광": "관광", "쇼핑": "쇼핑", "이동": "이동", "숙박": "숙박", "여행": "기타/여행" }
       },
       en: {
-        navExplore: "Explore", navMap: "Map", navSchedule: "Plan", navQa: "Board", navMy: "MY",
+        navExplore: "Home", navMap: "Map", navSchedule: "Plan", navQa: "Board", navMy: "MY",
         subItinerary: "📍 Plan", subLedger: "💴 Budget", subPacking: "🧳 Packing",
         regionSelectTitle: "Regions", btnClearFilter: "Reset",
         routeComposerTitle: "🧭 Custom Days Route", lblDaysCount: "Days",
         btnBuildRoute: "Build", btnSaveRouteToTrip: "Save Trip",
-        unifiedFeedTitle: "✨ Feed",
-        qaBoardTitle: "💬 Travel Board", btnAskQuestion: "+ New Post",
+        qaBoardTitle: "Travel Board", btnAskQuestion: "+ New Post",
         btnSearch: "Search", btnAdd: "+ Add Plan", btnAddShort: "+ Add",
         btnToday: "Today", btnSwapDays: "Swap Days",
         allDays: "All", dayLabel: (d, dateStr) => `Day ${d} (${dateStr})`,
@@ -1483,13 +1586,12 @@
         types: { "식사": "Food", "관광": "Sightseeing", "쇼핑": "Shopping", "이동": "Transit", "숙박": "Stay", "여행": "Other" }
       },
       ja: {
-        navExplore: "おすすめ", navMap: "地図", navSchedule: "日程", navQa: "掲示板", navMy: "MY",
+        navExplore: "ホーム", navMap: "地図", navSchedule: "日程", navQa: "掲示板", navMy: "MY",
         subItinerary: "📍 日程", subLedger: "💴 家計簿", subPacking: "🧳 持ち物",
         regionSelectTitle: "エリア選択", btnClearFilter: "リセット",
         routeComposerTitle: "🧭 日数別おすすめルート作成", lblDaysCount: "日数",
         btnBuildRoute: "ルート作成", btnSaveRouteToTrip: "旅行に保存",
-        unifiedFeedTitle: "✨ フィード",
-        qaBoardTitle: "💬 旅行掲示板", btnAskQuestion: "+ 投稿する",
+        qaBoardTitle: "旅行掲示板", btnAskQuestion: "+ 投稿する",
         btnSearch: "検索", btnAdd: "+ 日程追加", btnAddShort: "+ 追加",
         btnToday: "今日", btnSwapDays: "日程入替",
         allDays: "全日程", dayLabel: (d, dateStr) => `${d}日目 (${dateStr})`,
@@ -1575,13 +1677,18 @@
     };
 
     const BOARD_CATEGORIES = [
+      { id: "질문", label: "질문" },
+      { id: "패스·교통", label: "패스·교통" },
+      { id: "숙소", label: "숙소" },
+      { id: "지역", label: "지역" },
+      { id: "동행", label: "동행" },
+      { id: "양도", label: "양도" },
       { id: "자유게시판", label: "자유게시판" },
-      { id: "질문·패스", label: "질문·패스" },
-      { id: "맛집·카페", label: "맛집·카페" },
-      { id: "동행·양도", label: "동행·양도" },
       { id: "후기·꿀팁", label: "후기·꿀팁" },
       { id: "일정·추천", label: "일정·추천" }
     ];
+
+    const FAVORITE_BOARD_IDS = ["질문", "패스·교통", "숙소", "지역", "동행", "양도"];
 
     const PACKING_CATEGORIES = [
       { id: "docs", label: "필수 서류·패스" },
@@ -1589,6 +1696,17 @@
       { id: "clothes", label: "의류·신발" },
       { id: "misc", label: "세면도구·상비약" }
     ];
+
+    function normalizeBoardCategoryName(rawCat) {
+      const val = (rawCat || "").trim();
+      const map = {
+        "질문·패스": "질문",
+        "동행·양도": "동행",
+        "맛집·카페": "자유게시판"
+      };
+      const mapped = map[val] || val;
+      return BOARD_CATEGORIES.some(c => c.id === mapped) ? mapped : "자유게시판";
+    }
 
     function createSeedState() {
       const now = Date.now();
@@ -1625,7 +1743,7 @@
         sharedTrips: [
           {
             id: "feed_osaka_3d",
-            title: "오사카·교토 핵심 3일 루트",
+            title: "오사카·교토 핵심 3일 추천 루트",
             author: "타비로그 에디터",
             region: "간사이",
             city: "오사카",
@@ -1636,16 +1754,16 @@
             isPublic: true,
             photo: "",
             items: [
-              { id: 901, dayNum: 1, endDayNum: 1, dayNums: [1], time: "12:00", title: "도톤보리 점심", place: "도톤보리", address: "Osaka", lat: 34.6687, lng: 135.5013, noPlace: false, type: "식사", cost: 3500, note: "" },
-              { id: 902, dayNum: 2, endDayNum: 2, dayNums: [2], time: "10:30", title: "기요미즈데라", place: "기요미즈데라", address: "Kyoto", lat: 34.9949, lng: 135.7850, noPlace: false, type: "관광", cost: 2000, note: "" }
+              { id: 901, dayNum: 1, endDayNum: 1, dayNums: [1], time: "12:00", title: "도톤보리 점심", place: "도톤보리", address: "Osaka", lat: 34.6687, lng: 135.5013, noPlace: false, type: "식사", cost: 3500, note: "난바 도보 5분" },
+              { id: 902, dayNum: 2, endDayNum: 2, dayNums: [2], time: "10:30", title: "기요미즈데라", place: "기요미즈데라", address: "Kyoto", lat: 34.9949, lng: 135.7850, noPlace: false, type: "관광", cost: 2000, note: "오전 추천" }
             ]
           }
         ],
         qaPosts: [
           {
-            id: "qa_1", category: "자유게시판", region: "간사이", city: "오사카", prefix: "자유게시판",
+            id: "qa_1", category: "일정·추천", region: "간사이", city: "오사카", prefix: "일정·추천",
             title: "연말 오사카·교토 일정 공유해요 (난바·기요미즈데라)",
-            body: "도톤보리와 교토 동선을 묶어 만든 2일 일정입니다. 추천 피드 승격 테스트용 게시글입니다.",
+            body: "도톤보리와 교토 동선을 묶어 만든 2일 일정입니다. 사전 보기에서 일차별 동선을 확인해 보세요.",
             author: "사쿠라", createdAt: now - 3600 * 1000, isNew: true, likes: 3, likedBy: [], photo: "",
             attachedTrip: {
               name: "오사카·교토 2일 공유 일정",
@@ -1659,16 +1777,18 @@
             comments: [{ id: "c_1", author: "하루카", text: "동선이 깔끔하네요!" }]
           },
           {
-            id: "qa_2", category: "질문·패스", region: "간사이", city: "오사카", prefix: "질문·패스",
-            title: "간사이 쓰루패스 vs ICOCA 중 뭐가 나을까요?",
-            body: "오사카 시내 위주에 교토 1일 다녀오는데 계산해 보신 분 계신가요?",
+            id: "qa_2", category: "질문", region: "간사이", city: "오사카", prefix: "질문",
+            title: "오사카 3박 4일 초보 일정 동선 질문드려요",
+            body: "첫째 날 공항 도착 후 난바 숙소 체크인하고 바로 도톤보리 가도 괜찮을까요?",
             author: "여행자", createdAt: now - 7200 * 1000, isNew: true, likes: 2, likedBy: [], photo: "",
             attachedTrip: null,
-            comments: [{ id: "c_2", author: "켄지", text: "이동 횟수 적으면 ICOCA가 편한 경우가 많아요." }]
+            comments: [{ id: "c_2", author: "켄지", text: "비행기 지연만 없으면 무난합니다." }]
           },
-          { id: "qa_3", category: "맛집·카페", region: "간토", city: "도쿄", prefix: "맛집·카페", title: "시부야 아침 카페·베이커리 추천 부탁드려요", body: "오전 9시 전에 여는 곳 위주로 찾고 있습니다.", author: "유이", createdAt: now - 14400 * 1000, isNew: false, likes: 1, likedBy: [], photo: "", attachedTrip: null, comments: [] },
-          { id: "qa_4", category: "동행·양도", region: "규슈/오키나와", city: "후쿠오카", prefix: "동행·양도", title: "후쿠오카 야타이 저녁 같이 드실 분 구해요", body: "12월 30일 저녁 나카스 야타이 희망합니다.", author: "민준", createdAt: now - 18000 * 1000, isNew: false, likes: 1, likedBy: [], photo: "", attachedTrip: null, comments: [] },
-          { id: "qa_5", category: "후기·꿀팁", region: "홋카이도/도호쿠", city: "삿포로", prefix: "후기·꿀팁", title: "삿포로 눈길 방한화·아이젠 필수 후기", body: "오도리공원과 오타루 걸을 때 미끄럼 방지 밑창이 정말 중요했습니다.", author: "소연", createdAt: now - 25000 * 1000, isNew: false, likes: 2, likedBy: [], photo: "", attachedTrip: null, comments: [] }
+          { id: "qa_3", category: "패스·교통", region: "간사이", city: "오사카", prefix: "패스·교통", title: "간사이 쓰루패스 vs ICOCA 중 뭐가 나을까요?", body: "오사카 시내 위주에 교토 1일 다녀오는데 비교해 보고 싶어요.", author: "유이", createdAt: now - 10800 * 1000, isNew: true, likes: 2, likedBy: [], photo: "", attachedTrip: null, comments: [] },
+          { id: "qa_4", category: "숙소", region: "간토", city: "도쿄", prefix: "숙소", title: "신주쿠·우에노 중 공항 리무진/스카이라이너 편한 곳", body: "캐리어 이동이 편한 역세권 비즈니스 호텔 추천 부탁드려요.", author: "사토", createdAt: now - 14400 * 1000, isNew: false, likes: 1, likedBy: [], photo: "", attachedTrip: null, comments: [] },
+          { id: "qa_5", category: "지역", region: "규슈/오키나와", city: "후쿠오카", prefix: "지역", title: "후쿠오카 2박 3일 텐진·하카타·오호리공원 지역 가이드", body: "도보와 지하철만으로 알차게 돌아본 지역 포인트 정리했습니다.", author: "미나", createdAt: now - 18000 * 1000, isNew: false, likes: 1, likedBy: [], photo: "", attachedTrip: null, comments: [] },
+          { id: "qa_6", category: "동행", region: "규슈/오키나와", city: "후쿠오카", prefix: "동행", title: "후쿠오카 야타이 저녁 같이 드실 분 구해요", body: "12월 30일 저녁 나카스 야타이 희망합니다.", author: "민준", createdAt: now - 21600 * 1000, isNew: false, likes: 1, likedBy: [], photo: "", attachedTrip: null, comments: [] },
+          { id: "qa_7", category: "양도", region: "간사이", city: "오사카", prefix: "양도", title: "오사카 난카이 라피트 교환권 양도합니다", body: "일정 변경으로 사용 못 하게 된 바우처 양도 글입니다.", author: "소연", createdAt: now - 25000 * 1000, isNew: false, likes: 2, likedBy: [], photo: "", attachedTrip: null, comments: [] }
         ],
         chatRooms: [
           { id: "room_lobby", title: "일본 여행 그룹 라운지", isGroup: true, messages: [] }
@@ -1750,11 +1870,9 @@
       if (!raw || typeof raw !== "object") return seed;
       const trips = Array.isArray(raw.trips) && raw.trips.length > 0 ? raw.trips.map(normalizeTrip) : seed.trips;
       const activeTripId = trips.some(t => t.id === raw.activeTripId) ? raw.activeTripId : trips[0].id;
-      const validCats = new Set(BOARD_CATEGORIES.map(c => c.id));
       const qaPosts = Array.isArray(raw.qaPosts) && raw.qaPosts.length > 0
         ? raw.qaPosts.map(p => {
-            const rawCat = p.category || p.prefix || "자유게시판";
-            const cat = validCats.has(rawCat) ? rawCat : "자유게시판";
+            const cat = normalizeBoardCategoryName(p.category || p.prefix);
             return {
               ...p,
               category: cat,
@@ -2176,25 +2294,18 @@
 
     async function signInWithGoogleSupabase() {
       const sb = getSupabaseClient();
-      if (!sb) {
-        showToast("Supabase URL / ANON KEY를 먼저 설정해 주세요.");
-        return;
-      }
-      const { error } = await sb.auth.signInWithOAuth({
+      if (!sb) return;
+      await sb.auth.signInWithOAuth({
         provider: "google",
         options: { redirectTo: window.location.origin + window.location.pathname }
       });
-      if (error) showToast("⚠️ Google 로그인 오류: " + error.message);
     }
 
     async function handleEmailSupabaseAuth(e) {
       e.preventDefault();
       const email = (document.getElementById("inAuthEmail")?.value || "").trim();
       const password = document.getElementById("inAuthPassword")?.value || "";
-      if (!email || !email.includes("@")) {
-        showToast("⚠️ 올바른 이메일 주소를 입력해 주세요.");
-        return;
-      }
+      if (!email || !email.includes("@")) return;
       const sb = getSupabaseClient();
       if (!sb) {
         const nick = email.split("@")[0] || "여행자";
@@ -2203,7 +2314,6 @@
         });
         closeModal("authModal");
         renderAllViews();
-        showToast("✅ 로컬 테스트 계정으로 로그인되었습니다.");
         return;
       }
 
@@ -2211,10 +2321,7 @@
         ? await sb.auth.signUp({ email, password })
         : await sb.auth.signInWithPassword({ email, password });
 
-      if (authRes.error) {
-        showToast("⚠️ 인증 실패: " + authRes.error.message);
-        return;
-      }
+      if (authRes.error) return;
       if (authRes.data?.user) {
         supabaseUser = authRes.data.user;
         applySupabaseUserToState(supabaseUser);
@@ -2222,7 +2329,6 @@
       closeModal("authModal");
       await syncSupabaseCloudState();
       renderAllViews();
-      showToast(authSubmitMode === "signup" ? "✅ 회원가입 및 로그인 완료!" : "✅ Supabase 로그인 성공!");
     }
 
     async function signOutSupabaseAuth() {
@@ -2232,7 +2338,6 @@
       commitState((st) => { st.authUser.isLoggedIn = false; });
       closeModal("authModal");
       renderAllViews();
-      showToast("로그아웃되었습니다.");
     }
 
     function applySupabaseUserToState(user) {
@@ -2260,10 +2365,9 @@
         const { data: likes } = await sb.from("post_likes").select("*");
 
         if (Array.isArray(posts)) {
-          const validCats = new Set(BOARD_CATEGORIES.map(c => c.id));
           commitState((st) => {
             st.qaPosts = posts.map(p => {
-              const cat = validCats.has(p.category) ? p.category : "자유게시판";
+              const cat = normalizeBoardCategoryName(p.category || p.prefix);
               const postLikes = (likes || []).filter(l => l.post_id === p.id);
               const postComments = (comments || []).filter(c => c.post_id === p.id);
               return {
@@ -2326,10 +2430,8 @@
         const url = await uploadCompressedImage(file, "avatars");
         commitState((st) => { st.authUser.avatarUrl = url; });
         renderAllViews();
-        showToast("✅ 프로필 사진이 1200px / 300KB 이하로 압축되었습니다.");
-      } catch (err) {
-        showToast("⚠️ " + err.message);
-      }
+        showToast("✅ 프로필 사진이 압축되었습니다.");
+      } catch (err) {}
     }
 
     function scrollToMySettings() {
@@ -2470,21 +2572,18 @@
       if (selectedRegions.has(rId)) selectedRegions.delete(rId);
       else selectedRegions.add(rId);
       renderRegionsAndCities();
-      renderUnifiedFeed();
     }
 
     function clearRegionSelection() {
       selectedRegions.clear();
       selectedCities.clear();
       renderRegionsAndCities();
-      renderUnifiedFeed();
     }
 
     function handleCityClick(city) {
       if (selectedCities.has(city)) selectedCities.delete(city);
       else selectedCities.add(city);
       renderRegionsAndCities();
-      renderUnifiedFeed();
 
       const info = CITY_GUIDES[city] || {
         region: "일본",
@@ -2548,231 +2647,92 @@
         items: composed
       };
       document.getElementById("composedRoutePreview").innerHTML =
-        `<div class="verify-box show"><strong>✨ ${composedRouteDraft.name}</strong>` +
+        `<div class="verify-box show"><strong>${composedRouteDraft.name}</strong>` +
         composed.map(x => `<div>· ${x.dayNum}일차: ${x.title} (¥${x.cost.toLocaleString()})</div>`).join("") +
         `</div>`;
     }
 
     function adoptComposedRouteToTrip() {
       if (!composedRouteDraft) buildCustomRoutePreview();
-      const startIso = getJapanTodayIso();
-      const endObj = new Date(startIso + "T00:00:00");
-      endObj.setDate(endObj.getDate() + composedRouteDraft.days - 1);
-      const endIso = `${endObj.getFullYear()}-${String(endObj.getMonth() + 1).padStart(2, "0")}-${String(endObj.getDate()).padStart(2, "0")}`;
-      const sumCost = composedRouteDraft.items.reduce((a, b) => a + Number(b.cost || 0), 0);
-
-      const res = commitState((st) => {
-        const newTrip = normalizeTrip({
-          id: "trip_" + Date.now(),
-          name: composedRouteDraft.name,
-          startDate: startIso,
-          endDate: endIso,
-          totalBudget: Math.max(sumCost * 2, 150000),
-          items: composedRouteDraft.items
-        });
-        st.trips.push(newTrip);
-        st.activeTripId = newTrip.id;
-      });
-      if (res.ok) {
-        currentDayNum = 0;
-        switchMainTab("schedule");
-        showToast("✅ 추천 일정이 새 여행으로 등록되었습니다.");
-      }
-    }
-
-    const FEED_PROMOTE_MIN_SCORE = 3;
-
-    function getUnifiedFeedItems() {
-      const publicSharedCards = (appState.sharedTrips || [])
-        .filter(st => st.isPublic !== false)
-        .map(st => {
-          const likeCnt = Number(st.likes || 0);
-          return {
-            id: st.id,
-            kind: "shared",
-            badge: "🗺️ 추천 루트",
-            region: st.region || "간사이",
-            city: st.city || "",
-            title: st.title,
-            meta: `${st.author || "여행자"} · ${st.days || 2}일 일정`,
-            photo: st.photo || "",
-            likes: likeCnt,
-            score: likeCnt * 2,
-            saves: st.saves || 0,
-            raw: st
-          };
-        });
-
-      const qaCards = (appState.qaPosts || [])
-        .filter(q => {
-          const likeCnt = Number(q.likes || 0);
-          const commentCnt = Array.isArray(q.comments) ? q.comments.length : 0;
-          return (likeCnt + commentCnt) >= FEED_PROMOTE_MIN_SCORE;
-        })
-        .map(q => {
-          const likeCnt = Number(q.likes || 0);
-          const commentCnt = Array.isArray(q.comments) ? q.comments.length : 0;
-          const hasAttachedTrip = Boolean(q.attachedTrip && Array.isArray(q.attachedTrip.items) && q.attachedTrip.items.length > 0);
-          return {
-            id: q.id,
-            kind: hasAttachedTrip ? "qa_trip" : "qa",
-            badge: hasAttachedTrip ? "🔥 인기 일정·글" : `🔥 인기 · ${q.category || q.prefix || "게시판"}`,
-            region: q.region || "간사이",
-            city: q.city || "",
-            title: q.title,
-            meta: `${q.author || "여행자"} · 좋아요 ${likeCnt} · 댓글 ${commentCnt}개`,
-            photo: q.photo || "",
-            likes: likeCnt,
-            score: likeCnt + commentCnt,
-            saves: 0,
-            raw: q
-          };
-        });
-
-      const combined = [...qaCards, ...publicSharedCards].sort((a, b) => b.score - a.score);
-      return combined.filter(item => {
-        const regOk = selectedRegions.size === 0 || selectedRegions.has(item.region);
-        const cityOk = selectedCities.size === 0 || !item.city || selectedCities.has(item.city);
-        return regOk && cityOk;
+      openTripPreviewModal({
+        name: composedRouteDraft.name,
+        days: composedRouteDraft.days,
+        totalBudget: Math.max(composedRouteDraft.items.reduce((a, b) => a + Number(b.cost || 0), 0) * 2, 150000),
+        items: composedRouteDraft.items
       });
     }
 
-    function renderUnifiedFeed() {
-      const list = document.getElementById("unifiedFeedList");
-      if (!list) return;
-      const items = getUnifiedFeedItems();
-      const actorId = getCurrentLikeActorId();
-      if (items.length === 0) {
-        list.innerHTML = `<div class="empty-state">좋아요와 댓글 합산 ${FEED_PROMOTE_MIN_SCORE}점 이상인 인기 일정·게시글이 여기에 자동 노출됩니다.</div>`;
-        return;
-      }
-      list.innerHTML = items.map(it => {
-        const isLiked = Array.isArray(it.raw?.likedBy) && it.raw.likedBy.includes(actorId);
-        const photoHtml = it.photo
-          ? `<img src="${it.photo}" class="feed-photo" onclick="event.stopPropagation(); openLightbox('${it.photo}')">`
-          : "";
-        let actionBtns = `<button type="button" class="pill-btn soft" onclick="event.stopPropagation(); openQaDetailModal('${it.id}')">게시글 보기</button>`;
-        if (it.kind === "shared") {
-          actionBtns = `<button type="button" class="pill-btn primary" onclick="event.stopPropagation(); importSharedFeedTrip('${it.id}')">일정에 담기</button>`;
-        } else if (it.kind === "qa_trip") {
-          actionBtns = `<button type="button" class="pill-btn primary" onclick="event.stopPropagation(); importAttachedQaTrip('${it.id}')">일정에 담기</button>`;
-        }
-        return `
-          <div class="feed-card" onclick="${it.kind === 'shared' ? `previewSharedOnMap('${it.id}')` : `openQaDetailModal('${it.id}')`}">
-            <div class="feed-top">
-              <span class="feed-badge ${it.kind.startsWith('qa') ? 'qa' : ''}">${it.badge}</span>
-              <span class="feed-meta">#${it.region}</span>
+    function openTripPreviewModal(tripData) {
+      if (!tripData) return;
+      const titleEl = document.getElementById("tripPreviewModalTitle");
+      const metaEl = document.getElementById("tripPreviewMeta");
+      const bodyEl = document.getElementById("tripPreviewBody");
+      const commitBtn = document.getElementById("btnCommitPreviewTrip");
+
+      const items = Array.isArray(tripData.items) ? tripData.items : [];
+      const dayCount = Math.max(1, Number(tripData.days) || Math.max(...items.map(i => Number(i.dayNum || 1)), 1));
+
+      titleEl.textContent = `일정 사전 보기 · ${tripData.name || "추천 여행 일정"}`;
+      metaEl.textContent = `총 ${dayCount}일 일정 · 동선 항목 ${items.length}개`;
+
+      const groupedByDay = Array.from({ length: dayCount }, (_, idx) => {
+        const d = idx + 1;
+        const list = items.filter(it => getItemDayNums(it).includes(d));
+        return { day: d, list };
+      });
+
+      bodyEl.innerHTML = groupedByDay.map(g => {
+        if (g.list.length === 0) {
+          return `
+            <div class="trip-preview-day">
+              <div class="trip-preview-day-title">${g.day}일차</div>
+              <div class="feed-meta">등록된 장소가 없습니다.</div>
             </div>
-            <div class="feed-body-row">
-              ${photoHtml}
+          `;
+        }
+        const stepsHtml = g.list.map((it, sIdx) => {
+          const arrow = sIdx < g.list.length - 1 ? `<div class="trip-preview-arrow">↓ 이동</div>` : "";
+          const locText = it.place || it.address || "장소 정보";
+          const timeText = it.time ? `${it.time} · ` : "";
+          return `
+            <div class="trip-preview-step">
+              <div class="order-badge" style="width:20px;height:20px;font-size:10.5px;">${sIdx + 1}</div>
               <div style="flex:1; min-width:0;">
-                <div class="feed-title">${it.title}</div>
-                <div class="feed-meta" style="margin-top:2px;">${it.meta}</div>
+                <div style="font-weight:800; color:var(--text-main);">${timeText}${it.title}</div>
+                <div class="feed-meta">${locText}${it.cost ? ` · ¥${Number(it.cost).toLocaleString()}` : ""}</div>
               </div>
             </div>
-            <div class="feed-actions">
-              <button type="button" class="pill-btn ${isLiked ? 'soft' : ''}" onclick="event.stopPropagation(); likeFeedItem('${it.kind.startsWith('qa') ? 'qa' : 'shared'}', '${it.id}')">${isLiked ? '💚' : '👍'} ${it.likes}</button>
-              ${actionBtns}
-            </div>
+            ${arrow}
+          `;
+        }).join("");
+
+        return `
+          <div class="trip-preview-day">
+            <div class="trip-preview-day-title">${g.day}일차 동선</div>
+            ${stepsHtml}
           </div>
         `;
       }).join("");
+
+      commitBtn.onclick = () => {
+        closeModal("tripPreviewModal");
+        commitTripDraftToMyTrips(tripData);
+      };
+
+      openModal("tripPreviewModal");
     }
 
-    async function likeFeedItem(kind, id) {
-      const actorId = getCurrentLikeActorId();
-      const sb = getSupabaseClient();
-      if (sb && supabaseUser && kind === "qa") {
-        const { data: existing } = await sb.from("post_likes").select("id").eq("post_id", id).eq("user_id", supabaseUser.id).maybeSingle();
-        if (existing) {
-          showToast("이미 좋아요를 누른 게시글입니다. (계정당 1회)");
-          return;
-        }
-        const { error } = await sb.from("post_likes").insert({ post_id: id, user_id: supabaseUser.id });
-        if (error) {
-          showToast("이미 좋아요를 누른 게시글입니다. (계정당 1회)");
-          return;
-        }
-        await syncSupabaseCloudState();
-        return;
-      }
-
-      let alreadyLiked = false;
-      const res = commitState((st) => {
-        const list = kind === "shared" ? st.sharedTrips : st.qaPosts;
-        const found = (list || []).find(x => x.id === id);
-        if (!found) return;
-        if (!Array.isArray(found.likedBy)) found.likedBy = [];
-        if (found.likedBy.includes(actorId)) {
-          alreadyLiked = true;
-          return;
-        }
-        found.likedBy.push(actorId);
-        found.likes = (Number(found.likes) || 0) + 1;
-      });
-      if (alreadyLiked) {
-        showToast("이미 좋아요를 누른 게시글입니다. (계정당 1회)");
-        return;
-      }
-      if (res.ok) renderAllViews();
-    }
-
-    function previewSharedOnMap(feedId) {
-      const st = (appState.sharedTrips || []).find(x => x.id === feedId);
-      if (!st) return;
-      switchMainTab("map");
-      if (mapAvailable && map && window.google && Array.isArray(st.items) && st.items.length > 0) {
-        const first = st.items.find(i => typeof i.lat === "number" && typeof i.lng === "number");
-        if (first) {
-          map.setCenter({ lat: first.lat, lng: first.lng });
-          map.setZoom(13);
-        }
-      }
-      showToast(`🗺️ '${st.title}' 미리보기 중`);
-    }
-
-    function importSharedFeedTrip(feedId) {
-      const src = (appState.sharedTrips || []).find(x => x.id === feedId);
-      if (!src) return;
+    function commitTripDraftToMyTrips(att) {
       const startIso = getJapanTodayIso();
+      const days = Math.max(1, Number(att.days || 1));
       const endObj = new Date(startIso + "T00:00:00");
-      endObj.setDate(endObj.getDate() + Math.max(1, Number(src.days || 2)) - 1);
+      endObj.setDate(endObj.getDate() + days - 1);
       const endIso = `${endObj.getFullYear()}-${String(endObj.getMonth() + 1).padStart(2, "0")}-${String(endObj.getDate()).padStart(2, "0")}`;
 
       const res = commitState((st) => {
         const newTrip = normalizeTrip({
           id: "trip_" + Date.now(),
-          name: src.title,
-          startDate: startIso,
-          endDate: endIso,
-          totalBudget: 200000,
-          items: (src.items || []).map((it, i) => ({ ...it, id: Date.now() + i }))
-        });
-        st.trips.push(newTrip);
-        st.activeTripId = newTrip.id;
-        const target = st.sharedTrips.find(x => x.id === feedId);
-        if (target) target.saves = (target.saves || 0) + 1;
-      });
-      if (res.ok) {
-        currentDayNum = 0;
-        switchMainTab("schedule");
-        showToast("✅ 추천 일정이 내 여행에 추가되었습니다.");
-      }
-    }
-
-    function importAttachedQaTrip(qaId) {
-      const post = (appState.qaPosts || []).find(x => x.id === qaId);
-      if (!post || !post.attachedTrip) return;
-      const att = post.attachedTrip;
-      const startIso = getJapanTodayIso();
-      const endObj = new Date(startIso + "T00:00:00");
-      endObj.setDate(endObj.getDate() + Math.max(1, Number(att.days || 1)) - 1);
-      const endIso = `${endObj.getFullYear()}-${String(endObj.getMonth() + 1).padStart(2, "0")}-${String(endObj.getDate()).padStart(2, "0")}`;
-
-      const res = commitState((st) => {
-        const newTrip = normalizeTrip({
-          id: "trip_" + Date.now(),
-          name: att.name || post.title,
+          name: att.name || "공유받은 여행 일정",
           startDate: startIso,
           endDate: endIso,
           totalBudget: Number(att.totalBudget || 200000),
@@ -2784,8 +2744,34 @@
       if (res.ok) {
         currentDayNum = 0;
         switchMainTab("schedule");
-        showToast("✅ 게시판에 공유된 일정이 내 여행에 담겼습니다.");
+        showToast("✅ 내 일정에 담았습니다.");
       }
+    }
+
+    function openPreviewForQaPost(qaId) {
+      const post = (appState.qaPosts || []).find(x => x.id === qaId);
+      if (!post || !post.attachedTrip) return;
+      openTripPreviewModal({
+        name: post.attachedTrip.name || post.title,
+        days: post.attachedTrip.days || 1,
+        totalBudget: post.attachedTrip.totalBudget || 200000,
+        items: post.attachedTrip.items || []
+      });
+    }
+
+    function openPreviewForSharedTrip(feedId) {
+      const src = (appState.sharedTrips || []).find(x => x.id === feedId);
+      if (!src) return;
+      commitState((st) => {
+        const target = st.sharedTrips.find(x => x.id === feedId);
+        if (target) target.saves = (target.saves || 0) + 1;
+      });
+      openTripPreviewModal({
+        name: src.title,
+        days: src.days || 2,
+        totalBudget: 200000,
+        items: src.items || []
+      });
     }
 
     function copyCurrentTripShareLink() {
@@ -2793,7 +2779,7 @@
       if (!trip) return;
       const shareUrl = `${window.location.origin}${window.location.pathname}?trip=${encodeURIComponent(trip.id)}`;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(shareUrl).then(() => showToast("🔗 여행 공유 링크가 복사되었습니다. 게시판 글쓰기에서 일정 첨부도 가능합니다."));
+        navigator.clipboard.writeText(shareUrl).then(() => showToast("🔗 여행 공유 링크가 복사되었습니다."));
       } else {
         showToast("🔗 공유 링크: " + shareUrl);
       }
@@ -2827,7 +2813,6 @@
       activeChatRoomId = newRoom.id;
       document.getElementById("inChatPeerInput").value = "";
       openChatModal();
-      showToast(peer ? `💌 '${peer}' 1:1 채팅방이 생성되었습니다.` : "👥 새 그룹 채팅방이 생성되었습니다.");
     }
 
     function renderChatMessages() {
@@ -2866,10 +2851,7 @@
           sender_name: sender,
           content: text
         });
-        if (error) {
-          showToast("⚠️ 채팅 전송 오류: " + error.message);
-          return;
-        }
+        if (error) return;
         inp.value = "";
         await syncSupabaseCloudState();
         renderChatMessages();
@@ -2884,13 +2866,48 @@
       renderChatMessages();
     }
 
+    function renderHomeFavoriteBoards() {
+      const wrap = document.getElementById("homeFavoriteBoardsList");
+      if (!wrap) return;
+      const posts = appState.qaPosts || [];
+      const dayMs = 24 * 60 * 60 * 1000;
+      const now = Date.now();
+
+      wrap.innerHTML = FAVORITE_BOARD_IDS.map(catId => {
+        const catObj = BOARD_CATEGORIES.find(c => c.id === catId) || { id: catId, label: catId };
+        const matched = posts.filter(p => normalizeBoardCategoryName(p.category || p.prefix) === catId);
+        const latest = matched[0];
+        const hasNew = latest && (latest.isNew || (latest.createdAt && now - latest.createdAt < dayMs));
+        const summary = latest ? latest.title : "아직 등록된 글이 없습니다.";
+
+        return `
+          <div class="board-cat-row" onclick="jumpToBoardCategory('${catId}')">
+            <span class="board-cat-name">${catObj.label}</span>
+            <span class="board-cat-latest">${summary}</span>
+            ${hasNew ? '<span class="board-new-dot">N</span>' : ''}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function jumpToBoardCategory(catId) {
+      activeBoardCategory = catId;
+      switchMainTab("qa");
+    }
+
     function selectBoardCategory(catId) {
       activeBoardCategory = catId;
       renderQaBoard();
-      const listEl = document.getElementById("qaListContainer");
-      if (listEl && catId !== "ALL") {
-        listEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      }
+    }
+
+    function renderBoardCategoryStrip() {
+      const strip = document.getElementById("boardCategoryFilterStrip");
+      if (!strip) return;
+      const allBtn = `<button type="button" class="board-chip ${activeBoardCategory === "ALL" ? "active" : ""}" onclick="selectBoardCategory('ALL')">전체</button>`;
+      const catBtns = BOARD_CATEGORIES.map(c =>
+        `<button type="button" class="board-chip ${activeBoardCategory === c.id ? "active" : ""}" onclick="selectBoardCategory('${c.id}')">${c.label}</button>`
+      ).join("");
+      strip.innerHTML = allBtn + catBtns;
     }
 
     function renderBoardCategoryHub() {
@@ -2900,16 +2917,17 @@
       const dayMs = 24 * 60 * 60 * 1000;
       const now = Date.now();
 
-      wrap.innerHTML = BOARD_CATEGORIES.map(cat => {
-        const catPosts = posts.filter(p => (p.category || p.prefix || "자유게시판") === cat.id);
+      wrap.innerHTML = FAVORITE_BOARD_IDS.map(catId => {
+        const catObj = BOARD_CATEGORIES.find(c => c.id === catId) || { id: catId, label: catId };
+        const catPosts = posts.filter(p => normalizeBoardCategoryName(p.category || p.prefix) === catId);
         const latest = catPosts[0];
         const hasNew = latest && (latest.isNew || (latest.createdAt && now - latest.createdAt < dayMs));
-        const previewText = latest ? latest.title : "아직 등록된 글이 없습니다. 첫 글을 남겨보세요!";
-        const isSelected = activeBoardCategory === cat.id;
+        const previewText = latest ? latest.title : "아직 등록된 글이 없습니다.";
+        const isSelected = activeBoardCategory === catId;
 
         return `
-          <div class="board-cat-row" style="${isSelected ? 'background:var(--green-tint) !important;' : ''}" onclick="selectBoardCategory('${cat.id}')">
-            <span class="board-cat-name" style="${isSelected ? 'color:var(--green-deep) !important;' : ''}">${cat.label}</span>
+          <div class="board-cat-row" style="${isSelected ? 'background:var(--green-tint) !important;' : ''}" onclick="selectBoardCategory('${catId}')">
+            <span class="board-cat-name" style="${isSelected ? 'color:var(--green-deep) !important;' : ''}">${catObj.label}</span>
             <span class="board-cat-latest">${previewText}</span>
             ${hasNew ? '<span class="board-new-dot">N</span>' : ''}
           </div>
@@ -2917,74 +2935,184 @@
       }).join("");
     }
 
+    function getUnifiedBoardEntries() {
+      const qaEntries = (appState.qaPosts || []).map(p => {
+        const cat = normalizeBoardCategoryName(p.category || p.prefix);
+        const likeCnt = Number(p.likes || 0);
+        const commentCnt = Array.isArray(p.comments) ? p.comments.length : 0;
+        const hasTrip = Boolean(p.attachedTrip && Array.isArray(p.attachedTrip.items) && p.attachedTrip.items.length > 0);
+        return {
+          id: p.id,
+          sourceType: "qa",
+          category: cat,
+          region: p.region || "간사이",
+          city: p.city || "",
+          title: p.title,
+          author: p.author || "여행자",
+          createdAt: Number(p.createdAt || 0),
+          isNew: Boolean(p.isNew),
+          likes: likeCnt,
+          likedBy: Array.isArray(p.likedBy) ? p.likedBy : [],
+          score: likeCnt + commentCnt,
+          commentCount: commentCnt,
+          photo: p.photo || "",
+          hasAttachedTrip: hasTrip,
+          attachedTripName: p.attachedTrip?.name || ""
+        };
+      });
+
+      const sharedEntries = (appState.sharedTrips || [])
+        .filter(st => st.isPublic !== false)
+        .map(st => {
+          const likeCnt = Number(st.likes || 0);
+          return {
+            id: st.id,
+            sourceType: "shared",
+            category: "일정·추천",
+            region: st.region || "간사이",
+            city: st.city || "",
+            title: st.title,
+            author: st.author || "여행자",
+            createdAt: 0,
+            isNew: false,
+            likes: likeCnt,
+            likedBy: Array.isArray(st.likedBy) ? st.likedBy : [],
+            score: likeCnt * 2,
+            commentCount: 0,
+            photo: st.photo || "",
+            hasAttachedTrip: true,
+            attachedTripName: st.title
+          };
+        });
+
+      return [...qaEntries, ...sharedEntries];
+    }
+
     function renderQaBoard() {
+      renderBoardCategoryStrip();
       renderBoardCategoryHub();
       const wrap = document.getElementById("qaListContainer");
       if (!wrap) return;
       const actorId = getCurrentLikeActorId();
       const qText = (document.getElementById("qaSearchInput")?.value || "").trim().toLowerCase();
       const regFilter = document.getElementById("qaRegionFilter")?.value || "ALL";
+      const mode = document.getElementById("boardFeedModeSelect")?.value || "all";
 
       const titleEl = document.getElementById("boardCurrentListTitle");
       if (titleEl) {
-        titleEl.textContent = activeBoardCategory === "ALL"
-          ? "🔥 실시간 최신 · 인기글"
-          : `📌 ${activeBoardCategory} 목록`;
+        if (mode === "hot") titleEl.textContent = "인기글 (HOT)";
+        else if (mode === "recommended") titleEl.textContent = "추천 일정·루트";
+        else if (activeBoardCategory !== "ALL") titleEl.textContent = `${activeBoardCategory} 최신글`;
+        else titleEl.textContent = "최신 · 인기글";
       }
 
-      const list = (appState.qaPosts || []).filter(p => {
-        const pCat = p.category || p.prefix || "자유게시판";
-        const matchCat = activeBoardCategory === "ALL" || pCat === activeBoardCategory;
-        const matchReg = regFilter === "ALL" || p.region === regFilter;
-        const matchKw = !qText || p.title.toLowerCase().includes(qText) || p.body.toLowerCase().includes(qText);
-        return matchCat && matchReg && matchKw;
+      let list = getUnifiedBoardEntries().filter(item => {
+        const matchCat = activeBoardCategory === "ALL" || item.category === activeBoardCategory;
+        const matchReg = regFilter === "ALL" || item.region === regFilter;
+        const matchKw = !qText || item.title.toLowerCase().includes(qText) || item.category.toLowerCase().includes(qText) || item.region.toLowerCase().includes(qText);
+        const matchMode = mode !== "recommended" || item.hasAttachedTrip || item.category === "일정·추천";
+        return matchCat && matchReg && matchKw && matchMode;
       });
 
+      if (mode === "hot") {
+        list = [...list].sort((a, b) => (b.likes - a.likes) || (b.score - a.score));
+      } else {
+        list = [...list].sort((a, b) => (b.createdAt - a.createdAt) || (b.likes - a.likes));
+      }
+
       if (list.length === 0) {
-        wrap.innerHTML = `<div class="empty-state">조건에 맞는 게시글이 없습니다.<br><button type="button" class="pill-btn soft" style="margin-top:8px;" onclick="selectBoardCategory('ALL')">전체 게시판 보기</button></div>`;
+        wrap.innerHTML = `<div class="empty-state">조건에 맞는 게시글이 없습니다.</div>`;
         return;
       }
 
-      wrap.innerHTML = list.map(p => {
-        const isLiked = Array.isArray(p.likedBy) && p.likedBy.includes(actorId);
-        const catLabel = p.category || p.prefix || "자유게시판";
-        const score = (p.likes || 0) + (Array.isArray(p.comments) ? p.comments.length : 0);
-        const hotBadge = score >= FEED_PROMOTE_MIN_SCORE ? "🔥 " : "";
-        const tripTag = p.attachedTrip ? " · 🗺️ 일정첨부" : "";
-        const photoHtml = p.photo ? `<img src="${p.photo}" class="feed-photo" onclick="event.stopPropagation(); openLightbox('${p.photo}')">` : "";
+      wrap.innerHTML = list.map(item => {
+        const isLiked = item.likedBy.includes(actorId);
+        const heartSymbol = isLiked ? "♥" : "♡";
+        const photoHtml = item.photo
+          ? `<img src="${item.photo}" class="feed-photo" onclick="event.stopPropagation(); openLightbox('${item.photo}')">`
+          : "";
+
+        let previewBtnHtml = "";
+        if (item.sourceType === "qa" && item.hasAttachedTrip) {
+          previewBtnHtml = `<button type="button" class="pill-btn soft" onclick="event.stopPropagation(); openPreviewForQaPost('${item.id}')">일정 사전 보기</button>`;
+        } else if (item.sourceType === "shared") {
+          previewBtnHtml = `<button type="button" class="pill-btn soft" onclick="event.stopPropagation(); openPreviewForSharedTrip('${item.id}')">일정 사전 보기</button>`;
+        }
+
+        const detailAction = item.sourceType === "qa"
+          ? `openQaDetailModal('${item.id}')`
+          : `openPreviewForSharedTrip('${item.id}')`;
+
         return `
-        <div class="feed-card" onclick="openQaDetailModal('${p.id}')">
-          <div class="feed-top">
-            <span class="feed-badge qa">[${catLabel}] #${p.region}</span>
-            <span class="feed-meta">${p.isNew ? "🆕 NEW · " : ""}💬 ${p.comments.length}${tripTag}</span>
-          </div>
-          <div class="feed-body-row">
-            ${photoHtml}
-            <div style="flex:1; min-width:0;">
-              <div class="feed-title">${hotBadge}${p.title}</div>
-              <div class="feed-meta">${p.author || "여행자"}</div>
+          <div class="feed-card" onclick="${detailAction}">
+            <div class="feed-top">
+              <span class="board-tag-gray">${item.category} · ${item.region}</span>
+              <span class="board-tag-gray">${item.author} · 댓글 ${item.commentCount}</span>
+            </div>
+            <div class="feed-body-row">
+              ${photoHtml}
+              <div style="flex:1; min-width:0;">
+                <div class="feed-title">${item.title}</div>
+              </div>
+            </div>
+            <div class="feed-actions">
+              <button type="button" class="like-heart-btn ${isLiked ? 'liked' : ''}" onclick="event.stopPropagation(); toggleLikeEntry('${item.sourceType}', '${item.id}')">
+                <span class="heart-glyph">${heartSymbol}</span>
+                <span>${item.likes}</span>
+              </button>
+              <div style="display:flex; gap:6px; align-items:center;">
+                ${previewBtnHtml}
+                ${item.sourceType === "qa" ? `<button type="button" class="pill-btn" onclick="event.stopPropagation(); openQaDetailModal('${item.id}')">보기</button>` : ""}
+              </div>
             </div>
           </div>
-          <div class="feed-actions">
-            <button type="button" class="pill-btn ${isLiked ? 'soft' : ''}" onclick="event.stopPropagation(); likeFeedItem('qa', '${p.id}')">${isLiked ? '💚' : '👍'} ${p.likes || 0}</button>
-            <button type="button" class="pill-btn soft" onclick="event.stopPropagation(); openQaDetailModal('${p.id}')">내용 · 댓글</button>
-          </div>
-        </div>
-      `;
+        `;
       }).join("");
+    }
+
+    async function toggleLikeEntry(sourceType, id) {
+      const actorId = getCurrentLikeActorId();
+      const sb = getSupabaseClient();
+
+      if (sb && supabaseUser && sourceType === "qa") {
+        const { data: existing } = await sb.from("post_likes").select("id").eq("post_id", id).eq("user_id", supabaseUser.id).maybeSingle();
+        if (existing) {
+          await sb.from("post_likes").delete().eq("id", existing.id);
+        } else {
+          await sb.from("post_likes").insert({ post_id: id, user_id: supabaseUser.id });
+        }
+        await syncSupabaseCloudState();
+        return;
+      }
+
+      const res = commitState((st) => {
+        const list = sourceType === "shared" ? st.sharedTrips : st.qaPosts;
+        const found = (list || []).find(x => x.id === id);
+        if (!found) return;
+        if (!Array.isArray(found.likedBy)) found.likedBy = [];
+        const idx = found.likedBy.indexOf(actorId);
+        if (idx >= 0) {
+          found.likedBy.splice(idx, 1);
+          found.likes = Math.max(0, (Number(found.likes) || 0) - 1);
+        } else {
+          found.likedBy.push(actorId);
+          found.likes = (Number(found.likes) || 0) + 1;
+        }
+      });
+      if (res.ok) renderAllViews();
     }
 
     function openQaModal() {
       draftPostPhotoUrl = "";
-      const defaultCat = activeBoardCategory !== "ALL" ? activeBoardCategory : "자유게시판";
+      const defaultCat = activeBoardCategory !== "ALL" ? activeBoardCategory : "질문";
       const catOpts = BOARD_CATEGORIES.map(c =>
         `<option value="${c.id}" ${c.id === defaultCat ? "selected" : ""}>${c.label}</option>`
       ).join("");
       const tripOpts = [`<option value="">일정 첨부 안 함 (일반 글)</option>`].concat(
-        (appState.trips || []).map(t => `<option value="${t.id}">🗺️ ${t.name} (${getTripDaysCount(t)}일)</option>`)
+        (appState.trips || []).map(t => `<option value="${t.id}">${t.name} (${getTripDaysCount(t)}일)</option>`)
       ).join("");
 
-      document.getElementById("qaModalTitle").textContent = "💬 새 게시글 작성";
+      document.getElementById("qaModalTitle").textContent = "새 게시글 작성";
       document.getElementById("qaModalContent").innerHTML = `
         <form onsubmit="handleCreateQa(event)">
           <div class="form-row">
@@ -3010,10 +3138,10 @@
           </div>
           <div class="form-group">
             <label>내용</label>
-            <textarea id="inQaBody" class="form-input" required placeholder="질문, 후기, 일정 공유, 동행 모집 내용을 작성하세요"></textarea>
+            <textarea id="inQaBody" class="form-input" required placeholder="질문, 패스·교통, 숙소, 지역, 동행, 양도 내용을 작성하세요"></textarea>
           </div>
           <div class="form-group">
-            <label>내 여행 일정 첨부 (선택 · 인기 시 추천 피드 자동 노출)</label>
+            <label>내 여행 일정 첨부 (선택)</label>
             <select id="inQaAttachTrip" class="form-input">${tripOpts}</select>
           </div>
           <div class="form-group">
@@ -3037,15 +3165,13 @@
           prev.src = draftPostPhotoUrl;
           prev.style.display = "block";
         }
-        showToast("✅ 사진이 1200px / 300KB 이하로 압축되었습니다.");
-      } catch (err) {
-        showToast("⚠️ " + err.message);
-      }
+        showToast("✅ 사진이 압축되었습니다.");
+      } catch (err) {}
     }
 
     async function handleCreateQa(e) {
       e.preventDefault();
-      const category = document.getElementById("inQaCategory").value || "자유게시판";
+      const category = normalizeBoardCategoryName(document.getElementById("inQaCategory").value);
       const region = document.getElementById("inQaRegion").value;
       const title = document.getElementById("inQaTitle").value.trim();
       const body = document.getElementById("inQaBody").value.trim();
@@ -3071,13 +3197,10 @@
           photo_url: draftPostPhotoUrl || null,
           attached_trip: attachedTrip
         });
-        if (error) {
-          showToast("⚠️ 게시글 등록 오류: " + error.message);
-          return;
-        }
+        if (error) return;
         closeModal("qaModal");
         await syncSupabaseCloudState();
-        showToast(`✅ [${category}]에 글이 실시간 반영되었습니다.`);
+        showToast(`✅ [${category}] 글이 등록되었습니다.`);
         return;
       }
 
@@ -3102,14 +3225,14 @@
       if (res.ok) {
         closeModal("qaModal");
         renderAllViews();
-        showToast(`✅ [${category}]에 글이 등록되었습니다.`);
+        showToast(`✅ [${category}] 글이 등록되었습니다.`);
       }
     }
 
     function openQaDetailModal(qaId) {
       const post = (appState.qaPosts || []).find(x => x.id === qaId);
       if (!post) return;
-      const catLabel = post.category || post.prefix || "자유게시판";
+      const catLabel = normalizeBoardCategoryName(post.category || post.prefix);
       document.getElementById("qaModalTitle").textContent = `[${catLabel}] ${post.title}`;
       const commentsHtml = (post.comments || []).length === 0
         ? `<div class="feed-meta" style="padding:8px 0;">첫 번째 댓글을 남겨보세요.</div>`
@@ -3118,16 +3241,16 @@
           ).join("");
       const photoHtml = post.photo ? `<img src="${post.photo}" style="width:100%; max-height:170px; object-fit:cover; border-radius:10px; margin-bottom:8px;">` : "";
       const attachBtnHtml = post.attachedTrip
-        ? `<div style="margin-bottom:10px;"><button type="button" class="pill-btn primary" onclick="closeModal('qaModal'); importAttachedQaTrip('${post.id}')">🗺️ 첨부된 '${post.attachedTrip.name}' 일정에 담기</button></div>`
+        ? `<div style="margin-bottom:10px;"><button type="button" class="pill-btn soft" onclick="closeModal('qaModal'); openPreviewForQaPost('${post.id}')">일정 사전 보기</button></div>`
         : "";
       document.getElementById("qaModalContent").innerHTML = `
-        <div class="feed-meta" style="margin-bottom:8px;">작성자: ${post.author || "여행자"} · #${post.region}</div>
+        <div class="feed-meta" style="margin-bottom:8px;">작성자: ${post.author || "여행자"} · ${post.region}</div>
         ${photoHtml}
         <p style="font-size:12.5px; line-height:1.55; margin-bottom:10px; white-space:pre-line;">${post.body}</p>
         ${attachBtnHtml}
         <div style="border-top:1px solid var(--border); padding-top:10px; margin-bottom:10px;">${commentsHtml}</div>
         <div style="display:flex; gap:6px;">
-          <input type="text" id="inQaComment" placeholder="실시간 댓글을 입력하세요" onkeydown="if(event.key==='Enter'){event.preventDefault(); addQaComment('${post.id}');}">
+          <input type="text" id="inQaComment" placeholder="댓글을 입력하세요" onkeydown="if(event.key==='Enter'){event.preventDefault(); addQaComment('${post.id}');}">
           <button type="button" class="pill-btn primary" onclick="addQaComment('${post.id}')">등록</button>
         </div>
       `;
@@ -3147,10 +3270,7 @@
           author_name: authorName,
           content: txt
         });
-        if (error) {
-          showToast("⚠️ 댓글 등록 오류: " + error.message);
-          return;
-        }
+        if (error) return;
         await syncSupabaseCloudState();
         openQaDetailModal(qaId);
         return;
@@ -3277,6 +3397,7 @@
       });
       if (res.ok) renderLedgerAndPacking();
     }
+
     function applyI18n() {
       const lang = appState.lang || "ko";
       const dict = I18N[lang] || I18N.ko;
@@ -3383,8 +3504,7 @@
       if (tripCntEl) tripCntEl.textContent = `${(appState.trips || []).length}개`;
       if (postCntEl) {
         const qaCnt = (appState.qaPosts || []).length;
-        const feedCnt = getUnifiedFeedItems().length;
-        postCntEl.textContent = `글 ${qaCnt} · 추천 ${feedCnt}`;
+        postCntEl.textContent = `글 ${qaCnt}건`;
       }
 
       const listEl = document.getElementById("myTripsSummaryList");
@@ -3431,7 +3551,7 @@
       document.getElementById("headerTripTitle").textContent = trip ? trip.name : "여행을 선택해 주세요";
       const syncBadge = document.getElementById("boardSyncBadge");
       if (syncBadge) {
-        syncBadge.textContent = getSupabaseClient() ? "● Supabase 실시간 연동" : "○ 로컬 모드 (키 입력 시 클라우드 연동)";
+        syncBadge.textContent = getSupabaseClient() ? "● Supabase 실시간 연동" : "○ 로컬 모드";
       }
 
       const mapTripSel = document.getElementById("mapTripSelect");
@@ -3446,8 +3566,8 @@
       }
 
       renderDayTabs();
+      renderHomeFavoriteBoards();
       renderRegionsAndCities();
-      renderUnifiedFeed();
       renderQaBoard();
       renderMyProfileTab();
 
@@ -3700,7 +3820,6 @@
     function openScheduleModal() {
       const trip = getActiveTrip();
       if (!trip) {
-        showToast("⚠️ 먼저 여행을 만들어 주세요.");
         openTripModal();
         return;
       }
@@ -3769,13 +3888,10 @@
     function verifyPlaceLocation() {
       const q = document.getElementById("inPlace").value.trim();
       const box = document.getElementById("verifyBox");
-      if (!q) {
-        showToast("⚠️ 장소명을 입력해 주세요.");
-        return;
-      }
+      if (!q) return;
       if (!mapAvailable || !window.google || !window.google.maps || !window.google.maps.places) {
         verifiedLocation = { name: q, address: `${q}, Japan`, placeId: "", lat: null, lng: null };
-        box.innerHTML = `✅ 장소명 <strong>${q}</strong> 입력됨 (오프라인/지도 미연결 상태)`;
+        box.innerHTML = `✅ 장소명 <strong>${q}</strong> 입력됨`;
         box.classList.add("show");
         return;
       }
@@ -3796,7 +3912,7 @@
           box.classList.add("show");
         } else {
           verifiedLocation = { name: q, address: `${q}, Japan`, placeId: "", lat: null, lng: null };
-          box.innerHTML = `ℹ️ 검색 결과 없음 — 입력하신 <strong>${q}</strong>로 저장됩니다.`;
+          box.innerHTML = `ℹ️ 입력하신 <strong>${q}</strong>로 저장됩니다.`;
           box.classList.add("show");
         }
       });
@@ -3810,10 +3926,8 @@
         const prev = document.getElementById("photoPreview");
         prev.src = compressedPhotoData;
         prev.style.display = "block";
-        showToast("✅ 사진이 1200px / 300KB 이하로 압축되었습니다.");
-      } catch (err) {
-        showToast("⚠️ " + err.message);
-      }
+        showToast("✅ 사진이 압축되었습니다.");
+      } catch (err) {}
     }
 
     function handleSaveSchedule(e) {
@@ -3870,13 +3984,10 @@
         }
       }, { allowPhotoDrop: true, targetItem: { get photo() { return targetRef ? targetRef.photo : ""; }, set photo(v) { if (targetRef) targetRef.photo = v; } } });
 
-      if (!res.ok) {
-        showToast("⚠️ 저장 공간이 부족합니다. 사진을 줄이거나 백업을 정리해 주세요.");
-        return;
-      }
+      if (!res.ok) return;
       closeModal("scheduleModal");
       renderAllViews();
-      showToast(res.photoDropped ? "✅ 저장됨 (용량 제한으로 사진만 제외됨)" : "✅ 저장되었습니다.");
+      showToast("✅ 저장되었습니다.");
     }
 
     function deleteScheduleItem(id) {
@@ -3890,7 +4001,6 @@
         if (res.ok) {
           if (selectedId === id) selectedId = null;
           renderAllViews();
-          showToast("🗑️ 삭제되었습니다.");
         }
       });
     }
@@ -3972,7 +4082,6 @@
         currentDayNum = 0;
         selectedId = null;
         renderAllViews();
-        showToast("✅ 여행이 전환되었습니다.");
       }
     }
 
@@ -3983,11 +4092,7 @@
       const startDate = document.getElementById("newTripStart").value;
       const endDate = document.getElementById("newTripEnd").value;
       const totalBudget = Math.max(0, Math.round(Number(document.getElementById("newTripTotalBudget").value || 0)));
-      if (!name || !startDate || !endDate) return;
-      if (endDate < startDate) {
-        showToast("⚠️ 종료일은 출발일보다 빠를 수 없습니다.");
-        return;
-      }
+      if (!name || !startDate || !endDate || endDate < startDate) return;
 
       const res = commitState((st) => {
         if (editId) {
@@ -4013,7 +4118,6 @@
         selectedId = null;
         closeModal("tripModal");
         renderAllViews();
-        showToast(editId ? "✅ 여행 정보가 수정되었습니다." : "✅ 새 여행이 생성되었습니다.");
       }
     }
 
@@ -4032,7 +4136,6 @@
           selectedId = null;
           renderTripListInModal();
           renderAllViews();
-          showToast("🗑️ 여행이 삭제되었습니다.");
         }
       });
     }
@@ -4041,10 +4144,7 @@
       const trip = getActiveTrip();
       if (!trip) return;
       const totalDays = getTripDaysCount(trip);
-      if (totalDays < 2) {
-        showToast("⚠️ 2일 이상인 여행에서만 일차를 맞바꿀 수 있습니다.");
-        return;
-      }
+      if (totalDays < 2) return;
       const opts = Array.from({ length: totalDays }, (_, i) => `<option value="${i + 1}">${i + 1}일차</option>`).join("");
       const selA = document.getElementById("swapDayA");
       const selB = document.getElementById("swapDayB");
@@ -4089,7 +4189,6 @@
       if (res.ok) {
         closeModal("swapModal");
         renderAllViews();
-        showToast(`✅ ${a}일차와 ${b}일차 일정이 맞바뀌었습니다.`);
       }
     }
 
@@ -4110,7 +4209,6 @@
       a.download = `tabilog-backup-${getJapanTodayIso()}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast("📦 백업 파일이 다운로드되었습니다.");
     }
 
     function handleRestoreFileSelect(e) {
@@ -4120,16 +4218,12 @@
       reader.onload = (ev) => {
         try {
           const parsed = JSON.parse(ev.target.result);
-          const migrated = migrateState(parsed);
-          appState = migrated;
+          appState = migrateState(parsed);
           localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(appState));
           currentDayNum = 0;
           selectedId = null;
           renderAllViews();
-          showToast("✅ 백업 데이터를 복원했습니다.");
-        } catch (err) {
-          showToast("⚠️ 올바른 백업 JSON 파일이 아닙니다.");
-        }
+        } catch (err) {}
       };
       reader.readAsText(file);
       e.target.value = "";
@@ -4264,10 +4358,7 @@
         resBox.classList.remove("show");
         return;
       }
-      if (!mapAvailable || !window.google || !window.google.maps || !window.google.maps.places) {
-        showToast("⚠️ 지도 검색 서비스를 사용할 수 없습니다.");
-        return;
-      }
+      if (!mapAvailable || !window.google || !window.google.maps || !window.google.maps.places) return;
       const service = new google.maps.places.PlacesService(map);
       service.textSearch({ query: `${q} 일본` }, (results, status) => {
         if (status !== google.maps.places.PlacesServiceStatus.OK || !results || results.length === 0) {
@@ -4305,10 +4396,7 @@
 
     function quickAddSearchedPlace(name, addr, lat, lng) {
       const trip = getActiveTrip();
-      if (!trip) {
-        showToast("⚠️ 먼저 여행을 만들어 주세요.");
-        return;
-      }
+      if (!trip) return;
       const targetDay = currentDayNum > 0 ? currentDayNum : 1;
       const res = commitState((st) => {
         const tr = st.trips.find(x => x.id === trip.id);
@@ -4328,7 +4416,6 @@
       if (res.ok) {
         document.getElementById("mapSearchResults").classList.remove("show");
         renderAllViews();
-        showToast(`✅ ${targetDay}일차에 '${name}' 일정이 추가되었습니다.`);
       }
     }
 
@@ -4356,7 +4443,7 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove("show"), 2300);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
     }
 
     window.addEventListener("DOMContentLoaded", async () => {
@@ -4383,3 +4470,4 @@
   <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyALclczMF8Hg79RYxBAtIOPZhH7uGyxyJg&libraries=places&callback=initMap"></script>
 </body>
 </html>
+  
