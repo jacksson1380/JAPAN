@@ -139,21 +139,147 @@
     .pill-btn.primary { border-color: var(--green-deep); background: var(--green-deep) !important; color: #FFFFFF !important; }
     .pill-btn.soft { border-color: var(--green-border); background: var(--green-tint) !important; color: var(--green-deep) !important; }
 
-    .region-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .schedule-planner-drawer {
+      background: #FFFFFF !important;
+      border-bottom: 1px solid var(--border);
+      padding: 9px 12px;
+      flex-shrink: 0;
+    }
+    .planner-carousel {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .planner-carousel::-webkit-scrollbar { display: none; }
+    .planner-slide {
+      flex: 0 0 92%;
+      max-width: 440px;
+      scroll-snap-align: start;
+      background: var(--bg-surface) !important;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .planner-slide-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .planner-step-badge {
+      font-size: 11.5px;
+      font-weight: 900;
+      color: var(--text-main) !important;
+    }
+    .planner-sub-hint {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-sub) !important;
+    }
+    .days-pill-row {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .days-pill-row::-webkit-scrollbar { display: none; }
+    .day-count-chip {
+      flex-shrink: 0;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FFFFFF !important;
+      color: var(--text-sub) !important;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .day-count-chip.selected {
+      background: var(--green-deep) !important;
+      border-color: var(--green-deep);
+      color: #FFFFFF !important;
+    }
+    .region-slide-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .region-slide-row::-webkit-scrollbar { display: none; }
     .region-chip {
-      padding: 8px 11px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--bg-surface) !important; color: var(--text-main) !important; font-size: 11.5px; font-weight: 700;
-      text-align: center; cursor: pointer; display: flex; justify-content: center; align-items: center;
-      transition: all 0.15s ease;
+      flex-shrink: 0;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FFFFFF !important;
+      color: var(--text-main) !important;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
     }
-    .region-chip.selected { background: var(--green-tint) !important; border-color: var(--green-deep); color: var(--green-deep) !important; font-weight: 800; }
-    .city-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .region-chip.selected {
+      background: var(--green-tint) !important;
+      border-color: var(--green-deep);
+      color: var(--green-deep) !important;
+      font-weight: 800;
+    }
+    .city-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .city-row::-webkit-scrollbar { display: none; }
     .city-chip {
-      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
-      background: #FFFFFF !important; color: var(--text-sub) !important; font-size: 11.5px; font-weight: 700; cursor: pointer;
-      letter-spacing: -0.2px; transition: all 0.15s ease;
+      flex-shrink: 0;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FFFFFF !important;
+      color: var(--text-sub) !important;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
     }
-    .city-chip.selected { background: var(--green-deep) !important; color: #FFFFFF !important; border-color: var(--green-deep); }
+    .city-chip.selected {
+      background: var(--green-deep) !important;
+      color: #FFFFFF !important;
+      border-color: var(--green-deep);
+    }
+    .map-preview-banner {
+      position: absolute;
+      top: 62px;
+      left: 10px;
+      right: 10px;
+      z-index: 23;
+      background: #FFFFFF !important;
+      border: 1.5px solid var(--green-deep);
+      border-radius: 14px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow-md);
+      display: none;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .map-preview-banner.show { display: flex; }
+    .spot-cat-pill {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--green-tint);
+      color: var(--green-deep);
+      border: 1px solid var(--green-border);
+    }
 
     .composer-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
     .composer-row select.form-input { width: auto; min-width: 90px; }
@@ -802,31 +928,12 @@
 
           <div class="card-box">
             <div class="card-head">
-              <h3 data-i18n="regionSelectTitle">지역 선택</h3>
-              <button type="button" class="pill-btn" onclick="clearRegionSelection()" data-i18n="btnClearFilter">초기화</button>
+              <h3>빠른 시작 · 맞춤 코스 만들기</h3>
+              <button type="button" class="pill-btn primary" onclick="switchMainTab('schedule')">일정 탭에서 조합하기</button>
             </div>
-            <div class="region-grid" id="regionChipsContainer"></div>
-            <div class="city-row" id="cityChipsContainer"></div>
-          </div>
-
-          <div class="card-box">
-            <div class="card-head">
-              <h3 data-i18n="routeComposerTitle">🧭 일수 맞춤 추천 일정 조합</h3>
-            </div>
-            <div class="composer-row">
-              <label style="margin:0" data-i18n="lblDaysCount">일수</label>
-              <select id="composeDaysSelect" class="form-input">
-                <option value="1">1일</option>
-                <option value="2">2일</option>
-                <option value="3" selected>3일</option>
-                <option value="4">4일</option>
-                <option value="5">5일</option>
-                <option value="7">7일</option>
-              </select>
-              <button type="button" class="pill-btn soft" onclick="buildCustomRoutePreview()" data-i18n="btnBuildRoute">루트 조합</button>
-              <button type="button" class="pill-btn primary" onclick="adoptComposedRouteToTrip()" data-i18n="btnSaveRouteToTrip">일정에 담기</button>
-            </div>
-            <div id="composedRoutePreview" style="margin-top:10px; font-size:12px;"></div>
+            <p class="feed-meta" style="line-height:1.5;">
+              일정 탭 상단의 가로 슬라이드에서 <strong>여행 일수</strong>와 <strong>방문할 지역(복수 선택)</strong>을 고르면 전 지역 관광지·맛집·숙소·교통 데이터를 자동 조합해 지도에서 먼저 확인할 수 있습니다.
+            </p>
           </div>
         </div>
       </section>
@@ -840,6 +947,18 @@
             </div>
             <div class="map-search-results" id="mapSearchResults"></div>
           </div>
+
+          <div class="map-preview-banner" id="mapRoutePreviewBanner">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+              <strong id="mapPreviewBannerTitle" style="font-size:12.5px; color:var(--text-main);">추천 코스 지도 미리보기</strong>
+              <button type="button" class="pill-btn" onclick="cancelComposedMapPreview()">닫기</button>
+            </div>
+            <div id="mapPreviewBannerDesc" style="font-size:11px; color:var(--text-sub); line-height:1.4;"></div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="pill-btn primary" style="flex:1; padding:8px;" onclick="confirmCreateFromMapPreview()">이대로 일정 생성하기</button>
+            </div>
+          </div>
+
           <div id="map"></div>
           <div class="map-fallback" id="mapFallback">
             <strong id="mapFallbackTitle" data-i18n="mapErrTitle">지도를 불러오지 못했습니다</strong>
@@ -862,6 +981,7 @@
           </div>
         </div>
       </section>
+
       <section class="tab-view" id="viewSchedule">
         <div class="subtab-bar">
           <button type="button" class="subtab-btn active" id="subTabItinerary" onclick="switchSubTab('itinerary')" data-i18n="subItinerary">📍 일정</button>
@@ -870,6 +990,38 @@
         </div>
 
         <div class="subtab-panel" id="subPanelItinerary">
+          <div class="schedule-planner-drawer">
+            <div class="planner-carousel" id="plannerCarousel">
+              <div class="planner-slide">
+                <div class="planner-slide-head">
+                  <span class="planner-step-badge">1단계 · 여행 일수 선택</span>
+                  <span class="planner-sub-hint">옆으로 넘겨 지역 선택 →</span>
+                </div>
+                <div class="days-pill-row" id="composeDaysChips"></div>
+              </div>
+
+              <div class="planner-slide">
+                <div class="planner-slide-head">
+                  <span class="planner-step-badge">2단계 · 방문할 지역 선택 (복수 가능)</span>
+                  <button type="button" class="pill-btn" style="padding:3px 7px; font-size:10px;" onclick="clearRegionSelection()">초기화</button>
+                </div>
+                <div class="region-slide-row" id="regionChipsContainer"></div>
+                <div class="city-row" id="cityChipsContainer"></div>
+              </div>
+
+              <div class="planner-slide">
+                <div class="planner-slide-head">
+                  <span class="planner-step-badge">3단계 · 4대 데이터 자동 조합 & 지도 확인</span>
+                  <span class="planner-sub-hint" id="selectedSummaryBadge">3일 · 오사카·교토</span>
+                </div>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <button type="button" class="pill-btn primary" style="flex:1; padding:8px 10px;" onclick="previewComposedRouteOnMap()">지도에서 코스 미리보기</button>
+                  <button type="button" class="pill-btn soft" style="padding:8px 10px;" onclick="openSpotCatalogModal()">지역 데이터 보기</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div class="collab-bar">
             <div style="display:flex; gap:4px; flex-wrap:wrap;">
               <button type="button" class="pill-btn primary" onclick="openScheduleModal()" data-i18n="btnAddShort">+ 일정 추가</button>
@@ -953,7 +1105,6 @@
           </div>
         </div>
       </section>
-
       <section class="tab-view" id="viewQa">
         <div class="scroll-container">
           <div class="card-box" style="padding:11px 12px;">
@@ -1312,7 +1463,7 @@
   <div class="modal-overlay" id="cityDetailModal">
     <div class="modal-card">
       <div class="modal-header">
-        <h2 id="cityDetailTitle">도시 상세</h2>
+        <h2 id="cityDetailTitle">지역 4대 여행 데이터</h2>
         <button type="button" class="btn-close" onclick="closeModal('cityDetailModal')">✕</button>
       </div>
       <div id="cityDetailBody" style="font-size:12.5px; line-height:1.55;"></div>
@@ -1508,9 +1659,6 @@
       ko: {
         navExplore: "홈", navMap: "지도", navSchedule: "일정", navQa: "게시판", navMy: "MY",
         subItinerary: "📍 일정", subLedger: "💴 가계부", subPacking: "🧳 준비물",
-        regionSelectTitle: "지역 선택", btnClearFilter: "초기화",
-        routeComposerTitle: "🧭 일수 맞춤 추천 일정 조합", lblDaysCount: "일수",
-        btnBuildRoute: "루트 조합", btnSaveRouteToTrip: "일정에 담기",
         qaBoardTitle: "게시판", btnAskQuestion: "+ 글쓰기",
         btnSearch: "검색", btnAdd: "+ 일정 추가", btnAddShort: "+ 일정 추가",
         btnToday: "오늘", btnSwapDays: "일차 맞바꾸기",
@@ -1548,9 +1696,6 @@
       en: {
         navExplore: "Home", navMap: "Map", navSchedule: "Plan", navQa: "Board", navMy: "MY",
         subItinerary: "📍 Plan", subLedger: "💴 Budget", subPacking: "🧳 Packing",
-        regionSelectTitle: "Regions", btnClearFilter: "Reset",
-        routeComposerTitle: "🧭 Custom Days Route", lblDaysCount: "Days",
-        btnBuildRoute: "Build", btnSaveRouteToTrip: "Save Trip",
         qaBoardTitle: "Travel Board", btnAskQuestion: "+ New Post",
         btnSearch: "Search", btnAdd: "+ Add Plan", btnAddShort: "+ Add",
         btnToday: "Today", btnSwapDays: "Swap Days",
@@ -1588,9 +1733,6 @@
       ja: {
         navExplore: "ホーム", navMap: "地図", navSchedule: "日程", navQa: "掲示板", navMy: "MY",
         subItinerary: "📍 日程", subLedger: "💴 家計簿", subPacking: "🧳 持ち物",
-        regionSelectTitle: "エリア選択", btnClearFilter: "リセット",
-        routeComposerTitle: "🧭 日数別おすすめルート作成", lblDaysCount: "日数",
-        btnBuildRoute: "ルート作成", btnSaveRouteToTrip: "旅行に保存",
         qaBoardTitle: "旅行掲示板", btnAskQuestion: "+ 投稿する",
         btnSearch: "検索", btnAdd: "+ 日程追加", btnAddShort: "+ 追加",
         btnToday: "今日", btnSwapDays: "日程入替",
@@ -1636,43 +1778,122 @@
       { id: "주고쿠/시코쿠", label: "주고쿠·시코쿠 (히로시마·다카마쓰)", cities: ["히로시마", "다카마쓰"] }
     ];
 
-    const CITY_GUIDES = {
-      "오사카": { region: "간사이", spots: ["도톤보리", "오사카성", "신세카이"], food: "타코야키, 쿠시카츠, 라멘", stay: "난바·신사이바시·우메다", transit: "오사카 메트로·난카이선" },
-      "교토": { region: "간사이", spots: ["기요미즈데라", "후시미이나리", "아라시야마"], food: "말차 디저트, 두부요리, 우동", stay: "교토역·가와라마치·기온", transit: "JR·한큐·게이한·버스" },
-      "고베": { region: "간사이", spots: ["하버랜드", "기타노 이진칸", "롯코산"], food: "고베 규 스테이크, 베이커리", stay: "산노미야·모토마치", transit: "한신·한큐·포트라이너" },
-      "나라": { region: "간사이", spots: ["나라공원", "도다이지", "나라마치"], food: "카키노하스시, 떡", stay: "킨테쓰 나라역 주변", transit: "킨테쓰 나라선·JR" },
-      "도쿄": { region: "간토", spots: ["시부야 스카이", "아사쿠사 센소지", "도쿄타워"], food: "스시, 몬자야키, 카페", stay: "신주쿠·도쿄역·우에노", transit: "JR 야마노테선·도쿄메트로" },
-      "요코하마": { region: "간토", spots: ["미나토미라이", "차이나타운", "아카렌가 창고"], food: "중화요리, 라멘박물관", stay: "요코하마역·미나토미라이", transit: "도큐 도요코선·JR" },
-      "가마쿠라": { region: "간토", spots: ["고토쿠인 대불", "에노시마", "하세가데라"], food: "시라스 덮밥, 카페", stay: "가마쿠라역·후지사와", transit: "에노덴·JR 쇼난신주쿠라인" },
-      "후쿠오카": { region: "규슈/오키나와", spots: ["하카타역", "텐진", "오호리공원"], food: "하카타 라멘, 모츠나베, 야키토리", stay: "하카타·텐진", transit: "후쿠오카 시영지하철·니시테쓰" },
-      "유후인": { region: "규슈/오키나와", spots: ["긴린코 호수", "유노쓰보 거리"], food: "온천 푸딩, 소고기 고로케", stay: "유후인 료칸 거리", transit: "JR 유후인노모리·고속버스" },
-      "나하": { region: "규슈/오키나와", spots: ["국제거리", "슈리성", "아메리칸빌리지"], food: "오키나와 소바, 타코라이스", stay: "현청앞·나하공항 인근", transit: "유이레일 모노레일" },
-      "삿포로": { region: "홋카이도/도호쿠", spots: ["오도리공원", "삿포로 TV타워", "스스키노"], food: "징기스칸, 스프카레, 미소라멘", stay: "삿포로역·오도리·스스키노", transit: "삿포로 시영지하철·JR" },
-      "오타루": { region: "홋카이도/도호쿠", spots: ["오타루 운하", "사카이마치 거리"], food: "카이센동, 르타오 치즈케이크", stay: "오타루역·운하 인근", transit: "JR 하코다테본선" },
-      "센다이": { region: "홋카이도/도호쿠", spots: ["조젠지 거리", "마쓰시마"], food: "규탄(소혀구이), 즌다모찌", stay: "센다이역 주변", transit: "센다이 지하철·JR" },
-      "나고야": { region: "주부", spots: ["나고야성", "사카에", "오스상점가"], food: "히쓰마부시, 미소카츠, 테바사키", stay: "나고야역·사카에", transit: "메이테쓰·지하철" },
-      "다카야마": { region: "주부", spots: ["산마치 스지", "미야가와 아침시장"], food: "히다규 초밥, 미타라시 당고", stay: "다카야마역 인근", transit: "JR 다카야마선·노히버스" },
-      "가나자와": { region: "주부", spots: ["겐로쿠엔", "히가시 차야가", "오미초시장"], food: "금박 소프트, 해산물 덮밥", stay: "가나자와역 주변", transit: "호쿠리쿠 신칸센·루프버스" },
-      "히로시마": { region: "주고쿠/시코쿠", spots: ["원폭돔·평화공원", "미야지마 이쓰쿠시마"], food: "히로시마 오코노미야키, 굴요리", stay: "히로시마역·핫초보리", transit: "히로덴 노면전차·JR" },
-      "다카마쓰": { region: "주고쿠/시코쿠", spots: ["리쓰린 공원", "야시마 전망대"], food: "사누키 우동, 호네쓰키도리", stay: "다카마쓰역·효고마치", transit: "코토덴·JR 요산선" }
-    };
-
-    const ROUTE_TEMPLATES = {
+    /* 전 지역 18개 도시 4대 카테고리(관광지·맛집·숙소·교통) DB */
+    const JAPAN_SPOT_DB = {
       "오사카": [
-        { title: "도톤보리 & 난바 먹방 산책", place: "도톤보리", address: "Chuo Ward, Osaka", lat: 34.6687, lng: 135.5013, type: "식사", cost: 4500, note: "타코야키·쿠시카츠 추천" },
-        { title: "오사카성 천수각 관람", place: "오사카성", address: "Chuo Ward, Osaka", lat: 34.6873, lng: 135.5262, type: "관광", cost: 1800, note: "오전 방문 추천" }
+        { name: "도톤보리 글리코상 & 리버워크", category: "관광지", lat: 34.6687, lng: 135.5013, desc: "오사카 대표 야경과 운하 산책 명소", duration: "1시간 30분", cost: 0 },
+        { name: "오사카성 천수각 & 니시노마루 정원", category: "관광지", lat: 34.6873, lng: 135.5262, desc: "전망대와 성곽 공원이 어우러진 랜드마크", duration: "2시간", cost: 600 },
+        { name: "구로몬 시장 & 신사이바시 먹거리", category: "맛집", lat: 34.6654, lng: 135.5063, desc: "해산물 꼬치·타코야키·쿠시카츠 미식 거리", duration: "1시간 30분", cost: 3500 },
+        { name: "난바·신사이바시 스테이션 호텔 권역", category: "숙소", lat: 34.6645, lng: 135.5010, desc: "공항 라피트 및 지하철 환승이 편리한 거점 숙소", duration: "체크인", cost: 14000 },
+        { name: "난카이 난바역 (라피트 특급 터미널)", category: "교통", lat: 34.6627, lng: 135.5015, desc: "간사이공항에서 난바까지 약 38분 직통 연결", duration: "40분", cost: 1450 }
       ],
       "교토": [
-        { title: "기요미즈데라 & 니넨자카 산책", place: "기요미즈데라", address: "Higashiyama Ward, Kyoto", lat: 34.9949, lng: 135.7850, type: "관광", cost: 2200, note: "전통 거리 산책" },
-        { title: "후시미이나리 신사 & 말차 카페", place: "후시미이나리 신사", address: "Fushimi Ward, Kyoto", lat: 34.9671, lng: 135.7727, type: "관광", cost: 1500, note: "센본토리이" }
+        { name: "기요미즈데라 & 산넨자카·니넨자카", category: "관광지", lat: 34.9949, lng: 135.7850, desc: "교토 전통 목조 거리와 본당 파노라마 전망", duration: "2시간 30분", cost: 500 },
+        { name: "후시미 이나리 신사 (센본토리이)", category: "관광지", lat: 34.9671, lng: 135.7727, desc: "붉은 도리이 터널이 이어지는 대표 신사", duration: "2시간", cost: 0 },
+        { name: "니시키 시장 & 가와라마치 말차 디저트", category: "맛집", lat: 35.0050, lng: 135.7649, desc: "교토식 두부요리·오반자이·우지 말차 전문점", duration: "1시간 30분", cost: 3000 },
+        { name: "교토역 하치조구치 호텔 권역", category: "숙소", lat: 34.9858, lng: 135.7588, desc: "JR·긴테쓰·시내버스 출발지로 이동이 가장 효율적", duration: "체크인", cost: 15000 },
+        { name: "JR 교토역 중앙 개찰구", category: "교통", lat: 34.9858, lng: 135.7588, desc: "하루카 특급 및 나라·아라시야마 방면 환승 허브", duration: "30분", cost: 1000 }
+      ],
+      "고베": [
+        { name: "고베 하버랜드 & 메리켄 파크", category: "관광지", lat: 34.6795, lng: 135.1867, desc: "포트타워와 바다 야경이 빛나는 워터프론트", duration: "2시간", cost: 0 },
+        { name: "기타노 이진칸 거리", category: "관광지", lat: 34.7005, lng: 135.1897, desc: "이국적인 서양식 저택과 언덕 카페 거리", duration: "1시간 30분", cost: 1000 },
+        { name: "산노미야 고베규 스테이크 & 베이커리", category: "맛집", lat: 34.6937, lng: 135.1955, desc: "철판 고베 비프 런치 및 유명 디저트 거리", duration: "1시간 30분", cost: 6500 },
+        { name: "산노미야·모토마치 역세권 숙소", category: "숙소", lat: 34.6924, lng: 135.1932, desc: "오사카·히메지 이동과 야경 산책이 편리한 입지", duration: "체크인", cost: 12500 },
+        { name: "한큐·한신 고베산노미야역", category: "교통", lat: 34.6934, lng: 135.1942, desc: "오사카 우메다까지 약 30분 급행 연결", duration: "30분", cost: 410 }
+      ],
+      "나라": [
+        { name: "나라공원 & 도다이지 대불전", category: "관광지", lat: 34.6851, lng: 135.8430, desc: "사슴들과 함께 걷는 세계유산 사찰 단지", duration: "2시간 30분", cost: 800 },
+        { name: "나라마치 전통 상점가", category: "관광지", lat: 34.6776, lng: 135.8306, desc: "옛 상가 건물을 개조한 공방과 찻집 골목", duration: "1시간 30분", cost: 0 },
+        { name: "카키노하스시 & 나카타니도 쑥떡", category: "맛집", lat: 34.6820, lng: 135.8295, desc: "감잎 초밥과 즉석 떡메치기 명물 간식", duration: "1시간", cost: 1800 },
+        { name: "킨테쓰 나라역 인근 호텔", category: "숙소", lat: 34.6841, lng: 135.8278, desc: "공원 도보 5분 거리로 아침 산책에 최적", duration: "체크인", cost: 11500 },
+        { name: "킨테쓰 나라역", category: "교통", lat: 34.6841, lng: 135.8278, desc: "오사카 난바·교토 직통 특급 및 급행 운행", duration: "40분", cost: 680 }
       ],
       "도쿄": [
-        { title: "아사쿠사 센소지 & 우에노", place: "센소지", address: "Taito City, Tokyo", lat: 35.7148, lng: 139.7967, type: "관광", cost: 3000, note: "도쿄 클래식 코스" },
-        { title: "시부야 스카이 전망 & 거리", place: "시부야", address: "Shibuya City, Tokyo", lat: 35.6595, lng: 139.7004, type: "관광", cost: 5000, note: "사전 예약 권장" }
+        { name: "아사쿠사 센소지 & 나카미세 거리", category: "관광지", lat: 35.7148, lng: 139.7967, desc: "가미나리몬과 전통 상점이 이어지는 도쿄 명소", duration: "2시간", cost: 0 },
+        { name: "시부야 스카이 & 스크램블 교차로", category: "관광지", lat: 35.6580, lng: 139.7016, desc: "도쿄 전경이 한눈에 펼쳐지는 360도 루프탑 전망대", duration: "2시간", cost: 2500 },
+        { name: "쓰키지 장외시장 & 긴자 스시", category: "맛집", lat: 35.6655, lng: 139.7707, desc: "신선한 해산물 덮밥과 에도마에 스시 거리", duration: "1시간 30분", cost: 4200 },
+        { name: "신주쿠·우에노 역세권 호텔 권역", category: "숙소", lat: 35.6896, lng: 139.7006, desc: "나리타·하네다 공항 및 야마노테선 환승 거점", duration: "체크인", cost: 18000 },
+        { name: "JR 도쿄역 & 야마노테선 허브", category: "교통", lat: 35.6812, lng: 139.7671, desc: "신칸센과 도쿄 메트로 전 노선이 교차하는 중심역", duration: "30분", cost: 800 }
+      ],
+      "요코하마": [
+        { name: "미나토미라이 21 & 아카렌가 창고", category: "관광지", lat: 35.4526, lng: 139.6425, desc: "붉은 벽돌 창고와 대관람차가 있는 항구 산책로", duration: "2시간 30분", cost: 0 },
+        { name: "요코하마 차이나타운 & 컵누들 박물관", category: "맛집", lat: 35.4437, lng: 139.6456, desc: "일본 최대 차이나타운 딤섬과 볶음요리 거리", duration: "1시간 30분", cost: 3000 },
+        { name: "사쿠라기초·미나토미라이 베이 호텔", category: "숙소", lat: 35.4508, lng: 139.6311, desc: "야경 뷰와 도쿄 시부야 직통 접근성이 좋은 숙소", duration: "체크인", cost: 14500 },
+        { name: "JR·도큐 요코하마역", category: "교통", lat: 35.4658, lng: 139.6223, desc: "도큐 도요코선으로 시부야까지 약 28분 연결", duration: "30분", cost: 310 }
+      ],
+      "가마쿠라": [
+        { name: "고토쿠인 가마쿠라 대불 & 하세데라", category: "관광지", lat: 35.3167, lng: 139.5362, desc: "청동 대불상과 사계절 꽃 정원이 아름다운 사찰", duration: "2시간", cost: 700 },
+        { name: "가마쿠라코코마에 건널목 & 에노시마", category: "관광지", lat: 35.3067, lng: 139.4956, desc: "쇼난 해안선을 따라 달리는 에노덴 대표 포토 스팟", duration: "2시간 30분", cost: 800 },
+        { name: "코마치 거리 시라스 덮밥 & 카페", category: "맛집", lat: 35.3192, lng: 139.5504, desc: "신선한 잔멸치 덮밥과 수제 말차·디저트 거리", duration: "1시간 20분", cost: 2200 },
+        { name: "가마쿠라역·후지사와역 인근 숙소", category: "숙소", lat: 35.3190, lng: 139.5502, desc: "에노덴 노선과 JR 쇼난신주쿠라인 이용에 편리", duration: "체크인", cost: 13000 },
+        { name: "에노덴 가마쿠라역", category: "교통", lat: 35.3188, lng: 139.5501, desc: "가마쿠라~에노시마 해안 전차 1일 패스 추천", duration: "30분", cost: 800 }
       ],
       "후쿠오카": [
-        { title: "하카타 라멘 & 캐널시티", place: "하카타역", address: "Hakata Ward, Fukuoka", lat: 33.5902, lng: 130.4207, type: "식사", cost: 3200, note: "공항 접근성 좋음" },
-        { title: "텐진 쇼핑 & 오호리공원", place: "오호리공원", address: "Chuo Ward, Fukuoka", lat: 33.5866, lng: 130.3782, type: "관광", cost: 2500, note: "산책 코스" }
+        { name: "오호리 공원 & 후쿠오카 성터", category: "관광지", lat: 33.5866, lng: 130.3782, desc: "도심 속 대형 호수와 일본 정원 산책 코스", duration: "1시간 30분", cost: 0 },
+        { name: "나카스 포장마차(야타이) & 하카타 라멘", category: "맛집", lat: 33.5919, lng: 130.4055, desc: "돈코츠 라멘·모츠나베·야키토리 로컬 미식", duration: "1시간 30분", cost: 3000 },
+        { name: "하카타역·텐진 역세권 호텔 권역", category: "숙소", lat: 33.5902, lng: 130.4207, desc: "공항에서 지하철 5분 거리로 이동 피로가 적은 입지", duration: "체크인", cost: 12500 },
+        { name: "JR 하카타역 (신칸센·특급·지하철)", category: "교통", lat: 33.5902, lng: 130.4207, desc: "규슈 전역 특급열차와 고속버스가 모이는 관문", duration: "30분", cost: 600 }
+      ],
+      "유후인": [
+        { name: "긴린코 호수 & 유노쓰보 거리", category: "관광지", lat: 33.2665, lng: 131.3688, desc: "물안개 피어오르는 호수와 아기자기한 상점가", duration: "2시간 30분", cost: 0 },
+        { name: "유후인 금상 고로케 & 온천 푸딩", category: "맛집", lat: 33.2647, lng: 131.3632, desc: "유노쓰보 거리 간식 투어 및 분고규 덮밥", duration: "1시간 20분", cost: 2000 },
+        { name: "유후인 온천 료칸 권역", category: "숙소", lat: 33.2625, lng: 131.3580, desc: "노천온천과 가이세키 석식을 즐기는 전통 료칸", duration: "1박", cost: 26000 },
+        { name: "JR 유후인역 & 버스센터", category: "교통", lat: 33.2626, lng: 131.3550, desc: "유후인노모리 관광열차 및 후쿠오카 고속버스 정차", duration: "30분", cost: 3200 }
+      ],
+      "나하": [
+        { name: "슈리성 공원 & 긴조초 돌다다미길", category: "관광지", lat: 26.2170, lng: 131.7195, desc: "류큐 왕국의 역사와 붉은 성벽 산책 코스", duration: "2시간", cost: 400 },
+        { name: "국제거리 & 마키시 공설시장", category: "맛집", lat: 26.2154, lng: 131.6873, desc: "오키나와 소바·아구 돼지·해산물 회 센터", duration: "1시간 30분", cost: 2800 },
+        { name: "현청앞·미에바시 유이레일 역세권 호텔", category: "숙소", lat: 26.2141, lng: 131.6793, desc: "국제거리 도보 이동 및 북부 투어 집결지 인근", duration: "체크인", cost: 11500 },
+        { name: "유이레일 모노레일 나하공항역", category: "교통", lat: 26.2065, lng: 131.6523, desc: "공항에서 시내 중심부까지 약 15분 연결", duration: "20분", cost: 300 }
+      ],
+      "삿포로": [
+        { name: "오도리 공원 & 삿포로 TV타워", category: "관광지", lat: 43.0611, lng: 141.3564, desc: "계절 축제와 야경이 펼쳐지는 삿포로 중심 공원", duration: "1시간 30분", cost: 1000 },
+        { name: "스스키노 징기스칸 & 스프카레 거리", category: "맛집", lat: 43.0555, lng: 141.3533, desc: "양고기 숯불구이·미소라멘·스프카레 필수 코스", duration: "1시간 30분", cost: 3800 },
+        { name: "삿포로역·오도리 지하보도 연결 호텔", category: "숙소", lat: 43.0686, lng: 141.3508, desc: "눈이 와도 지하보도로 쾌적하게 이동 가능한 숙소", duration: "체크인", cost: 14500 },
+        { name: "JR 삿포로역 (쾌속 에어포트)", category: "교통", lat: 43.0686, lng: 141.3508, desc: "신치토세 공항 및 오타루 방면 직통 열차 거점", duration: "40분", cost: 1150 }
+      ],
+      "오타루": [
+        { name: "오타루 운하 & 창고군 산책로", category: "관광지", lat: 43.1995, lng: 141.0016, desc: "가스등과 석조 창고가 어우러진 낭만 운하", duration: "1시간 30분", cost: 0 },
+        { name: "사카이마치 거리 카이센동 & 르타오 본점", category: "맛집", lat: 43.1932, lng: 141.0067, desc: "신선한 해산물 덮밥과 치즈케이크 디저트 투어", duration: "1시간 30분", cost: 3500 },
+        { name: "오타루 운하·역 인근 부티크 호텔", category: "숙소", lat: 43.1977, lng: 140.9937, desc: "야간 운하 점등 산책 후 바로 휴식하기 좋은 위치", duration: "체크인", cost: 13000 },
+        { name: "JR 오타루역", category: "교통", lat: 43.1977, lng: 140.9937, desc: "삿포로역에서 해안 절경 노선으로 약 35분 소요", duration: "35분", cost: 750 }
+      ],
+      "센다이": [
+        { name: "마쓰시마 해안 & 즈이간지", category: "관광지", lat: 38.3702, lng: 141.0617, desc: "일본 3경 중 하나인 다도해 섬 전망 유람 코스", duration: "2시간 30분", cost: 1500 },
+        { name: "센다이역 규탄(소혀구이) 거리 & 즌다 셰이크", category: "맛집", lat: 38.2601, lng: 140.8824, desc: "두툼한 숯불 규탄 정식과 풋콩 디저트 명소", duration: "1시간 20분", cost: 2800 },
+        { name: "센다이역 서쪽 출구 호텔 권역", category: "숙소", lat: 38.2601, lng: 140.8810, desc: "아케이드 상점가와 역 접근성이 뛰어난 중심지", duration: "체크인", cost: 11500 },
+        { name: "JR 센다이역 (도호쿠 신칸센)", category: "교통", lat: 38.2601, lng: 140.8824, desc: "도쿄에서 신칸센 약 1시간 30분, 도호쿠 여행 허브", duration: "30분", cost: 1000 }
+      ],
+      "나고야": [
+        { name: "나고야성 혼마루 어전 & 긴샤치 요코초", category: "관광지", lat: 35.1856, lng: 136.8991, desc: "황금 샤치호코와 복원된 목조 어전 관람", duration: "2시간", cost: 500 },
+        { name: "나고야역·사카에 히쓰마부시(장어덮밥)", category: "맛집", lat: 35.1709, lng: 136.8815, desc: "3가지 방식으로 즐기는 나고야 명물 장어덮밥", duration: "1시간 30분", cost: 4500 },
+        { name: "나고야역·사카에 역세권 호텔", category: "숙소", lat: 35.1709, lng: 136.8830, desc: "다카야마·시라카와고 버스 및 신칸센 이용 편리", duration: "체크인", cost: 12000 },
+        { name: "JR·메이테쓰 나고야역", category: "교통", lat: 35.1709, lng: 136.8815, desc: "주부국제공항 뮤스카이 특급 약 28분 직통 연결", duration: "30분", cost: 1250 }
+      ],
+      "다카야마": [
+        { name: "산마치 스지 옛 거리 & 미야가와 아침시장", category: "관광지", lat: 36.1419, lng: 137.2597, desc: "에도 시대 목조 가옥과 사케 양조장이 늘어선 거리", duration: "2시간", cost: 0 },
+        { name: "히다규 스시 & 숯불 꼬치 거리", category: "맛집", lat: 36.1423, lng: 137.2592, desc: "최상급 히다 소고기 초밥과 미타라시 당고", duration: "1시간 20분", cost: 2500 },
+        { name: "다카야마역·온천 호텔 권역", category: "숙소", lat: 36.1408, lng: 137.2513, desc: "산마치 거리 도보 10분 이내 대욕장 보유 숙소", duration: "체크인", cost: 14000 },
+        { name: "JR 다카야마역 & 노히버스 터미널", category: "교통", lat: 36.1408, lng: 137.2513, desc: "시라카와고 합장촌 직행 고속버스 출발 거점", duration: "30분", cost: 2600 }
+      ],
+      "가나자와": [
+        { name: "겐로쿠엔 정원 & 가나자와성 공원", category: "관광지", lat: 36.5621, lng: 136.6626, desc: "일본 3대 정원 중 하나로 꼽히는 회유식 정원", duration: "2시간", cost: 320 },
+        { name: "오미초 시장 해산물 & 히가시 차야가 금박 아이스크림", category: "맛집", lat: 36.5718, lng: 136.6565, desc: "동해 신선 해산물 덮밥과 전통 찻집 거리", duration: "1시간 30분", cost: 3200 },
+        { name: "가나자와역 겐로쿠엔구치 호텔 권역", category: "숙소", lat: 36.5780, lng: 136.6478, desc: "츠즈미몬 광장 인근으로 시내 루프버스 탑승 편리", duration: "체크인", cost: 13000 },
+        { name: "JR 가나자와역 (호쿠리쿠 신칸센)", category: "교통", lat: 36.5780, lng: 136.6478, desc: "간사이·도쿄 양방향 신칸센 및 특급 환승 거점", duration: "30분", cost: 800 }
+      ],
+      "히로시마": [
+        { name: "미야지마 이쓰쿠시마 신사 (해상 도리이)", category: "관광지", lat: 34.2960, lng: 132.3198, desc: "바다 위에 떠 있는 붉은 대도리이와 사슴 섬", duration: "3시간", cost: 500 },
+        { name: "평화기념공원 & 원폭돔", category: "관광지", lat: 34.3955, lng: 132.4536, desc: "강변 산책로와 세계유산 기념관", duration: "1시간 30분", cost: 200 },
+        { name: "오코노미무라 히로시마풍 오코노미야키", category: "맛집", lat: 34.3924, lng: 132.4618, desc: "면과 양배추를 듬뿍 넣은 철판 오코노미야키와 굴구이", duration: "1시간 20분", cost: 2200 },
+        { name: "히로시마역·핫초보리 역세권 호텔", category: "숙소", lat: 34.3977, lng: 132.4754, desc: "노면전차와 신칸센 이용이 모두 편리한 중심 숙소", duration: "체크인", cost: 11500 },
+        { name: "JR 히로시마역 & 히로덴 노면전차", category: "교통", lat: 34.3977, lng: 132.4754, desc: "미야지마구치 페리 선착장까지 JR로 약 27분 연결", duration: "30분", cost: 620 }
+      ],
+      "다카마쓰": [
+        { name: "리쓰린 공원 (국가 특별명승 정원)", category: "관광지", lat: 34.3299, lng: 134.0434, desc: "소나무 정원과 연못 뱃놀이가 어우러진 명품 정원", duration: "2시간", cost: 410 },
+        { name: "사누키 우동 노포 투어 & 호네쓰키도리", category: "맛집", lat: 34.3428, lng: 134.0466, desc: "쫄깃한 사누키 우동과 매콤한 닭다리 구이 명소", duration: "1시간 20분", cost: 1500 },
+        { name: "다카마쓰역·효고마치 아케이드 숙소", category: "숙소", lat: 34.3507, lng: 134.0466, desc: "세토내해 섬 페리 항구와 역이 도보 5분 거리", duration: "체크인", cost: 10500 },
+        { name: "JR 다카마쓰역 & 다카마쓰항 페리터미널", category: "교통", lat: 34.3507, lng: 134.0466, desc: "나오시마·쇼도시마 고속선과 시코쿠 열차 출발지", duration: "30분", cost: 1000 }
       ]
     };
 
@@ -1965,8 +2186,9 @@
     let verifiedLocation = null;
     let compressedPhotoData = "";
     let selectedRegions = new Set();
-    let selectedCities = new Set();
-    let composedRouteDraft = null;
+    let selectedCities = new Set(["오사카", "교토"]);
+    let selectedComposeDays = 3;
+    let mapPreviewRouteDraft = null;
     let activeBoardCategory = "ALL";
     let activeChatRoomId = appState.chatRooms[0]?.id || "room_lobby";
     let toastTimer = null;
@@ -2003,6 +2225,7 @@
       if (!tripId) return;
       const res = commitState((st) => { st.activeTripId = tripId; });
       if (res.ok) {
+        mapPreviewRouteDraft = null;
         currentDayNum = 0;
         selectedId = null;
         mapDragged = false;
@@ -2550,116 +2773,210 @@
       document.getElementById("photoLightbox").classList.remove("open");
     }
 
-    function renderRegionsAndCities() {
+    /* 일정 탭 슬라이드형 1단계(일수) -> 2단계(복수 지역) -> 지도 미리보기 -> 일정 생성 */
+    function renderScheduleSlidePlanner() {
+      const daysWrap = document.getElementById("composeDaysChips");
+      if (daysWrap) {
+        const dayOptions = [1, 2, 3, 4, 5, 6, 7];
+        daysWrap.innerHTML = dayOptions.map(d => {
+          const sel = selectedComposeDays === d ? "selected" : "";
+          const label = d === 1 ? "당일(1일)" : `${d - 1}박 ${d}일`;
+          return `<button type="button" class="day-count-chip ${sel}" onclick="selectComposeDays(${d})">${label}</button>`;
+        }).join("");
+      }
+
       const rWrap = document.getElementById("regionChipsContainer");
       const cWrap = document.getElementById("cityChipsContainer");
-      rWrap.innerHTML = REGIONS_DATA.map(r => {
-        const active = selectedRegions.has(r.id) ? "selected" : "";
-        return `<button type="button" class="region-chip ${active}" onclick="toggleRegion('${r.id}')">${r.label}</button>`;
-      }).join("");
+      if (rWrap) {
+        rWrap.innerHTML = REGIONS_DATA.map(r => {
+          const active = selectedRegions.has(r.id) ? "selected" : "";
+          return `<button type="button" class="region-chip ${active}" onclick="toggleRegion('${r.id}')">${r.label}</button>`;
+        }).join("");
+      }
 
       const activeRegions = selectedRegions.size > 0
         ? REGIONS_DATA.filter(r => selectedRegions.has(r.id))
         : REGIONS_DATA;
       const cities = activeRegions.flatMap(r => r.cities);
-      cWrap.innerHTML = cities.map(c => {
-        const sel = selectedCities.has(c) ? "selected" : "";
-        return `<button type="button" class="city-chip ${sel}" onclick="handleCityClick('${c}')">${c}</button>`;
-      }).join("");
+      if (cWrap) {
+        cWrap.innerHTML = cities.map(c => {
+          const sel = selectedCities.has(c) ? "selected" : "";
+          return `<button type="button" class="city-chip ${sel}" onclick="toggleCitySelection('${c}')">${c}</button>`;
+        }).join("");
+      }
+
+      const sumEl = document.getElementById("selectedSummaryBadge");
+      if (sumEl) {
+        const chosen = selectedCities.size > 0 ? Array.from(selectedCities).join("·") : "오사카·교토";
+        sumEl.textContent = `${selectedComposeDays}일 · ${chosen}`;
+      }
+    }
+
+    function selectComposeDays(days) {
+      selectedComposeDays = Math.max(1, Number(days) || 3);
+      renderScheduleSlidePlanner();
+      const carousel = document.getElementById("plannerCarousel");
+      if (carousel && carousel.children[1]) {
+        carousel.scrollTo({ left: carousel.children[1].offsetLeft, behavior: "smooth" });
+      }
     }
 
     function toggleRegion(rId) {
       if (selectedRegions.has(rId)) selectedRegions.delete(rId);
       else selectedRegions.add(rId);
-      renderRegionsAndCities();
+      renderScheduleSlidePlanner();
+    }
+
+    function toggleCitySelection(city) {
+      if (selectedCities.has(city)) selectedCities.delete(city);
+      else selectedCities.add(city);
+      renderScheduleSlidePlanner();
     }
 
     function clearRegionSelection() {
       selectedRegions.clear();
       selectedCities.clear();
-      renderRegionsAndCities();
+      renderScheduleSlidePlanner();
     }
 
-    function handleCityClick(city) {
-      if (selectedCities.has(city)) selectedCities.delete(city);
-      else selectedCities.add(city);
-      renderRegionsAndCities();
+    function mapSpotCatToScheduleType(cat) {
+      if (cat === "맛집") return "식사";
+      if (cat === "숙소") return "숙박";
+      if (cat === "교통") return "이동";
+      return "관광";
+    }
 
-      const info = CITY_GUIDES[city] || {
-        region: "일본",
-        spots: [`${city} 중심가 스팟`],
-        food: `${city} 현지 맛집`,
-        stay: `${city} 역 인근 숙소`,
-        transit: `${city} 시내 대중교통`
-      };
-      document.getElementById("cityDetailTitle").textContent = `${city} · ${info.region}`;
-      document.getElementById("cityDetailBody").innerHTML = `
-        <p><strong>관광지:</strong> ${info.spots.join(", ")}</p>
-        <p style="margin-top:6px"><strong>맛집:</strong> ${info.food}</p>
-        <p style="margin-top:6px"><strong>숙소:</strong> ${info.stay}</p>
-        <p style="margin-top:6px"><strong>교통:</strong> ${info.transit}</p>
-        <div style="margin-top:12px; display:flex; gap:6px; flex-wrap:wrap;">
-          ${info.spots.map(sp => {
-            const escCity = city.replace(/'/g, "\\'");
-            const escSp = sp.replace(/'/g, "\\'");
-            return `<button type="button" class="pill-btn soft" onclick="quickAddSpotToTrip('${escCity}', '${escSp}'); closeModal('cityDetailModal');">+ '${sp}' 담기</button>`;
-          }).join("")}
-        </div>
-      `;
+    function openSpotCatalogModal() {
+      const targetCities = selectedCities.size > 0 ? Array.from(selectedCities) : ["오사카", "교토"];
+      document.getElementById("cityDetailTitle").textContent = `${targetCities.join(" · ")} 4대 여행 데이터`;
+      document.getElementById("cityDetailBody").innerHTML = targetCities.map(city => {
+        const spots = JAPAN_SPOT_DB[city] || [];
+        return `
+          <div style="margin-bottom:12px;">
+            <div style="font-size:13px; font-weight:900; color:var(--text-main); margin-bottom:6px;">${city}</div>
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              ${spots.map(sp => {
+                const escCity = city.replace(/'/g, "\\'");
+                const escName = sp.name.replace(/'/g, "\\'");
+                return `
+                  <div style="border:1px solid var(--border); border-radius:10px; padding:8px 10px; background:var(--bg-surface);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                      <span class="spot-cat-pill">${sp.category}</span>
+                      <span class="feed-meta">추천 소요: ${sp.duration}</span>
+                    </div>
+                    <div style="font-weight:800; margin-top:4px;">${sp.name}</div>
+                    <div class="feed-meta" style="margin-top:2px;">${sp.desc}</div>
+                    <div style="margin-top:6px; display:flex; justify-content:space-between; align-items:center;">
+                      <span class="feed-meta">예상 ¥${Number(sp.cost || 0).toLocaleString()}</span>
+                      <button type="button" class="pill-btn soft" onclick="quickAddCatalogSpot('${escCity}', '${escName}'); closeModal('cityDetailModal');">+ 내 일정에 추가</button>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
       openModal("cityDetailModal");
     }
 
-    function quickAddSpotToTrip(city, spotName) {
+    function quickAddCatalogSpot(city, spotName) {
       const trip = getActiveTrip();
       if (!trip) return;
+      const spot = (JAPAN_SPOT_DB[city] || []).find(s => s.name === spotName);
+      if (!spot) return;
       const targetDay = currentDayNum > 0 ? currentDayNum : 1;
       const res = commitState((st) => {
         const tr = st.trips.find(x => x.id === trip.id);
         tr.items.push(normalizeItem({
           id: Date.now(),
           dayNum: targetDay,
-          title: spotName,
-          place: spotName,
+          title: spot.name,
+          place: spot.name,
           address: `${city}, Japan`,
-          type: "관광",
-          cost: 0,
-          note: `${city} 추천 스팟`
+          lat: spot.lat,
+          lng: spot.lng,
+          type: mapSpotCatToScheduleType(spot.category),
+          cost: Number(spot.cost || 0),
+          note: `[${spot.category}] ${spot.desc} (소요 ${spot.duration})`
         }));
       });
       if (res.ok) {
         renderAllViews();
-        showToast(`✅ ${targetDay}일차에 '${spotName}'을 담았습니다.`);
+        showToast(`✅ ${targetDay}일차에 '${spot.name}'을 추가했습니다.`);
       }
     }
 
-    function buildCustomRoutePreview() {
-      const days = Number(document.getElementById("composeDaysSelect").value || 3);
+    function buildMultiRegionComposedDraft() {
+      const days = Math.max(1, Number(selectedComposeDays || 3));
       const targetCities = selectedCities.size > 0 ? Array.from(selectedCities) : ["오사카", "교토"];
-      const pool = targetCities.flatMap(c => ROUTE_TEMPLATES[c] || ROUTE_TEMPLATES["오사카"]);
-      const composed = [];
+      const timeSlots = ["09:30", "12:00", "14:30", "18:00", "20:30"];
+      const items = [];
+
       for (let d = 1; d <= days; d++) {
-        const tpl = pool[(d - 1) % pool.length];
-        composed.push({ ...tpl, id: Date.now() + d, dayNum: d });
+        const city = targetCities[(d - 1) % targetCities.length];
+        const citySpots = JAPAN_SPOT_DB[city] || JAPAN_SPOT_DB["오사카"];
+        const transit = citySpots.find(s => s.category === "교통");
+        const sights = citySpots.filter(s => s.category === "관광지");
+        const food = citySpots.find(s => s.category === "맛집");
+        const stay = citySpots.find(s => s.category === "숙소");
+
+        const dayCandidates = [];
+        if (d === 1 && transit) dayCandidates.push(transit);
+        if (sights[0]) dayCandidates.push(sights[0]);
+        if (food) dayCandidates.push(food);
+        if (sights[1]) dayCandidates.push(sights[1]);
+        if (stay) dayCandidates.push(stay);
+
+        dayCandidates.forEach((sp, idx) => {
+          items.push(normalizeItem({
+            id: Date.now() + d * 100 + idx,
+            dayNum: d,
+            endDayNum: d,
+            dayNums: [d],
+            time: timeSlots[idx % timeSlots.length],
+            title: `[${city}] ${sp.name}`,
+            place: sp.name,
+            address: `${city}, Japan`,
+            lat: sp.lat,
+            lng: sp.lng,
+            noPlace: false,
+            type: mapSpotCatToScheduleType(sp.category),
+            cost: Number(sp.cost || 0),
+            note: `${sp.category} · ${sp.desc} (${sp.duration})`
+          }));
+        });
       }
-      composedRouteDraft = {
-        name: `${targetCities.join("·")} ${days}일 추천 여행`,
+
+      const sumCost = items.reduce((acc, x) => acc + Number(x.cost || 0), 0);
+      return {
+        name: `${targetCities.join("·")} ${days}일 맞춤 코스`,
         days,
-        items: composed
+        cities: targetCities,
+        totalBudget: Math.max(sumCost * 2, days * 45000),
+        items
       };
-      document.getElementById("composedRoutePreview").innerHTML =
-        `<div class="verify-box show"><strong>${composedRouteDraft.name}</strong>` +
-        composed.map(x => `<div>· ${x.dayNum}일차: ${x.title} (¥${x.cost.toLocaleString()})</div>`).join("") +
-        `</div>`;
     }
 
-    function adoptComposedRouteToTrip() {
-      if (!composedRouteDraft) buildCustomRoutePreview();
-      openTripPreviewModal({
-        name: composedRouteDraft.name,
-        days: composedRouteDraft.days,
-        totalBudget: Math.max(composedRouteDraft.items.reduce((a, b) => a + Number(b.cost || 0), 0) * 2, 150000),
-        items: composedRouteDraft.items
-      });
+    function previewComposedRouteOnMap() {
+      mapPreviewRouteDraft = buildMultiRegionComposedDraft();
+      currentDayNum = 0;
+      selectedId = null;
+      mapDragged = false;
+      switchMainTab("map");
+      showToast("지도에서 일차별 핀과 이동 경로선을 확인한 뒤 [이대로 일정 생성하기]를 눌러주세요.");
+    }
+
+    function cancelComposedMapPreview() {
+      mapPreviewRouteDraft = null;
+      renderAllViews();
+    }
+
+    function confirmCreateFromMapPreview() {
+      if (!mapPreviewRouteDraft) return;
+      const draft = mapPreviewRouteDraft;
+      mapPreviewRouteDraft = null;
+      commitTripDraftToMyTrips(draft);
     }
 
     function openTripPreviewModal(tripData) {
@@ -2732,7 +3049,7 @@
       const res = commitState((st) => {
         const newTrip = normalizeTrip({
           id: "trip_" + Date.now(),
-          name: att.name || "공유받은 여행 일정",
+          name: att.name || "추천 여행 일정",
           startDate: startIso,
           endDate: endIso,
           totalBudget: Number(att.totalBudget || 200000),
@@ -2744,7 +3061,7 @@
       if (res.ok) {
         currentDayNum = 0;
         switchMainTab("schedule");
-        showToast("✅ 내 일정에 담았습니다.");
+        showToast("✅ 내 일정표에 생성되었습니다. 순서 변경·추가·삭제가 가능합니다.");
       }
     }
 
@@ -3450,6 +3767,20 @@
       const bar = document.getElementById("dayTabsBar");
       const mapChips = document.getElementById("mapDayChips");
 
+      if (mapPreviewRouteDraft) {
+        const previewDays = Math.max(1, Number(mapPreviewRouteDraft.days || 1));
+        if (mapChips) {
+          const chipAll = `<button type="button" class="day-tab ${currentDayNum === 0 ? "active" : ""}" style="padding:4px 9px; font-size:11px;" onclick="selectDay(0)">전체 코스</button>`;
+          const chipDays = Array.from({ length: previewDays }, (_, idx) => {
+            const d = idx + 1;
+            const active = currentDayNum === d ? "active" : "";
+            return `<button type="button" class="day-tab ${active}" style="padding:4px 9px; font-size:11px;" onclick="selectDay(${d})">${d}일차</button>`;
+          }).join("");
+          mapChips.innerHTML = chipAll + chipDays;
+        }
+        return;
+      }
+
       if (!trip) {
         bar.innerHTML = "";
         if (mapChips) mapChips.innerHTML = "";
@@ -3546,7 +3877,7 @@
       const lang = appState.lang || "ko";
       const dict = I18N[lang] || I18N.ko;
 
-      if (trip && currentDayNum > getTripDaysCount(trip)) currentDayNum = 0;
+      if (!mapPreviewRouteDraft && trip && currentDayNum > getTripDaysCount(trip)) currentDayNum = 0;
 
       document.getElementById("headerTripTitle").textContent = trip ? trip.name : "여행을 선택해 주세요";
       const syncBadge = document.getElementById("boardSyncBadge");
@@ -3565,9 +3896,21 @@
         }
       }
 
+      const previewBanner = document.getElementById("mapRoutePreviewBanner");
+      if (previewBanner) {
+        if (mapPreviewRouteDraft) {
+          previewBanner.classList.add("show");
+          document.getElementById("mapPreviewBannerTitle").textContent = `지도 미리보기 · ${mapPreviewRouteDraft.name}`;
+          document.getElementById("mapPreviewBannerDesc").textContent =
+            `${mapPreviewRouteDraft.cities.join(" → ")} · 총 ${mapPreviewRouteDraft.items.length}개 스팟(관광·맛집·숙소·교통) 경로가 표시됩니다.`;
+        } else {
+          previewBanner.classList.remove("show");
+        }
+      }
+
       renderDayTabs();
       renderHomeFavoriteBoards();
-      renderRegionsAndCities();
+      renderScheduleSlidePlanner();
       renderQaBoard();
       renderMyProfileTab();
 
@@ -3618,7 +3961,7 @@
         document.getElementById("spentBudgetFx").textContent = "";
         document.getElementById("remainBudgetText").textContent = "¥0";
         document.getElementById("remainBudgetFx").textContent = "";
-        renderMapMarkers([]);
+        renderMapMarkers(mapPreviewRouteDraft ? mapPreviewRouteDraft.items : []);
         renderLedgerAndPacking();
         updateStorageText();
         return;
@@ -3629,7 +3972,7 @@
         : trip.items.filter(it => itemCoversDay(it, currentDayNum));
 
       if (visibleItems.length === 0) {
-        listEl.innerHTML = `<div class="empty-state">등록된 일정이 없습니다.<br>[+ 일정 추가] 버튼으로 장소 또는 경비를 추가해 보세요.</div>`;
+        listEl.innerHTML = `<div class="empty-state">등록된 일정이 없습니다.<br>위 슬라이드에서 일수·지역을 조합하거나 [+ 일정 추가] 버튼을 눌러보세요.</div>`;
       } else {
         let pinCounter = 0;
         listEl.innerHTML = visibleItems.map(item => {
@@ -3686,15 +4029,19 @@
         attachTouchDragHandlers();
       }
 
-      mapListEl.innerHTML = visibleItems.length === 0
+      const mapSourceItems = mapPreviewRouteDraft
+        ? (currentDayNum === 0 ? mapPreviewRouteDraft.items : mapPreviewRouteDraft.items.filter(it => itemCoversDay(it, currentDayNum)))
+        : visibleItems;
+
+      mapListEl.innerHTML = mapSourceItems.length === 0
         ? `<div class="empty-state" style="padding:14px 8px;">선택한 일차에 일정이 없습니다.</div>`
-        : visibleItems.map((it, idx) => `
-            <div class="schedule-card ${it.id === selectedId ? "selected" : ""}" style="padding:7px 9px;" onclick="onScheduleCardClick(${it.id})">
+        : mapSourceItems.map((it, idx) => `
+            <div class="schedule-card ${it.id === selectedId ? "selected" : ""}" style="padding:7px 9px;" onclick="${mapPreviewRouteDraft ? '' : `onScheduleCardClick(${it.id})`}">
               <div class="card-left">
                 <div class="order-badge" style="width:19px;height:19px;font-size:10px;">${idx + 1}</div>
                 <div class="card-info">
                   <div class="card-title" style="font-size:12px;">${it.time ? `[${it.time}] ` : ""}${it.title}</div>
-                  <div class="card-sub" style="font-size:10.5px;">${formatItemDayRangeLabel(it, trip, lang)} · ${it.place || "경비 항목"}</div>
+                  <div class="card-sub" style="font-size:10.5px;">${it.dayNum}일차 · ${it.place || "경비 항목"}</div>
                 </div>
               </div>
               <div class="card-cost" style="font-size:11.5px;">¥${Number(it.cost || 0).toLocaleString()}</div>
@@ -3721,7 +4068,7 @@
       remainBox.classList.toggle("remain", remain >= 0);
       remainBox.classList.toggle("over", remain < 0);
 
-      renderMapMarkers(visibleItems);
+      renderMapMarkers(mapSourceItems);
       renderLedgerAndPacking();
       updateStorageText();
     }
@@ -4271,11 +4618,14 @@
     function buildInfoWindowHtml(item) {
       const safeTitle = (item.title || "").replace(/"/g, "&quot;");
       const safePlace = (item.place || "").replace(/"/g, "&quot;");
+      const editBtn = mapPreviewRouteDraft
+        ? ""
+        : `<button type="button" class="iw-btn" onclick="openEditScheduleModal(${item.id})">일정 수정</button>`;
       return `
         <div class="iw-box">
           <div class="iw-title">${safeTitle}</div>
           <div class="iw-desc">${safePlace} · ¥${Number(item.cost || 0).toLocaleString()}</div>
-          <button type="button" class="iw-btn" onclick="openEditScheduleModal(${item.id})">일정 수정</button>
+          ${editBtn}
         </div>
       `;
     }
@@ -4443,7 +4793,7 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
     }
 
     window.addEventListener("DOMContentLoaded", async () => {
@@ -4470,4 +4820,3 @@
   <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyALclczMF8Hg79RYxBAtIOPZhH7uGyxyJg&libraries=places&callback=initMap"></script>
 </body>
 </html>
-  
