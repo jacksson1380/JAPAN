@@ -1645,8 +1645,19 @@
         <button type="button" class="btn-close" onclick="closeModal('authModal')">✕</button>
       </div>
       <p style="font-size:12px; color:var(--text-sub); line-height:1.5; margin-bottom:12px;">
-        Supabase Auth로 로그인하면 게시글·댓글·좋아요·1:1 채팅·일정 추천 공유·사진 스토리지가 클라우드에 실시간 동기화됩니다.
+        로그인하면 일정·게시글·댓글·좋아요·1:1 채팅·사진 스토리지가 클라우드에 실시간 동기화됩니다.
       </p>
+
+      <!-- 카카오톡 로그인 버튼 -->
+      <button type="button" class="auth-provider-btn" style="background:#FEE500 !important; border-color:#FEE500; color:#191919 !important;" onclick="signInWithKakaoSupabase()">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#191919" d="M12 3C6.48 3 2 6.48 2 10.77c0 2.77 1.86 5.21 4.66 6.59-.2.75-.74 2.71-.85 3.13-.13.52.19.51.4.37.17-.11 2.66-1.81 3.74-2.54.66.09 1.35.14 2.05.14 5.52 0 10-3.48 10-7.77S17.52 3 12 3z"/>
+        </svg>
+        <span>카카오톡으로 로그인</span>
+        <span class="public-badge" id="recentBadgeKakao" style="display:none; background:#191919; color:#FEE500;">최근 로그인</span>
+      </button>
+
+      <!-- Google 로그인 버튼 -->
       <button type="button" class="auth-provider-btn" style="border-color:#CBD5E1; color:#0F172A !important;" onclick="signInWithGoogleSupabase()">
         <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
           <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
@@ -1657,6 +1668,7 @@
         <span>Google 계정으로 로그인</span>
         <span class="public-badge" id="recentBadgeGoogle" style="display:none;">최근 로그인</span>
       </button>
+
       <form onsubmit="handleEmailSupabaseAuth(event)">
         <div class="form-group">
           <label>이메일</label>
@@ -4287,18 +4299,107 @@
         closeModal("customDialogModal");
         if (typeof onConfirm === "function") onConfirm();
       };
-      openModal("customDialogModal");
+      function applySupabaseUserToState(user) {
+      if (!user) return;
+      const meta = user.user_metadata || {};
+      const rawProvider = user.app_metadata?.provider || "";
+      const provider = rawProvider === "kakao" ? "Kakao" : (rawProvider === "google" ? "Google" : "Email");
+      const nick = meta.name || meta.full_name || meta.preferred_username || (user.email ? user.email.split("@")[0] : "여행자");
+      const avatar = meta.avatar_url || meta.picture || "";
+
+      commitState((st) => {
+        st.authUser = {
+          id: `sb:${user.id}`,
+          nickname: st.authUser?.nickname && st.authUser.nickname !== "여행자" ? st.authUser.nickname : nick,
+          avatarUrl: avatar || st.authUser?.avatarUrl || "",
+          isLoggedIn: true,
+          provider,
+          email: user.email || ""
+        };
+      });
     }
 
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    function openAuthModal() {
+      const u = appState.authUser || {};
+      const badgeKakao = document.getElementById("recentBadgeKakao");
+      const badgeGoogle = document.getElementById("recentBadgeGoogle");
+      const logoutBtn = document.getElementById("btnLogoutInModal");
+      const emailInput = document.getElementById("inAuthEmail");
+
+      if (badgeKakao) badgeKakao.style.display = u.provider === "Kakao" ? "inline-block" : "none";
+      if (badgeGoogle) badgeGoogle.style.display = u.provider === "Google" ? "inline-block" : "none";
+      if (logoutBtn) logoutBtn.style.display = (supabaseUser || u.isLoggedIn) ? "inline-block" : "none";
+      if (emailInput) emailInput.value = supabaseUser?.email || u.email || "";
+      openModal("authModal");
     }
 
+    async function signInWithKakaoSupabase() {
+      const sb = getSupabaseClient();
+      if (!sb) {
+        showToast("Supabase 연결 설정을 확인해 주세요.");
+        return;
+      }
+      const { error } = await sb.auth.signInWithOAuth({
+        provider: "kakao",
+        options: {
+          redirectTo: window.location.origin + window.location.pathname
+        }
+      });
+      if (error) showToast("카카오 로그인 오류: " + error.message);
+    }
+
+    async function signInWithGoogleSupabase() {
+      const sb = getSupabaseClient();
+      if (!sb) {
+        showToast("Supabase 연결 설정을 확인해 주세요.");
+        return;
+      }
+      const { error } = await sb.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: window.location.origin + window.location.pathname
+        }
+      });
+      if (error) showToast("Google 로그인 오류: " + error.message);
+    }
+
+    async function handleEmailSupabaseAuth(e) {
+      e.preventDefault();
+      const email = (document.getElementById("inAuthEmail")?.value || "").trim();
+      const password = document.getElementById("inAuthPassword")?.value || "";
+      if (!email || !password) return;
+
+      const sb = getSupabaseClient();
+      if (!sb) return;
+
+      const res = authSubmitMode === "signup"
+        ? await sb.auth.signUp({ email, password })
+        : await sb.auth.signInWithPassword({ email, password });
+
+      if (res.error) {
+        showToast("로그인 실패: " + res.error.message);
+        return;
+      }
+      if (res.data?.user) {
+        supabaseUser = res.data.user;
+        applySupabaseUserToState(supabaseUser);
+      }
+      closeModal("authModal");
+      renderAllViews();
+      showToast("✅ 로그인되었습니다.");
+    }
+
+    async function signOutSupabaseAuth() {
+      const sb = getSupabaseClient();
+      if (sb) await sb.auth.signOut();
+      supabaseUser = null;
+      commitState((st) => {
+        st.authUser.isLoggedIn = false;
+      });
+      closeModal("authModal");
+      renderAllViews();
+      showToast("로그아웃되었습니다.");
+    }
     window.addEventListener("DOMContentLoaded", () => {
       initScheduleBottomSheetDrag();
       switchMainTab("schedule");
