@@ -4400,12 +4400,23 @@
       renderAllViews();
       showToast("로그아웃되었습니다.");
     }
-    window.addEventListener("DOMContentLoaded", () => {
+    window.addEventListener("DOMContentLoaded", async () => {
       initScheduleBottomSheetDrag();
       switchMainTab("schedule");
       renderAllViews();
+
+      const sb = getSupabaseClient();
+      if (sb) {
+        const { data } = await sb.auth.getSession();
+        supabaseUser = data?.session?.user || null;
+        if (supabaseUser) {
+          applySupabaseUserToState(supabaseUser);
+          renderAllViews();
+        }
+        sb.auth.onAuthStateChange((_event, session) => {
+          supabaseUser = session?.user || null;
+          if (supabaseUser) applySupabaseUserToState(supabaseUser);
+          renderAllViews();
+        });
+      }
     });
-  </script>
-  <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyALclczMF8Hg79RYxBAtIOPZhH7uGyxyJg&libraries=places&callback=initMap"></script>
-</body>
-</html>   
